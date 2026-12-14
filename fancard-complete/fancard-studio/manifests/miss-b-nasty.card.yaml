@@ -1,0 +1,117 @@
+# FANCARD MANIFEST v0.2 · Miss B Nasty
+# The photo is printed as it is, with a light film grain. All the work is in the frame:
+# heavy silver embroidery (beaded double rules, scrolls, rosettes, an ogee stitch lattice) on a red glitter
+# ground, ruby and black harlequin strips down the sides, a black cartouche holding her name in bold capitals
+# with a silver glitter fill, and a plaque over the photo's foot.
+fancard: 0.2
+id: fan/miss-b-nasty
+template: silver-embroidery@1
+seed: 20261117
+
+edition: { "no": 1, of: 100, set: 1 }
+creator: { name: Miss B Nasty }
+
+blank:
+  stock: stainless
+  thickness_mm: 0.8
+  size_mm: [54, 83.43]
+  grid: [1080, 1669]
+
+zones:
+  card:   { rect: [11, 11, 1058, 1647], r: 54 }
+  field:  { rect: [11, 11, 1058, 1647], r: 54 }
+  window: { rect: [96, 262, 888, 1150], r: 10 }
+
+tokens:
+  enamel:
+    black: { name: black, hex: "#08060a", process: soft-enamel }
+  metal:
+    red:    { finish: garnet, polish: satin }
+    ruby:   { finish: ruby, polish: mirror }
+    silver: { finish: silver, polish: satin }
+    shine:  { finish: silver, polish: mirror }
+    stones: { finish: crystal }
+  type:
+    title:  { family: Playfair Display, weight: 900 }
+    small:  { family: Bodoni Moda, weight: 400 }
+    script: { family: Bodoni Moda, weight: 400, style: italic }
+
+components:
+  lattice:
+    kind: pattern.ogee
+    params: { period_x: 56, period_y: 74, amplitude: 16, line: 2.2, node: 9 }
+  frame:
+    kind: artwork
+    src: ../art/miss-b-nasty-frame.svg
+    layers: { fill: "#emb", beads: "#beads", diaa: "#dia-a", diab: "#dia-b", cart: "#cart", plaque: "#plaque", ros: "#ros" }
+  name:
+    kind: shape.draw
+    items:
+      - { type: text, at: [540, 196], font: title, size: 92, track: 3, text: "MISS B NASTY" }
+  plaque-text:
+    kind: shape.draw
+    items:
+      - { type: text, at: [540, 1438], font: script, size: 36, text: fancard }
+      - { type: text, at: [540, 1476], font: small, size: 18, track: 5, text: "Nº {edition.no:03} · ONE OF {edition.of}" }
+  back-name:
+    kind: shape.draw
+    items:
+      - { type: text, at: [540, 760], font: title, size: 120, track: 2, text: "MISS B" }
+      - { type: text, at: [540, 900], font: title, size: 120, track: 2, text: "NASTY" }
+  back-ring:
+    kind: shape.draw
+    items:
+      - { type: rect, rect: [200, 560, 680, 460], r: 30, w: 5 }
+      - { type: rect, rect: [216, 576, 648, 428], r: 22, w: 2 }
+
+sides:
+  front:
+    ops:
+      - { op: brush,   params: { angle_deg: 0 } }
+      - { op: plate,   mask: card, metal: metal.red }
+      - { op: spray, kind: glitter, mask: card, params: { color: ["#5a0a14", "#8a1222", "#3a060c", "#b0263a"], flake_um: 220, density: 1.0, binder: matte } }
+      - { op: emboss,  mask: [lattice, -window, -frame-cart, -frame-plaque], params: { height_mm: 0.04, soft: 0.6 } }
+      - { op: plate,   mask: [lattice, -window, -frame-cart, -frame-plaque], metal: metal.silver }
+      - { op: plate,   mask: frame-diaa, metal: metal.ruby }
+      - { op: enamel,  mask: [frame-diab, frame-cart, frame-plaque], color: enamel.black }
+      - { op: emboss,  mask: [frame, frame-ros], params: { height_mm: 0.12, soft: 0.6 } }
+      - { op: plate,   mask: [frame, frame-ros], metal: metal.shine }
+      - { op: emboss,  mask: frame-beads, params: { height_mm: 0.16, soft: 1.8 } }
+      - { op: plate,   mask: frame-beads, metal: metal.shine }
+      - op: print
+        mask: window
+        image:
+          src: ../assets/miss-b-nasty.jpg
+          focus: [0.5, 0.45]
+          filters:
+            - { kind: grain, amount: 0.03 }
+      - { op: emboss,  mask: name, params: { height_mm: 0.14 } }
+      - { op: plate,   mask: name, metal: metal.shine }
+      - { op: spray, kind: glitter, mask: name, params: { color: ["#f4f4f8", "#c9cbd6", "#ffffff", "#9a9cab"], flake_um: 120, density: 0.8, thickness_um: 30 } }
+      - { op: emboss,  mask: plaque-text, params: { height_mm: 0.08 } }
+      - { op: plate,   mask: plaque-text, metal: metal.shine }
+
+  back:
+    ops:
+      - { op: brush,   params: { angle_deg: 0 } }
+      - { op: plate,   mask: card, metal: metal.red }
+      - { op: spray, kind: glitter, mask: card, params: { color: ["#5a0a14", "#8a1222", "#3a060c", "#b0263a"], flake_um: 220, density: 1.0, binder: matte } }
+      - { op: emboss,  mask: [lattice, -frame-cart, -frame-plaque, -back-ring], params: { height_mm: 0.04, soft: 0.6 } }
+      - { op: plate,   mask: [lattice, -frame-cart, -frame-plaque, -back-ring], metal: metal.silver }
+      - { op: plate,   mask: frame-diaa, metal: metal.ruby }
+      - { op: enamel,  mask: [frame-diab, frame-cart, frame-plaque], color: enamel.black }
+      - { op: emboss,  mask: [frame, frame-ros, back-ring], params: { height_mm: 0.12, soft: 0.6 } }
+      - { op: plate,   mask: [frame, frame-ros, back-ring], metal: metal.shine }
+      - { op: emboss,  mask: frame-beads, params: { height_mm: 0.16, soft: 1.8 } }
+      - { op: plate,   mask: frame-beads, metal: metal.shine }
+      - { op: emboss,  mask: [name, back-name], params: { height_mm: 0.14 } }
+      - { op: plate,   mask: [name, back-name], metal: metal.shine }
+      - { op: spray, kind: glitter, mask: [name, back-name], params: { color: ["#f4f4f8", "#c9cbd6", "#ffffff", "#9a9cab"], flake_um: 120, density: 0.8, thickness_um: 30 } }
+      - { op: emboss,  mask: plaque-text, params: { height_mm: 0.08 } }
+      - { op: plate,   mask: plaque-text, metal: metal.shine }
+
+render:
+  lights: [-1, 0, 1]
+  bench: "#0a0507"
+produce:
+  separations: per-op

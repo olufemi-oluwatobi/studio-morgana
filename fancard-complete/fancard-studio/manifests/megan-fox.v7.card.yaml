@@ -1,0 +1,138 @@
+# FANCARD MANIFEST v0.2 · Megan Fox, fan card v5
+# Three colours only: red, black, silver/diamond (plus the gold signature).
+# Proportions after the reference: a narrow embroidered border (~6% of the width) and the photo filling the rest.
+# Border, front and back: red sand ground and this card's own twisted black thorn vine, a diamond stud set in
+# black on every crossing. Back: the same red, a lancet arch traced by the vine with a thorn crown and hanging
+# stone at the apex, and a golden-angle spiral of diamond studs filling it. Art: art/megan-fox-*.svg
+fancard: 0.2
+id: fan/megan-fox-v7
+template: thorn-embroidery@2
+seed: 19860516
+
+edition: { "no": 1, of: 100, set: 1 }
+creator: { name: Megan Fox }
+
+blank:
+  stock: stainless
+  thickness_mm: 0.8
+  size_mm: [54, 83.43]
+  grid: [1080, 1669]
+
+zones:
+  card:     { rect: [11, 11, 1058, 1647], r: 54 }
+  field:    { rect: [11, 11, 1058, 1647], r: 54 }
+  window:   { rect: [74, 74, 932, 1521], r: 18 }
+  tiara:    { rect: [176, 344, 728, 974], arch: 176, r: 22 }
+  sig-front: { center: [540, 1395], max_width: 640, size: 160, rotate_deg: -5, overlay: true }
+
+tokens:
+  enamel:
+    black: { name: black, hex: "#070506", process: soft-enamel }
+  metal:
+    red:    { finish: garnet, polish: satin }
+    black:  { finish: black-chrome }
+    silver: { finish: silver, polish: satin }
+    shine:  { finish: silver, polish: mirror }
+    stones: { finish: crystal }
+    gold:   { finish: gold-24k, polish: mirror }
+  type:
+    script:  { family: Mr Dafoe }
+    serif:   { family: Bodoni Moda, weight: 700, style: italic }
+    serif-r: { family: Bodoni Moda, weight: 400, style: italic }
+    caps-r:  { family: Bodoni Moda, weight: 400 }
+
+components:
+  border:                     # this card's own twisted thorn vine; a diamond stud on every crossing
+    kind: artwork
+    src: ../art/megan-fox-border.svg
+    layers: { fill: "#vine", thorns: "#thorns", studs: "#studs", sets: "#sets" }
+  rule:
+    kind: shape.draw
+    items:
+      - { type: rect, rect: [74, 74, 932, 1521], r: 18, w: 4 }
+  edge:
+    kind: shape.draw
+    items:
+      - { type: rect, rect: [20, 20, 1040, 1629], r: 46, w: 3 }
+  sparkles:
+    kind: shape.draw
+    items:
+      - { type: sparkle, at: [190, 1000], size: 22 }
+      - { type: sparkle, at: [880, 1110], size: 26 }
+  signature:
+    kind: type.signature
+    params: { text: "{creator.name}", font: script }
+
+  arch:                       # back: a lancet arch traced by the same vine, thorn crown and hanging stone at the apex,
+    kind: artwork              # and a golden-angle spiral of studs filling it
+    src: ../art/megan-fox-back.svg
+    layers: { fill: "#avine", thorns: "#athorns", studs: "#astuds", sets: "#asets", spiral: "#spiral", spsets: "#spsets" }
+  # back: edition, as on the other fancards
+  back-number:
+    kind: shape.draw
+    items:
+      - { type: text, at: [540, 1062], font: serif, size: 150, text: "{edition.no:03}" }
+  back-small:
+    kind: shape.draw
+    items:
+      - { type: text, at: [540, 905], font: caps-r, size: 30, track: 8, text: "Nº" }
+      - { type: text, at: [540, 1118], font: caps-r, size: 19, track: 4, text: "ONE OF {edition.of} · SET {edition.set:02}" }
+  wordmark:
+    kind: shape.draw
+    items:
+      - { type: text, at: [540, 1458], font: serif-r, size: 46, text: fancard }
+      - { type: text, at: [540, 1500], font: caps-r, size: 20, track: 7, text: "MEGAN FOX" }
+
+sides:
+  front:
+    ops:
+      - { op: brush,   params: { angle_deg: 0 } }
+      - { op: plate,   mask: card, metal: metal.red }
+      - { op: spray, kind: glitter, mask: card, params: { color: ["#5a0a14", "#8a1222", "#3a060c", "#b0263a"], flake_um: 240, density: 1.0, binder: matte } }
+      - { op: emboss,  mask: [border, border-thorns], params: { height_mm: 0.1 } }
+      - { op: plate,   mask: [border, border-thorns], metal: metal.black }
+      - { op: emboss,  mask: border-sets, params: { height_mm: 0.12, soft: 0.8 } }
+      - { op: plate,   mask: border-sets, metal: metal.black }
+      - { op: emboss,  mask: border-studs, params: { height_mm: 0.22, soft: 2.4 } }
+      - { op: plate,   mask: border-studs, metal: metal.stones }
+      - { op: emboss,  mask: [rule, edge], params: { height_mm: 0.09 } }
+      - { op: plate,   mask: [rule, edge], metal: metal.shine }
+      - op: print
+        mask: window
+        image:
+          src: ../assets/megan-fox-window.jpg
+          focus: [0.5, 0.55]
+          filters:
+            - { kind: grain, amount: 0.02 }
+      - { op: foil, mask: sparkles, metal: metal.shine, params: { emboss: 0.3 } }
+      - { op: foil, mask: signature, place: { signature: sig-front }, metal: metal.gold, params: { emboss: 0.6 } }
+
+  back:
+    ops:
+      - { op: brush,   params: { angle_deg: 0 } }
+      - { op: plate,   mask: card, metal: metal.red }
+      - { op: spray, kind: glitter, mask: card, params: { color: ["#5a0a14", "#8a1222", "#3a060c", "#b0263a"], flake_um: 240, density: 1.0, binder: matte } }
+      - { op: emboss,  mask: [border, border-thorns], params: { height_mm: 0.1 } }
+      - { op: plate,   mask: [border, border-thorns], metal: metal.black }
+      - { op: emboss,  mask: border-sets, params: { height_mm: 0.12, soft: 0.8 } }
+      - { op: plate,   mask: border-sets, metal: metal.black }
+      - { op: emboss,  mask: border-studs, params: { height_mm: 0.22, soft: 2.4 } }
+      - { op: plate,   mask: border-studs, metal: metal.stones }
+      - { op: emboss,  mask: [rule, edge], params: { height_mm: 0.09 } }
+      - { op: plate,   mask: [rule, edge], metal: metal.shine }
+      - { op: emboss,  mask: [arch, arch-thorns], params: { height_mm: 0.1 } }
+      - { op: plate,   mask: [arch, arch-thorns], metal: metal.black }
+      - { op: emboss,  mask: [arch-sets, arch-spsets], params: { height_mm: 0.12, soft: 0.8 } }
+      - { op: plate,   mask: [arch-sets, arch-spsets], metal: metal.black }
+      - { op: emboss,  mask: [arch-studs, arch-spiral], params: { height_mm: 0.22, soft: 2.4 } }
+      - { op: plate,   mask: [arch-studs, arch-spiral], metal: metal.stones }
+      - { op: emboss,  mask: back-number, params: { height_mm: 0.12 } }
+      - { op: plate,   mask: back-number, metal: metal.shine }
+      - { op: emboss,  mask: [back-small, wordmark], params: { height_mm: 0.08 } }
+      - { op: plate,   mask: [back-small, wordmark], metal: metal.shine }
+
+render:
+  lights: [-1, 0, 1]
+  bench: "#0a0507"
+produce:
+  separations: per-op

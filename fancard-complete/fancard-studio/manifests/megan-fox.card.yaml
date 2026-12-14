@@ -1,0 +1,227 @@
+# FANCARD MANIFEST v0.2 · Megan Fox, fan card v4
+# Metal card: mirror-chrome blank. Front: scarlet ogee embroidery packed round the photo (garnet relief,
+# pearl sheen, engine-turned ground), thorned vine and one silver inner rule; photo in natural colour on an
+# enchanted scarlet night; gold signature is the only gold. Back: rough scarlet sand, the tiara filigree
+# from the Prom Queen card set with crystals, and loose ruby and crystal stones in black settings.
+fancard: 0.2
+id: fan/megan-fox-v4
+template: scarlet-embroidery@1
+seed: 19860516
+
+edition: { "no": 1, of: 100, set: 1 }
+creator: { name: Megan Fox }
+
+blank:
+  stock: stainless
+  thickness_mm: 0.8
+  size_mm: [54, 83.43]
+  grid: [1080, 1669]
+
+zones:
+  card:     { rect: [11, 11, 1058, 1647], r: 54 }
+  field:    { rect: [11, 11, 1058, 1647], r: 54 }
+  window:   { rect: [150, 150, 780, 1290], r: 20 }
+  tiara:    { rect: [176, 344, 728, 974], arch: 176, r: 22 }
+  sig-front: { center: [540, 1345], max_width: 640, size: 160, rotate_deg: -5, overlay: true }
+
+tokens:
+  enamel:
+    deep:  { name: black-cherry, hex: "#24040a", process: soft-enamel }
+  metal:
+    ground: { finish: mirror-chrome }
+    thread: { finish: garnet, polish: satin }
+    ruby:   { finish: ruby, polish: mirror }
+    silver: { finish: silver, polish: satin }
+    shine:  { finish: silver, polish: mirror }
+    set:    { finish: black-chrome }
+    stones: { finish: crystal }
+    sand:   { finish: garnet, polish: satin }
+    gold:   { finish: gold-24k, polish: mirror }
+  type:
+    script: { family: Mr Dafoe }
+
+components:
+  turned:                     # engine-turned ground under the embroidery
+    kind: pattern.guilloche
+    params: { bands: 22, waves: 5, wavelength: 150, line: 1.3 }
+  lattice:                    # the embroidery: ogee stitch lattice with four-leaf knots
+    kind: pattern.ogee
+    params: { period_x: 74, period_y: 96, amplitude: 22, line: 3.2, node: 15 }
+  vine:
+    kind: ornament.thorn-rose
+    place: { at: window }
+    params: { weight: 6, off: 16, amp: 6, wave: 110, thorn: 34, thorn_len: 16, thorn_w: 5, leaf: 99999 }
+  rule:
+    kind: shape.draw
+    items:
+      - { type: rect, rect: [150, 150, 780, 1290], r: 20, w: 6 }
+  edge:
+    kind: shape.draw
+    items:
+      - { type: rect, rect: [30, 30, 1020, 1609], r: 40, w: 3 }
+  sparkles:
+    kind: shape.draw
+    items:
+      - { type: sparkle, at: [250, 1010], size: 22 }
+      - { type: sparkle, at: [842, 1120], size: 26 }
+  signature:
+    kind: type.signature
+    params: { text: "{creator.name}", font: script }
+
+  # back
+  filigree:
+    kind: ornament.tiara-filigree
+    place: { at: tiara }
+    params: { weight: 7, spread: 70, fan: 0.27, chain: 124, border: 26, sag: 34, pendant: 64,
+              crest: [[0, 176, 104], [1, 148, 88], [2, 120, 76], [3, 94, 64], [4, 70, 50]] }
+  gems-ruby:
+    kind: shape.draw
+    items:
+      - { type: circle, c: [584, 1365], r: 11, fill: true }
+      - { type: circle, c: [300, 1495], r: 7, fill: true }
+      - { type: circle, c: [826, 193], r: 20, fill: true }
+      - { type: circle, c: [353, 215], r: 7, fill: true }
+      - { type: circle, c: [714, 239], r: 20, fill: true }
+      - { type: circle, c: [127, 1135], r: 7, fill: true }
+      - { type: circle, c: [627, 198], r: 20, fill: true }
+      - { type: circle, c: [128, 886], r: 16, fill: true }
+      - { type: circle, c: [936, 987], r: 13, fill: true }
+      - { type: circle, c: [252, 1477], r: 11, fill: true }
+      - { type: circle, c: [233, 1352], r: 9, fill: true }
+      - { type: circle, c: [736, 140], r: 11, fill: true }
+      - { type: circle, c: [250, 287], r: 20, fill: true }
+      - { type: circle, c: [211, 209], r: 11, fill: true }
+      - { type: circle, c: [287, 1399], r: 7, fill: true }
+      - { type: circle, c: [178, 1443], r: 7, fill: true }
+      - { type: circle, c: [180, 275], r: 9, fill: true }
+      - { type: circle, c: [136, 1550], r: 7, fill: true }
+      - { type: circle, c: [770, 279], r: 11, fill: true }
+      - { type: circle, c: [134, 1067], r: 20, fill: true }
+      - { type: circle, c: [488, 1409], r: 7, fill: true }
+      - { type: circle, c: [312, 141], r: 13, fill: true }
+      - { type: circle, c: [170, 1505], r: 11, fill: true }
+      - { type: circle, c: [320, 256], r: 9, fill: true }
+      - { type: circle, c: [432, 196], r: 7, fill: true }
+      - { type: circle, c: [277, 1530], r: 7, fill: true }
+      - { type: circle, c: [928, 1364], r: 9, fill: true }
+      - { type: circle, c: [871, 1340], r: 7, fill: true }
+  gems-clear:
+    kind: shape.draw
+    items:
+      - { type: circle, c: [938, 198], r: 9, fill: true }
+      - { type: circle, c: [115, 952], r: 7, fill: true }
+      - { type: circle, c: [234, 1554], r: 13, fill: true }
+      - { type: circle, c: [688, 1518], r: 7, fill: true }
+      - { type: circle, c: [442, 291], r: 11, fill: true }
+      - { type: circle, c: [865, 245], r: 13, fill: true }
+      - { type: circle, c: [375, 170], r: 7, fill: true }
+      - { type: circle, c: [939, 463], r: 11, fill: true }
+      - { type: circle, c: [660, 1424], r: 7, fill: true }
+      - { type: circle, c: [176, 171], r: 11, fill: true }
+      - { type: circle, c: [962, 392], r: 7, fill: true }
+      - { type: circle, c: [149, 492], r: 11, fill: true }
+      - { type: circle, c: [522, 124], r: 11, fill: true }
+      - { type: circle, c: [844, 116], r: 11, fill: true }
+      - { type: circle, c: [969, 919], r: 13, fill: true }
+      - { type: circle, c: [119, 736], r: 20, fill: true }
+      - { type: circle, c: [882, 1496], r: 13, fill: true }
+      - { type: circle, c: [491, 234], r: 11, fill: true }
+  settings:
+    kind: shape.draw
+    items:
+      - { type: circle, c: [584, 1365], r: 16, fill: true }
+      - { type: circle, c: [300, 1495], r: 12, fill: true }
+      - { type: circle, c: [826, 193], r: 25, fill: true }
+      - { type: circle, c: [353, 215], r: 12, fill: true }
+      - { type: circle, c: [714, 239], r: 25, fill: true }
+      - { type: circle, c: [127, 1135], r: 12, fill: true }
+      - { type: circle, c: [627, 198], r: 25, fill: true }
+      - { type: circle, c: [128, 886], r: 21, fill: true }
+      - { type: circle, c: [936, 987], r: 18, fill: true }
+      - { type: circle, c: [252, 1477], r: 16, fill: true }
+      - { type: circle, c: [233, 1352], r: 14, fill: true }
+      - { type: circle, c: [736, 140], r: 16, fill: true }
+      - { type: circle, c: [250, 287], r: 25, fill: true }
+      - { type: circle, c: [211, 209], r: 16, fill: true }
+      - { type: circle, c: [287, 1399], r: 12, fill: true }
+      - { type: circle, c: [178, 1443], r: 12, fill: true }
+      - { type: circle, c: [180, 275], r: 14, fill: true }
+      - { type: circle, c: [136, 1550], r: 12, fill: true }
+      - { type: circle, c: [770, 279], r: 16, fill: true }
+      - { type: circle, c: [134, 1067], r: 25, fill: true }
+      - { type: circle, c: [488, 1409], r: 12, fill: true }
+      - { type: circle, c: [312, 141], r: 18, fill: true }
+      - { type: circle, c: [170, 1505], r: 16, fill: true }
+      - { type: circle, c: [320, 256], r: 14, fill: true }
+      - { type: circle, c: [432, 196], r: 12, fill: true }
+      - { type: circle, c: [277, 1530], r: 12, fill: true }
+      - { type: circle, c: [928, 1364], r: 14, fill: true }
+      - { type: circle, c: [871, 1340], r: 12, fill: true }
+      - { type: circle, c: [938, 198], r: 14, fill: true }
+      - { type: circle, c: [115, 952], r: 12, fill: true }
+      - { type: circle, c: [234, 1554], r: 18, fill: true }
+      - { type: circle, c: [688, 1518], r: 12, fill: true }
+      - { type: circle, c: [442, 291], r: 16, fill: true }
+      - { type: circle, c: [865, 245], r: 18, fill: true }
+      - { type: circle, c: [375, 170], r: 12, fill: true }
+      - { type: circle, c: [939, 463], r: 16, fill: true }
+      - { type: circle, c: [660, 1424], r: 12, fill: true }
+      - { type: circle, c: [176, 171], r: 16, fill: true }
+      - { type: circle, c: [962, 392], r: 12, fill: true }
+      - { type: circle, c: [149, 492], r: 16, fill: true }
+      - { type: circle, c: [522, 124], r: 16, fill: true }
+      - { type: circle, c: [844, 116], r: 16, fill: true }
+      - { type: circle, c: [969, 919], r: 18, fill: true }
+      - { type: circle, c: [119, 736], r: 25, fill: true }
+      - { type: circle, c: [882, 1496], r: 18, fill: true }
+      - { type: circle, c: [491, 234], r: 16, fill: true }
+
+sides:
+  front:
+    ops:
+      - { op: brush,   params: { angle_deg: 0 } }
+      - { op: plate,   mask: card, metal: metal.ground }
+      - { op: engrave, mask: [turned, -window], params: { depth_mm: 0.02 } }
+      - { op: etch,    mask: [turned, -window] }
+      - { op: emboss,  mask: [lattice, -window], params: { height_mm: 0.07, soft: 0.6 } }
+      - { op: plate,   mask: [lattice, -window], metal: metal.thread }
+      - { op: spray, kind: pearl, mask: [lattice, -window], params: { color: "#f6dbe6", opacity: 0.3, thickness_um: 20 } }
+      - { op: emboss,  mask: [vine, vine-thorns], params: { height_mm: 0.1 } }
+      - { op: plate,   mask: vine, metal: metal.ruby }
+      - { op: plate,   mask: vine-thorns, metal: metal.shine }
+      - { op: emboss,  mask: [rule, edge], params: { height_mm: 0.1 } }
+      - { op: plate,   mask: [rule, edge], metal: metal.shine }
+      - op: print
+        mask: window
+        image:
+          src: ../assets/megan-fox-window.jpg
+          focus: [0.5, 0.5]
+          filters:
+            - { kind: grain, amount: 0.02 }
+      - { op: foil, mask: sparkles, metal: metal.shine, params: { emboss: 0.3 } }
+      - { op: foil, mask: signature, place: { signature: sig-front }, metal: metal.gold, params: { emboss: 0.6 } }
+
+  back:
+    ops:
+      - { op: brush,   params: { angle_deg: 0 } }
+      - { op: plate,   mask: card, metal: metal.sand }
+      - { op: spray, kind: glitter, mask: card, params: { color: ["#5a0a14", "#8a1222", "#3a060c", "#b0263a"], flake_um: 260, density: 1.0, binder: matte } }
+      - { op: emboss,  mask: edge, params: { height_mm: 0.1 } }
+      - { op: plate,   mask: edge, metal: metal.shine }
+      - { op: emboss,  mask: filigree, params: { height_mm: 0.08 } }
+      - { op: plate,   mask: filigree, metal: metal.silver }
+      - { op: engrave, mask: filigree-holes, params: { depth_mm: 0.05 } }
+      - { op: enamel,  mask: filigree-holes, color: enamel.deep }
+      - { op: emboss,  mask: filigree-stones, params: { height_mm: 0.22, soft: 2.6 } }
+      - { op: plate,   mask: filigree-stones, metal: metal.stones }
+      - { op: emboss,  mask: settings, params: { height_mm: 0.12, soft: 0.8 } }
+      - { op: plate,   mask: settings, metal: metal.set }
+      - { op: emboss,  mask: [gems-ruby, gems-clear], params: { height_mm: 0.24, soft: 2.4 } }
+      - { op: plate,   mask: gems-ruby, metal: metal.ruby }
+      - { op: plate,   mask: gems-clear, metal: metal.stones }
+
+render:
+  lights: [-1, 0, 1]
+  bench: "#0a0507"
+produce:
+  separations: per-op

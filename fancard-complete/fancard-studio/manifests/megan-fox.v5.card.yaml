@@ -1,0 +1,585 @@
+# FANCARD MANIFEST v0.2 · Megan Fox, fan card v5
+# Three colours only: red, black, silver/diamond (plus the gold signature).
+# Proportions after the reference: a narrow embroidered border (~6% of the width) and the photo filling the rest.
+# Border, front and back: red sand ground, black thorned vine embroidered round it, crystal studs in black
+# settings evenly spaced along it. Back: the same red, the Prom Queen tiara filigree (silver, black openings,
+# crystals) and a golden-angle spiral of crystal studs filling the arch.
+fancard: 0.2
+id: fan/megan-fox-v5
+template: thorn-embroidery@1
+seed: 19860516
+
+edition: { "no": 1, of: 100, set: 1 }
+creator: { name: Megan Fox }
+
+blank:
+  stock: stainless
+  thickness_mm: 0.8
+  size_mm: [54, 83.43]
+  grid: [1080, 1669]
+
+zones:
+  card:     { rect: [11, 11, 1058, 1647], r: 54 }
+  field:    { rect: [11, 11, 1058, 1647], r: 54 }
+  window:   { rect: [74, 74, 932, 1521], r: 18 }
+  tiara:    { rect: [176, 344, 728, 974], arch: 176, r: 22 }
+  sig-front: { center: [540, 1395], max_width: 640, size: 160, rotate_deg: -5, overlay: true }
+
+tokens:
+  enamel:
+    black: { name: black, hex: "#070506", process: soft-enamel }
+  metal:
+    red:    { finish: garnet, polish: satin }
+    black:  { finish: black-chrome }
+    silver: { finish: silver, polish: satin }
+    shine:  { finish: silver, polish: mirror }
+    stones: { finish: crystal }
+    gold:   { finish: gold-24k, polish: mirror }
+  type:
+    script: { family: Mr Dafoe }
+
+components:
+  vine:                       # black thorned vine embroidered through the border, front and back
+    kind: ornament.thorn-rose
+    place: { at: window }
+    params: { weight: 5, off: 33, amp: 9, wave: 128, thorn: 30, thorn_len: 17, thorn_w: 5, leaf: 99999 }
+  rule:
+    kind: shape.draw
+    items:
+      - { type: rect, rect: [74, 74, 932, 1521], r: 18, w: 4 }
+  edge:
+    kind: shape.draw
+    items:
+      - { type: rect, rect: [20, 20, 1040, 1629], r: 46, w: 3 }
+  band-studs:
+    kind: shape.draw
+    items:
+      - { type: circle, c: [88, 40], r: 6, fill: true }
+      - { type: circle, c: [88, 1629], r: 6, fill: true }
+      - { type: circle, c: [152, 40], r: 6, fill: true }
+      - { type: circle, c: [152, 1629], r: 6, fill: true }
+      - { type: circle, c: [216, 40], r: 6, fill: true }
+      - { type: circle, c: [216, 1629], r: 6, fill: true }
+      - { type: circle, c: [280, 40], r: 6, fill: true }
+      - { type: circle, c: [280, 1629], r: 6, fill: true }
+      - { type: circle, c: [344, 40], r: 6, fill: true }
+      - { type: circle, c: [344, 1629], r: 6, fill: true }
+      - { type: circle, c: [408, 40], r: 6, fill: true }
+      - { type: circle, c: [408, 1629], r: 6, fill: true }
+      - { type: circle, c: [472, 40], r: 6, fill: true }
+      - { type: circle, c: [472, 1629], r: 6, fill: true }
+      - { type: circle, c: [536, 40], r: 6, fill: true }
+      - { type: circle, c: [536, 1629], r: 6, fill: true }
+      - { type: circle, c: [600, 40], r: 6, fill: true }
+      - { type: circle, c: [600, 1629], r: 6, fill: true }
+      - { type: circle, c: [664, 40], r: 6, fill: true }
+      - { type: circle, c: [664, 1629], r: 6, fill: true }
+      - { type: circle, c: [728, 40], r: 6, fill: true }
+      - { type: circle, c: [728, 1629], r: 6, fill: true }
+      - { type: circle, c: [792, 40], r: 6, fill: true }
+      - { type: circle, c: [792, 1629], r: 6, fill: true }
+      - { type: circle, c: [856, 40], r: 6, fill: true }
+      - { type: circle, c: [856, 1629], r: 6, fill: true }
+      - { type: circle, c: [920, 40], r: 6, fill: true }
+      - { type: circle, c: [920, 1629], r: 6, fill: true }
+      - { type: circle, c: [984, 40], r: 6, fill: true }
+      - { type: circle, c: [984, 1629], r: 6, fill: true }
+      - { type: circle, c: [40, 104], r: 6, fill: true }
+      - { type: circle, c: [1040, 104], r: 6, fill: true }
+      - { type: circle, c: [40, 168], r: 6, fill: true }
+      - { type: circle, c: [1040, 168], r: 6, fill: true }
+      - { type: circle, c: [40, 232], r: 6, fill: true }
+      - { type: circle, c: [1040, 232], r: 6, fill: true }
+      - { type: circle, c: [40, 296], r: 6, fill: true }
+      - { type: circle, c: [1040, 296], r: 6, fill: true }
+      - { type: circle, c: [40, 360], r: 6, fill: true }
+      - { type: circle, c: [1040, 360], r: 6, fill: true }
+      - { type: circle, c: [40, 424], r: 6, fill: true }
+      - { type: circle, c: [1040, 424], r: 6, fill: true }
+      - { type: circle, c: [40, 488], r: 6, fill: true }
+      - { type: circle, c: [1040, 488], r: 6, fill: true }
+      - { type: circle, c: [40, 552], r: 6, fill: true }
+      - { type: circle, c: [1040, 552], r: 6, fill: true }
+      - { type: circle, c: [40, 616], r: 6, fill: true }
+      - { type: circle, c: [1040, 616], r: 6, fill: true }
+      - { type: circle, c: [40, 680], r: 6, fill: true }
+      - { type: circle, c: [1040, 680], r: 6, fill: true }
+      - { type: circle, c: [40, 744], r: 6, fill: true }
+      - { type: circle, c: [1040, 744], r: 6, fill: true }
+      - { type: circle, c: [40, 808], r: 6, fill: true }
+      - { type: circle, c: [1040, 808], r: 6, fill: true }
+      - { type: circle, c: [40, 872], r: 6, fill: true }
+      - { type: circle, c: [1040, 872], r: 6, fill: true }
+      - { type: circle, c: [40, 936], r: 6, fill: true }
+      - { type: circle, c: [1040, 936], r: 6, fill: true }
+      - { type: circle, c: [40, 1000], r: 6, fill: true }
+      - { type: circle, c: [1040, 1000], r: 6, fill: true }
+      - { type: circle, c: [40, 1064], r: 6, fill: true }
+      - { type: circle, c: [1040, 1064], r: 6, fill: true }
+      - { type: circle, c: [40, 1128], r: 6, fill: true }
+      - { type: circle, c: [1040, 1128], r: 6, fill: true }
+      - { type: circle, c: [40, 1192], r: 6, fill: true }
+      - { type: circle, c: [1040, 1192], r: 6, fill: true }
+      - { type: circle, c: [40, 1256], r: 6, fill: true }
+      - { type: circle, c: [1040, 1256], r: 6, fill: true }
+      - { type: circle, c: [40, 1320], r: 6, fill: true }
+      - { type: circle, c: [1040, 1320], r: 6, fill: true }
+      - { type: circle, c: [40, 1384], r: 6, fill: true }
+      - { type: circle, c: [1040, 1384], r: 6, fill: true }
+      - { type: circle, c: [40, 1448], r: 6, fill: true }
+      - { type: circle, c: [1040, 1448], r: 6, fill: true }
+      - { type: circle, c: [40, 1512], r: 6, fill: true }
+      - { type: circle, c: [1040, 1512], r: 6, fill: true }
+  band-sets:
+    kind: shape.draw
+    items:
+      - { type: circle, c: [88, 40], r: 9, fill: true }
+      - { type: circle, c: [88, 1629], r: 9, fill: true }
+      - { type: circle, c: [152, 40], r: 9, fill: true }
+      - { type: circle, c: [152, 1629], r: 9, fill: true }
+      - { type: circle, c: [216, 40], r: 9, fill: true }
+      - { type: circle, c: [216, 1629], r: 9, fill: true }
+      - { type: circle, c: [280, 40], r: 9, fill: true }
+      - { type: circle, c: [280, 1629], r: 9, fill: true }
+      - { type: circle, c: [344, 40], r: 9, fill: true }
+      - { type: circle, c: [344, 1629], r: 9, fill: true }
+      - { type: circle, c: [408, 40], r: 9, fill: true }
+      - { type: circle, c: [408, 1629], r: 9, fill: true }
+      - { type: circle, c: [472, 40], r: 9, fill: true }
+      - { type: circle, c: [472, 1629], r: 9, fill: true }
+      - { type: circle, c: [536, 40], r: 9, fill: true }
+      - { type: circle, c: [536, 1629], r: 9, fill: true }
+      - { type: circle, c: [600, 40], r: 9, fill: true }
+      - { type: circle, c: [600, 1629], r: 9, fill: true }
+      - { type: circle, c: [664, 40], r: 9, fill: true }
+      - { type: circle, c: [664, 1629], r: 9, fill: true }
+      - { type: circle, c: [728, 40], r: 9, fill: true }
+      - { type: circle, c: [728, 1629], r: 9, fill: true }
+      - { type: circle, c: [792, 40], r: 9, fill: true }
+      - { type: circle, c: [792, 1629], r: 9, fill: true }
+      - { type: circle, c: [856, 40], r: 9, fill: true }
+      - { type: circle, c: [856, 1629], r: 9, fill: true }
+      - { type: circle, c: [920, 40], r: 9, fill: true }
+      - { type: circle, c: [920, 1629], r: 9, fill: true }
+      - { type: circle, c: [984, 40], r: 9, fill: true }
+      - { type: circle, c: [984, 1629], r: 9, fill: true }
+      - { type: circle, c: [40, 104], r: 9, fill: true }
+      - { type: circle, c: [1040, 104], r: 9, fill: true }
+      - { type: circle, c: [40, 168], r: 9, fill: true }
+      - { type: circle, c: [1040, 168], r: 9, fill: true }
+      - { type: circle, c: [40, 232], r: 9, fill: true }
+      - { type: circle, c: [1040, 232], r: 9, fill: true }
+      - { type: circle, c: [40, 296], r: 9, fill: true }
+      - { type: circle, c: [1040, 296], r: 9, fill: true }
+      - { type: circle, c: [40, 360], r: 9, fill: true }
+      - { type: circle, c: [1040, 360], r: 9, fill: true }
+      - { type: circle, c: [40, 424], r: 9, fill: true }
+      - { type: circle, c: [1040, 424], r: 9, fill: true }
+      - { type: circle, c: [40, 488], r: 9, fill: true }
+      - { type: circle, c: [1040, 488], r: 9, fill: true }
+      - { type: circle, c: [40, 552], r: 9, fill: true }
+      - { type: circle, c: [1040, 552], r: 9, fill: true }
+      - { type: circle, c: [40, 616], r: 9, fill: true }
+      - { type: circle, c: [1040, 616], r: 9, fill: true }
+      - { type: circle, c: [40, 680], r: 9, fill: true }
+      - { type: circle, c: [1040, 680], r: 9, fill: true }
+      - { type: circle, c: [40, 744], r: 9, fill: true }
+      - { type: circle, c: [1040, 744], r: 9, fill: true }
+      - { type: circle, c: [40, 808], r: 9, fill: true }
+      - { type: circle, c: [1040, 808], r: 9, fill: true }
+      - { type: circle, c: [40, 872], r: 9, fill: true }
+      - { type: circle, c: [1040, 872], r: 9, fill: true }
+      - { type: circle, c: [40, 936], r: 9, fill: true }
+      - { type: circle, c: [1040, 936], r: 9, fill: true }
+      - { type: circle, c: [40, 1000], r: 9, fill: true }
+      - { type: circle, c: [1040, 1000], r: 9, fill: true }
+      - { type: circle, c: [40, 1064], r: 9, fill: true }
+      - { type: circle, c: [1040, 1064], r: 9, fill: true }
+      - { type: circle, c: [40, 1128], r: 9, fill: true }
+      - { type: circle, c: [1040, 1128], r: 9, fill: true }
+      - { type: circle, c: [40, 1192], r: 9, fill: true }
+      - { type: circle, c: [1040, 1192], r: 9, fill: true }
+      - { type: circle, c: [40, 1256], r: 9, fill: true }
+      - { type: circle, c: [1040, 1256], r: 9, fill: true }
+      - { type: circle, c: [40, 1320], r: 9, fill: true }
+      - { type: circle, c: [1040, 1320], r: 9, fill: true }
+      - { type: circle, c: [40, 1384], r: 9, fill: true }
+      - { type: circle, c: [1040, 1384], r: 9, fill: true }
+      - { type: circle, c: [40, 1448], r: 9, fill: true }
+      - { type: circle, c: [1040, 1448], r: 9, fill: true }
+      - { type: circle, c: [40, 1512], r: 9, fill: true }
+      - { type: circle, c: [1040, 1512], r: 9, fill: true }
+  sparkles:
+    kind: shape.draw
+    items:
+      - { type: sparkle, at: [190, 1000], size: 22 }
+      - { type: sparkle, at: [880, 1110], size: 26 }
+  signature:
+    kind: type.signature
+    params: { text: "{creator.name}", font: script }
+
+  filigree:
+    kind: ornament.tiara-filigree
+    place: { at: tiara }
+    params: { weight: 7, spread: 70, fan: 0.27, chain: 124, border: 26, sag: 34, pendant: 64,
+              crest: [[0, 176, 104], [1, 148, 88], [2, 120, 76], [3, 94, 64], [4, 70, 50]] }
+  spiral:
+    kind: shape.draw
+    items:
+      - { type: circle, c: [522, 921], r: 4.0, fill: true }
+      - { type: circle, c: [543, 857], r: 4.1, fill: true }
+      - { type: circle, c: [566, 942], r: 4.1, fill: true }
+      - { type: circle, c: [492, 889], r: 4.2, fill: true }
+      - { type: circle, c: [586, 863], r: 4.2, fill: true }
+      - { type: circle, c: [524, 972], r: 4.3, fill: true }
+      - { type: circle, c: [510, 828], r: 4.3, fill: true }
+      - { type: circle, c: [605, 930], r: 4.4, fill: true }
+      - { type: circle, c: [472, 935], r: 4.4, fill: true }
+      - { type: circle, c: [573, 812], r: 4.5, fill: true }
+      - { type: circle, c: [564, 997], r: 4.5, fill: true }
+      - { type: circle, c: [467, 847], r: 4.6, fill: true }
+      - { type: circle, c: [626, 876], r: 4.6, fill: true }
+      - { type: circle, c: [487, 994], r: 4.7, fill: true }
+      - { type: circle, c: [528, 782], r: 4.7, fill: true }
+      - { type: circle, c: [615, 979], r: 4.7, fill: true }
+      - { type: circle, c: [439, 905], r: 4.8, fill: true }
+      - { type: circle, c: [614, 808], r: 4.8, fill: true }
+      - { type: circle, c: [535, 1033], r: 4.9, fill: true }
+      - { type: circle, c: [470, 795], r: 4.9, fill: true }
+      - { type: circle, c: [651, 919], r: 5.0, fill: true }
+      - { type: circle, c: [446, 982], r: 5.0, fill: true }
+      - { type: circle, c: [566, 757], r: 5.1, fill: true }
+      - { type: circle, c: [600, 1030], r: 5.1, fill: true }
+      - { type: circle, c: [423, 853], r: 5.2, fill: true }
+      - { type: circle, c: [653, 835], r: 5.2, fill: true }
+      - { type: circle, c: [491, 1047], r: 5.3, fill: true }
+      - { type: circle, c: [496, 748], r: 5.3, fill: true }
+      - { type: circle, c: [657, 977], r: 5.4, fill: true }
+      - { type: circle, c: [410, 943], r: 5.4, fill: true }
+      - { type: circle, c: [614, 757], r: 5.4, fill: true }
+      - { type: circle, c: [563, 1071], r: 5.5, fill: true }
+      - { type: circle, c: [429, 792], r: 5.5, fill: true }
+      - { type: circle, c: [682, 885], r: 5.6, fill: true }
+      - { type: circle, c: [442, 1033], r: 5.6, fill: true }
+      - { type: circle, c: [541, 716], r: 5.7, fill: true }
+      - { type: circle, c: [640, 1038], r: 5.7, fill: true }
+      - { type: circle, c: [390, 883], r: 5.8, fill: true }
+      - { type: circle, c: [662, 784], r: 5.8, fill: true }
+      - { type: circle, c: [512, 1091], r: 5.9, fill: true }
+      - { type: circle, c: [456, 734], r: 5.9, fill: true }
+      - { type: circle, c: [693, 952], r: 6.0, fill: true }
+      - { type: circle, c: [397, 992], r: 6.0, fill: true }
+      - { type: circle, c: [596, 710], r: 6.1, fill: true }
+      - { type: circle, c: [602, 1090], r: 6.1, fill: true }
+      - { type: circle, c: [390, 811], r: 6.1, fill: true }
+      - { type: circle, c: [700, 838], r: 6.2, fill: true }
+      - { type: circle, c: [454, 1083], r: 6.2, fill: true }
+      - { type: circle, c: [504, 690], r: 6.3, fill: true }
+      - { type: circle, c: [681, 1025], r: 6.3, fill: true }
+      - { type: circle, c: [366, 927], r: 6.4, fill: true }
+      - { type: circle, c: [654, 732], r: 6.4, fill: true }
+      - { type: circle, c: [546, 1123], r: 6.5, fill: true }
+      - { type: circle, c: [414, 740], r: 6.5, fill: true }
+      - { type: circle, c: [721, 912], r: 6.6, fill: true }
+      - { type: circle, c: [399, 1046], r: 6.6, fill: true }
+      - { type: circle, c: [566, 671], r: 6.7, fill: true }
+      - { type: circle, c: [646, 1092], r: 6.7, fill: true }
+      - { type: circle, c: [357, 847], r: 6.8, fill: true }
+      - { type: circle, c: [705, 783], r: 6.8, fill: true }
+      - { type: circle, c: [481, 1127], r: 6.8, fill: true }
+      - { type: circle, c: [460, 681], r: 6.9, fill: true }
+      - { type: circle, c: [719, 995], r: 6.9, fill: true }
+      - { type: circle, c: [355, 982], r: 7.0, fill: true }
+      - { type: circle, c: [633, 682], r: 7.0, fill: true }
+      - { type: circle, c: [590, 1141], r: 7.1, fill: true }
+      - { type: circle, c: [372, 763], r: 7.1, fill: true }
+      - { type: circle, c: [739, 858], r: 7.2, fill: true }
+      - { type: circle, c: [415, 1100], r: 7.2, fill: true }
+      - { type: circle, c: [524, 645], r: 7.3, fill: true }
+      - { type: circle, c: [691, 1076], r: 7.3, fill: true }
+      - { type: circle, c: [332, 897], r: 7.4, fill: true }
+      - { type: circle, c: [696, 725], r: 7.4, fill: true }
+      - { type: circle, c: [520, 1162], r: 7.5, fill: true }
+      - { type: circle, c: [413, 688], r: 7.5, fill: true }
+      - { type: circle, c: [750, 949], r: 7.5, fill: true }
+      - { type: circle, c: [358, 1042], r: 7.6, fill: true }
+      - { type: circle, c: [598, 640], r: 7.6, fill: true }
+      - { type: circle, c: [638, 1143], r: 7.7, fill: true }
+      - { type: circle, c: [335, 804], r: 7.7, fill: true }
+      - { type: circle, c: [745, 797], r: 7.8, fill: true }
+      - { type: circle, c: [444, 1150], r: 7.8, fill: true }
+      - { type: circle, c: [475, 633], r: 7.9, fill: true }
+      - { type: circle, c: [733, 1043], r: 7.9, fill: true }
+      - { type: circle, c: [319, 958], r: 8.0, fill: true }
+      - { type: circle, c: [672, 669], r: 8.0, fill: true }
+      - { type: circle, c: [567, 1184], r: 8.1, fill: true }
+      - { type: circle, c: [366, 713], r: 8.1, fill: true }
+      - { type: circle, c: [771, 891], r: 8.2, fill: true }
+      - { type: circle, c: [374, 1103], r: 8.2, fill: true }
+      - { type: circle, c: [553, 608], r: 8.2, fill: true }
+      - { type: circle, c: [689, 1127], r: 8.3, fill: true }
+      - { type: circle, c: [306, 858], r: 8.3, fill: true }
+      - { type: circle, c: [736, 733], r: 8.4, fill: true }
+      - { type: circle, c: [485, 1191], r: 8.4, fill: true }
+      - { type: circle, c: [423, 638], r: 8.5, fill: true }
+      - { type: circle, c: [769, 994], r: 8.5, fill: true }
+      - { type: circle, c: [319, 1024], r: 8.6, fill: true }
+      - { type: circle, c: [636, 620], r: 8.6, fill: true }
+      - { type: circle, c: [621, 1189], r: 8.7, fill: true }
+      - { type: circle, c: [323, 754], r: 8.7, fill: true }
+      - { type: circle, c: [780, 824], r: 8.8, fill: true }
+      - { type: circle, c: [404, 1160], r: 8.8, fill: true }
+      - { type: circle, c: [500, 592], r: 8.9, fill: true }
+      - { type: circle, c: [737, 1095], r: 8.9, fill: true }
+      - { type: circle, c: [288, 923], r: 8.9, fill: true }
+      - { type: circle, c: [714, 670], r: 9.0, fill: true }
+      - { type: circle, c: [536, 1218], r: 9.0, fill: true }
+      - { type: circle, c: [370, 661], r: 9.1, fill: true }
+      - { type: circle, c: [796, 933], r: 9.1, fill: true }
+      - { type: circle, c: [333, 1093], r: 9.2, fill: true }
+      - { type: circle, c: [589, 582], r: 9.2, fill: true }
+      - { type: circle, c: [677, 1177], r: 9.3, fill: true }
+      - { type: circle, c: [288, 811], r: 9.3, fill: true }
+      - { type: circle, c: [775, 753], r: 9.4, fill: true }
+      - { type: circle, c: [446, 1208], r: 9.4, fill: true }
+      - { type: circle, c: [443, 592], r: 9.5, fill: true }
+      - { type: circle, c: [779, 1045], r: 9.5, fill: true }
+      - { type: circle, c: [284, 995], r: 9.6, fill: true }
+      - { type: circle, c: [678, 612], r: 9.6, fill: true }
+      - { type: circle, c: [594, 1230], r: 9.6, fill: true }
+      - { type: circle, c: [321, 701], r: 9.7, fill: true }
+      - { type: circle, c: [810, 861], r: 9.7, fill: true }
+      - { type: circle, c: [361, 1157], r: 9.8, fill: true }
+      - { type: circle, c: [533, 558], r: 9.8, fill: true }
+      - { type: circle, c: [731, 1147], r: 9.9, fill: true }
+      - { type: circle, c: [264, 879], r: 9.9, fill: true }
+      - { type: circle, c: [755, 682], r: 10.0, fill: true }
+      - { type: circle, c: [499, 1244], r: 10.0, fill: true }
+      - { type: circle, c: [384, 611], r: 10.1, fill: true }
+      - { type: circle, c: [813, 982], r: 10.1, fill: true }
+      - { type: circle, c: [294, 1070], r: 10.2, fill: true }
+      - { type: circle, c: [630, 565], r: 10.2, fill: true }
+      - { type: circle, c: [655, 1224], r: 10.3, fill: true }
+      - { type: circle, c: [279, 758], r: 10.3, fill: true }
+      - { type: circle, c: [810, 784], r: 10.3, fill: true }
+      - { type: circle, c: [403, 1215], r: 10.4, fill: true }
+      - { type: circle, c: [471, 551], r: 10.4, fill: true }
+      - { type: circle, c: [781, 1100], r: 10.5, fill: true }
+      - { type: circle, c: [254, 956], r: 10.5, fill: true }
+      - { type: circle, c: [721, 616], r: 10.6, fill: true }
+      - { type: circle, c: [560, 1264], r: 10.6, fill: true }
+      - { type: circle, c: [328, 647], r: 10.7, fill: true }
+      - { type: circle, c: [834, 907], r: 10.7, fill: true }
+      - { type: circle, c: [319, 1144], r: 10.8, fill: true }
+      - { type: circle, c: [572, 532], r: 10.8, fill: true }
+      - { type: circle, c: [716, 1199], r: 10.9, fill: true }
+      - { type: circle, c: [248, 828], r: 10.9, fill: true }
+      - { type: circle, c: [795, 706], r: 11.0, fill: true }
+      - { type: circle, c: [456, 1260], r: 11.0, fill: true }
+  spiral-sets:
+    kind: shape.draw
+    items:
+      - { type: circle, c: [522, 921], r: 7.0, fill: true }
+      - { type: circle, c: [543, 857], r: 7.1, fill: true }
+      - { type: circle, c: [566, 942], r: 7.1, fill: true }
+      - { type: circle, c: [492, 889], r: 7.2, fill: true }
+      - { type: circle, c: [586, 863], r: 7.2, fill: true }
+      - { type: circle, c: [524, 972], r: 7.3, fill: true }
+      - { type: circle, c: [510, 828], r: 7.3, fill: true }
+      - { type: circle, c: [605, 930], r: 7.4, fill: true }
+      - { type: circle, c: [472, 935], r: 7.4, fill: true }
+      - { type: circle, c: [573, 812], r: 7.5, fill: true }
+      - { type: circle, c: [564, 997], r: 7.5, fill: true }
+      - { type: circle, c: [467, 847], r: 7.6, fill: true }
+      - { type: circle, c: [626, 876], r: 7.6, fill: true }
+      - { type: circle, c: [487, 994], r: 7.7, fill: true }
+      - { type: circle, c: [528, 782], r: 7.7, fill: true }
+      - { type: circle, c: [615, 979], r: 7.7, fill: true }
+      - { type: circle, c: [439, 905], r: 7.8, fill: true }
+      - { type: circle, c: [614, 808], r: 7.8, fill: true }
+      - { type: circle, c: [535, 1033], r: 7.9, fill: true }
+      - { type: circle, c: [470, 795], r: 7.9, fill: true }
+      - { type: circle, c: [651, 919], r: 8.0, fill: true }
+      - { type: circle, c: [446, 982], r: 8.0, fill: true }
+      - { type: circle, c: [566, 757], r: 8.1, fill: true }
+      - { type: circle, c: [600, 1030], r: 8.1, fill: true }
+      - { type: circle, c: [423, 853], r: 8.2, fill: true }
+      - { type: circle, c: [653, 835], r: 8.2, fill: true }
+      - { type: circle, c: [491, 1047], r: 8.3, fill: true }
+      - { type: circle, c: [496, 748], r: 8.3, fill: true }
+      - { type: circle, c: [657, 977], r: 8.4, fill: true }
+      - { type: circle, c: [410, 943], r: 8.4, fill: true }
+      - { type: circle, c: [614, 757], r: 8.4, fill: true }
+      - { type: circle, c: [563, 1071], r: 8.5, fill: true }
+      - { type: circle, c: [429, 792], r: 8.5, fill: true }
+      - { type: circle, c: [682, 885], r: 8.6, fill: true }
+      - { type: circle, c: [442, 1033], r: 8.6, fill: true }
+      - { type: circle, c: [541, 716], r: 8.7, fill: true }
+      - { type: circle, c: [640, 1038], r: 8.7, fill: true }
+      - { type: circle, c: [390, 883], r: 8.8, fill: true }
+      - { type: circle, c: [662, 784], r: 8.8, fill: true }
+      - { type: circle, c: [512, 1091], r: 8.9, fill: true }
+      - { type: circle, c: [456, 734], r: 8.9, fill: true }
+      - { type: circle, c: [693, 952], r: 9.0, fill: true }
+      - { type: circle, c: [397, 992], r: 9.0, fill: true }
+      - { type: circle, c: [596, 710], r: 9.1, fill: true }
+      - { type: circle, c: [602, 1090], r: 9.1, fill: true }
+      - { type: circle, c: [390, 811], r: 9.1, fill: true }
+      - { type: circle, c: [700, 838], r: 9.2, fill: true }
+      - { type: circle, c: [454, 1083], r: 9.2, fill: true }
+      - { type: circle, c: [504, 690], r: 9.3, fill: true }
+      - { type: circle, c: [681, 1025], r: 9.3, fill: true }
+      - { type: circle, c: [366, 927], r: 9.4, fill: true }
+      - { type: circle, c: [654, 732], r: 9.4, fill: true }
+      - { type: circle, c: [546, 1123], r: 9.5, fill: true }
+      - { type: circle, c: [414, 740], r: 9.5, fill: true }
+      - { type: circle, c: [721, 912], r: 9.6, fill: true }
+      - { type: circle, c: [399, 1046], r: 9.6, fill: true }
+      - { type: circle, c: [566, 671], r: 9.7, fill: true }
+      - { type: circle, c: [646, 1092], r: 9.7, fill: true }
+      - { type: circle, c: [357, 847], r: 9.8, fill: true }
+      - { type: circle, c: [705, 783], r: 9.8, fill: true }
+      - { type: circle, c: [481, 1127], r: 9.8, fill: true }
+      - { type: circle, c: [460, 681], r: 9.9, fill: true }
+      - { type: circle, c: [719, 995], r: 9.9, fill: true }
+      - { type: circle, c: [355, 982], r: 10.0, fill: true }
+      - { type: circle, c: [633, 682], r: 10.0, fill: true }
+      - { type: circle, c: [590, 1141], r: 10.1, fill: true }
+      - { type: circle, c: [372, 763], r: 10.1, fill: true }
+      - { type: circle, c: [739, 858], r: 10.2, fill: true }
+      - { type: circle, c: [415, 1100], r: 10.2, fill: true }
+      - { type: circle, c: [524, 645], r: 10.3, fill: true }
+      - { type: circle, c: [691, 1076], r: 10.3, fill: true }
+      - { type: circle, c: [332, 897], r: 10.4, fill: true }
+      - { type: circle, c: [696, 725], r: 10.4, fill: true }
+      - { type: circle, c: [520, 1162], r: 10.5, fill: true }
+      - { type: circle, c: [413, 688], r: 10.5, fill: true }
+      - { type: circle, c: [750, 949], r: 10.5, fill: true }
+      - { type: circle, c: [358, 1042], r: 10.6, fill: true }
+      - { type: circle, c: [598, 640], r: 10.6, fill: true }
+      - { type: circle, c: [638, 1143], r: 10.7, fill: true }
+      - { type: circle, c: [335, 804], r: 10.7, fill: true }
+      - { type: circle, c: [745, 797], r: 10.8, fill: true }
+      - { type: circle, c: [444, 1150], r: 10.8, fill: true }
+      - { type: circle, c: [475, 633], r: 10.9, fill: true }
+      - { type: circle, c: [733, 1043], r: 10.9, fill: true }
+      - { type: circle, c: [319, 958], r: 11.0, fill: true }
+      - { type: circle, c: [672, 669], r: 11.0, fill: true }
+      - { type: circle, c: [567, 1184], r: 11.1, fill: true }
+      - { type: circle, c: [366, 713], r: 11.1, fill: true }
+      - { type: circle, c: [771, 891], r: 11.2, fill: true }
+      - { type: circle, c: [374, 1103], r: 11.2, fill: true }
+      - { type: circle, c: [553, 608], r: 11.2, fill: true }
+      - { type: circle, c: [689, 1127], r: 11.3, fill: true }
+      - { type: circle, c: [306, 858], r: 11.3, fill: true }
+      - { type: circle, c: [736, 733], r: 11.4, fill: true }
+      - { type: circle, c: [485, 1191], r: 11.4, fill: true }
+      - { type: circle, c: [423, 638], r: 11.5, fill: true }
+      - { type: circle, c: [769, 994], r: 11.5, fill: true }
+      - { type: circle, c: [319, 1024], r: 11.6, fill: true }
+      - { type: circle, c: [636, 620], r: 11.6, fill: true }
+      - { type: circle, c: [621, 1189], r: 11.7, fill: true }
+      - { type: circle, c: [323, 754], r: 11.7, fill: true }
+      - { type: circle, c: [780, 824], r: 11.8, fill: true }
+      - { type: circle, c: [404, 1160], r: 11.8, fill: true }
+      - { type: circle, c: [500, 592], r: 11.9, fill: true }
+      - { type: circle, c: [737, 1095], r: 11.9, fill: true }
+      - { type: circle, c: [288, 923], r: 11.9, fill: true }
+      - { type: circle, c: [714, 670], r: 12.0, fill: true }
+      - { type: circle, c: [536, 1218], r: 12.0, fill: true }
+      - { type: circle, c: [370, 661], r: 12.1, fill: true }
+      - { type: circle, c: [796, 933], r: 12.1, fill: true }
+      - { type: circle, c: [333, 1093], r: 12.2, fill: true }
+      - { type: circle, c: [589, 582], r: 12.2, fill: true }
+      - { type: circle, c: [677, 1177], r: 12.3, fill: true }
+      - { type: circle, c: [288, 811], r: 12.3, fill: true }
+      - { type: circle, c: [775, 753], r: 12.4, fill: true }
+      - { type: circle, c: [446, 1208], r: 12.4, fill: true }
+      - { type: circle, c: [443, 592], r: 12.5, fill: true }
+      - { type: circle, c: [779, 1045], r: 12.5, fill: true }
+      - { type: circle, c: [284, 995], r: 12.6, fill: true }
+      - { type: circle, c: [678, 612], r: 12.6, fill: true }
+      - { type: circle, c: [594, 1230], r: 12.6, fill: true }
+      - { type: circle, c: [321, 701], r: 12.7, fill: true }
+      - { type: circle, c: [810, 861], r: 12.7, fill: true }
+      - { type: circle, c: [361, 1157], r: 12.8, fill: true }
+      - { type: circle, c: [533, 558], r: 12.8, fill: true }
+      - { type: circle, c: [731, 1147], r: 12.9, fill: true }
+      - { type: circle, c: [264, 879], r: 12.9, fill: true }
+      - { type: circle, c: [755, 682], r: 13.0, fill: true }
+      - { type: circle, c: [499, 1244], r: 13.0, fill: true }
+      - { type: circle, c: [384, 611], r: 13.1, fill: true }
+      - { type: circle, c: [813, 982], r: 13.1, fill: true }
+      - { type: circle, c: [294, 1070], r: 13.2, fill: true }
+      - { type: circle, c: [630, 565], r: 13.2, fill: true }
+      - { type: circle, c: [655, 1224], r: 13.3, fill: true }
+      - { type: circle, c: [279, 758], r: 13.3, fill: true }
+      - { type: circle, c: [810, 784], r: 13.3, fill: true }
+      - { type: circle, c: [403, 1215], r: 13.4, fill: true }
+      - { type: circle, c: [471, 551], r: 13.4, fill: true }
+      - { type: circle, c: [781, 1100], r: 13.5, fill: true }
+      - { type: circle, c: [254, 956], r: 13.5, fill: true }
+      - { type: circle, c: [721, 616], r: 13.6, fill: true }
+      - { type: circle, c: [560, 1264], r: 13.6, fill: true }
+      - { type: circle, c: [328, 647], r: 13.7, fill: true }
+      - { type: circle, c: [834, 907], r: 13.7, fill: true }
+      - { type: circle, c: [319, 1144], r: 13.8, fill: true }
+      - { type: circle, c: [572, 532], r: 13.8, fill: true }
+      - { type: circle, c: [716, 1199], r: 13.9, fill: true }
+      - { type: circle, c: [248, 828], r: 13.9, fill: true }
+      - { type: circle, c: [795, 706], r: 14.0, fill: true }
+      - { type: circle, c: [456, 1260], r: 14.0, fill: true }
+
+sides:
+  front:
+    ops:
+      - { op: brush,   params: { angle_deg: 0 } }
+      - { op: plate,   mask: card, metal: metal.red }
+      - { op: spray, kind: glitter, mask: card, params: { color: ["#5a0a14", "#8a1222", "#3a060c", "#b0263a"], flake_um: 240, density: 1.0, binder: matte } }
+      - { op: emboss,  mask: [vine, vine-thorns], params: { height_mm: 0.1 } }
+      - { op: plate,   mask: [vine, vine-thorns], metal: metal.black }
+      - { op: emboss,  mask: band-sets, params: { height_mm: 0.1, soft: 0.8 } }
+      - { op: plate,   mask: band-sets, metal: metal.black }
+      - { op: emboss,  mask: band-studs, params: { height_mm: 0.22, soft: 2.4 } }
+      - { op: plate,   mask: band-studs, metal: metal.stones }
+      - { op: emboss,  mask: [rule, edge], params: { height_mm: 0.09 } }
+      - { op: plate,   mask: [rule, edge], metal: metal.shine }
+      - op: print
+        mask: window
+        image:
+          src: ../assets/megan-fox-window.jpg
+          focus: [0.5, 0.55]
+          filters:
+            - { kind: grain, amount: 0.02 }
+      - { op: foil, mask: sparkles, metal: metal.shine, params: { emboss: 0.3 } }
+      - { op: foil, mask: signature, place: { signature: sig-front }, metal: metal.gold, params: { emboss: 0.6 } }
+
+  back:
+    ops:
+      - { op: brush,   params: { angle_deg: 0 } }
+      - { op: plate,   mask: card, metal: metal.red }
+      - { op: spray, kind: glitter, mask: card, params: { color: ["#5a0a14", "#8a1222", "#3a060c", "#b0263a"], flake_um: 240, density: 1.0, binder: matte } }
+      - { op: emboss,  mask: [vine, vine-thorns], params: { height_mm: 0.1 } }
+      - { op: plate,   mask: [vine, vine-thorns], metal: metal.black }
+      - { op: emboss,  mask: band-sets, params: { height_mm: 0.1, soft: 0.8 } }
+      - { op: plate,   mask: band-sets, metal: metal.black }
+      - { op: emboss,  mask: band-studs, params: { height_mm: 0.22, soft: 2.4 } }
+      - { op: plate,   mask: band-studs, metal: metal.stones }
+      - { op: emboss,  mask: [rule, edge], params: { height_mm: 0.09 } }
+      - { op: plate,   mask: [rule, edge], metal: metal.shine }
+      - { op: emboss,  mask: filigree, params: { height_mm: 0.08 } }
+      - { op: plate,   mask: filigree, metal: metal.silver }
+      - { op: engrave, mask: filigree-holes, params: { depth_mm: 0.05 } }
+      - { op: enamel,  mask: filigree-holes, color: enamel.black }
+      - { op: emboss,  mask: filigree-stones, params: { height_mm: 0.22, soft: 2.6 } }
+      - { op: plate,   mask: filigree-stones, metal: metal.stones }
+      - { op: emboss,  mask: spiral-sets, params: { height_mm: 0.1, soft: 0.8 } }
+      - { op: plate,   mask: spiral-sets, metal: metal.black }
+      - { op: emboss,  mask: spiral, params: { height_mm: 0.22, soft: 2.4 } }
+      - { op: plate,   mask: spiral, metal: metal.stones }
+
+render:
+  lights: [-1, 0, 1]
+  bench: "#0a0507"
+produce:
+  separations: per-op
