@@ -1,7 +1,7 @@
 // Runs inside the sandboxed render frame, before the engine. Answers the app's commands over postMessage:
 //   poster  → one draw, cut out and scaled to several widths (WebP blobs)
 //   anchors → where each part's mask sits (for the numbered pins)
-//   encode  → the whole timeline as an MP4 (WebCodecs + mp4-muxer), with progress
+//   encode  → the whole timeline as an MP4 (WebCodecs + mp4-muxer), with its soundtrack when it has one, with progress
 //   dispose → frees the WebGL context before the frame is reused
 import { Muxer, ArrayBufferTarget } from 'mp4-muxer';
 
@@ -66,6 +66,34 @@ const CODECS = [
   ['av1', 'av01.0.08M.08', {}],
 ];
 
+// the soundtrack's codec: AAC where the browser has it, else Opus (Chrome on Linux has no AAC encoder)
+const SR = 48000;
+async function audioCodec() {
+  if (typeof AudioEncoder === 'undefined') return null;
+  for (const [name, codec] of [['aac', 'mp4a.40.2'], ['opus', 'opus']]) {
+    const cfg = { codec, sampleRate: SR, numberOfChannels: 2, bitrate: 192000 };
+    try { if ((await AudioEncoder.isConfigSupported(cfg)).supported) return { name, cfg }; } catch { /* try the next */ }
+  }
+  return null;
+}
+async function encodeAudio(buf, pick, muxer) {
+  let failed = null;
+  const enc = new AudioEncoder({ output: (chunk, meta) => muxer.addAudioChunk(chunk, meta), error: (e) => { failed = e; } });
+  enc.configure(pick.cfg);
+  try {
+    const L = buf.getChannelData(0), R = buf.getChannelData(buf.numberOfChannels > 1 ? 1 : 0), step = 4800;
+    for (let o = 0; o < buf.length; o += step) {
+      if (failed) throw failed;
+      const n = Math.min(step, buf.length - o), data = new Float32Array(n * 2);
+      data.set(L.subarray(o, o + n), 0); data.set(R.subarray(o, o + n), n);
+      const ad = new AudioData({ format: 'f32-planar', sampleRate: SR, numberOfFrames: n, numberOfChannels: 2, timestamp: Math.round(o * 1e6 / SR), data });
+      enc.encode(ad); ad.close();
+    }
+    await enc.flush();
+    if (failed) throw failed;
+  } finally { if (enc.state !== 'closed') enc.close(); }
+}
+
 async function encode({ fps = 24, width = 1080, bitrate = 5e6 }, id) {
   const g = await gtReady;
   if (!g.video) throw new Error('this piece has no timeline');
@@ -78,7 +106,10 @@ async function encode({ fps = 24, width = 1080, bitrate = 5e6 }, id) {
     try { if ((await VideoEncoder.isConfigSupported(cfg)).supported) { pick = { name, cfg }; break; } } catch { /* try the next */ }
   }
   if (!pick) throw new Error('no video codec available in this browser');
-  const muxer = new Muxer({ target: new ArrayBufferTarget(), video: { codec: pick.name, width: w, height: h, frameRate: fps }, fastStart: 'in-memory' });
+  // the soundtrack is rendered first (offline, faster than real time), so the muxer knows it has an audio track
+  const sound = g.sound ? await g.soundBuffer(SR) : null, apick = sound ? await audioCodec() : null;
+  const muxer = new Muxer({ target: new ArrayBufferTarget(), video: { codec: pick.name, width: w, height: h, frameRate: fps },
+    ...(apick ? { audio: { codec: apick.name, numberOfChannels: 2, sampleRate: SR } } : {}), fastStart: 'in-memory' });
   let failed = null;
   const enc = new VideoEncoder({ output: (chunk, meta) => muxer.addVideoChunk(chunk, meta), error: (e) => { failed = e; } });
   enc.configure(pick.cfg);
@@ -99,8 +130,10 @@ async function encode({ fps = 24, width = 1080, bitrate = 5e6 }, id) {
   } finally {
     if (enc.state !== 'closed') enc.close();
   }
+  if (apick) await encodeAudio(sound, apick, muxer);
   muxer.finalize();
-  return { blob: new Blob([muxer.target.buffer], { type: 'video/mp4' }), width: w, height: h, fps, seconds: T, codec: pick.name };
+  return { blob: new Blob([muxer.target.buffer], { type: 'video/mp4' }), width: w, height: h, fps, seconds: T, codec: pick.name,
+    audio: apick ? apick.name : sound ? 'none: this browser cannot encode audio' : null };
 }
 
 async function dispose() { try { (await Promise.race([gtReady, Promise.resolve(null)]))?.dispose(); } catch { /* already gone */ } return true; }

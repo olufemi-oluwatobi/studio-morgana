@@ -531,8 +531,10 @@ void main(){
   const FLIP_MS = 760;
   // the moments maps must be rebuilt: coats, drips and reveals
   const allSteps = S.elements.flatMap(e => Object.values(e.faces).flat());
-  const windows = allSteps.flatMap(s => [s.params?.t0 != null ? [s.params.t0, s.params.t0 + (s.params.dur || 1) + (s.params.drips ? 2.6 : 0)] : null, s.reveal ? [s.reveal.t0, s.reveal.t0 + s.reveal.dur] : null].filter(Boolean));
-  const busy = (t) => windows.some(([a, b]) => t >= a - .05 && t <= b + .05);
+  const winOf = (steps) => steps.flatMap(s => [s.params?.t0 != null ? [s.params.t0, s.params.t0 + (s.params.dur || 1) + (s.params.drips ? 2.6 : 0)] : null, s.reveal ? [s.reveal.t0, s.reveal.t0 + s.reveal.dur] : null].filter(Boolean));
+  const inWin = (ws, t) => ws.some(([a, b]) => t >= a - .05 && t <= b + .05);
+  const windows = winOf(allSteps);
+  const busy = (t) => inWin(windows, t);
   const DIRS = { bottom: [0, 1], top: [0, -1], left: [-1, 0], right: [1, 0] };
   // where an element is at time t: its entrance, its glides and its exit
   function pose(e, t) {
@@ -620,7 +622,9 @@ void main(){
     for (const f of b.e.flips) if (t >= f.t0) a += 180 * easeIO(clamp((t - f.t0) / f.dur));
     return a;
   };
-  const refresh = (t) => { for (const b of built) for (const k of Object.keys(b.surf)) { const f = b.surf[k]; if (!f.tex) continue; const maps = compose(f.P, t); [0, 1, 2, 3, 4, 6].forEach((i) => { gl.bindTexture(gl.TEXTURE_2D, f.tex[i]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, maps[i]); }); } };
+  // only elements with a coat or reveal under way at t (or just before) are recomposed; all of them after a jump
+  for (const b of built) b.win = winOf(Object.values(b.e.faces).flat());
+  const refresh = (t, all) => { for (const b of built) if (all || inWin(b.win, t) || inWin(b.win, lastT)) for (const k of Object.keys(b.surf)) { const f = b.surf[k]; if (!f.tex) continue; const maps = compose(f.P, t); [0, 1, 2, 3, 4, 6].forEach((i) => { gl.bindTexture(gl.TEXTURE_2D, f.tex[i]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, maps[i]); }); } };
   // bare: no background, no cast shadow, no edge band; alpha is the silhouette (clean cut-outs for posters)
   let bare = false;
   let light = [0, 0], manual = false, frames = 0, tf = performance.now(), lastT = -1, lastFace = null;
@@ -630,7 +634,8 @@ void main(){
   };
   const render = (t, now) => {
     if (V) {
-      if (busy(t) || busy(lastT) || lastT < 0 || Math.abs(t - lastT) > .5) refresh(t);
+      const jump = lastT < 0 || Math.abs(t - lastT) > .5;
+      if (jump || busy(t) || busy(lastT)) refresh(t, jump);
       lastT = t;
       if (!manual) light = [-.35 + Math.sin(t * .4) * .25, -.15 + Math.sin(t * .3) * .08];
     } else if (!manual) light = [Math.sin(now / 2300) * .5, Math.cos(now / 3100) * .3];
@@ -668,11 +673,26 @@ void main(){
   };
   gl.uniform1f(U('uZoom'), 1); gl.uniform1f(U('uScale'), 1); gl.uniform1f(U('uAlpha'), 1);
   // playback with a scrub bar for videos
-  let playing = true, tPlay = 0, last = performance.now();
+  // sound (web/sound.js): the picture follows the audio clock while it plays, so the two cannot drift.
+  // Browsers only start sound after a click, so a video with sound opens paused.
+  const SND = V && S.sound && window.GTSound ? S.sound : null;
+  let playing = !SND, tPlay = 0, last = performance.now();
+  let ac = null, bufs = null, handle = null, clock = null, ticket = 0;
+  const soundOff = () => { ticket++; try { handle?.stop(); } catch { /* already stopped */ } handle = null; clock = null; };
+  const soundOn = async (t) => {
+    soundOff(); if (!SND || window.__capturing) return; const mine = ticket;
+    try {
+      ac ||= new AudioContext({ latencyHint: 'playback' }); await ac.resume();
+      bufs ||= await GTSound.decode(ac, SND);
+      if (mine !== ticket || !playing) return;
+      const when = ac.currentTime + .06; handle = GTSound.schedule(ac, SND, bufs, t, when); clock = { when, from: t };
+    } catch (e) { console.warn('sound:', e); }
+  };
   if (V) {
     const bar = document.getElementById('bar'), sc = document.getElementById('scrub'), pb = document.getElementById('play'), tc = document.getElementById('tc');
-    bar.hidden = false; pb.onclick = () => { playing = !playing; pb.textContent = playing ? 'Pause' : 'Play'; };
-    sc.oninput = () => { playing = false; pb.textContent = 'Play'; tPlay = sc.value / 1000 * T; };
+    bar.hidden = false; pb.textContent = playing ? 'Pause' : 'Play';
+    pb.onclick = () => { playing = !playing; pb.textContent = playing ? 'Pause' : 'Play'; if (playing) soundOn(tPlay); else soundOff(); };
+    sc.oninput = () => { playing = false; pb.textContent = 'Play'; soundOff(); tPlay = sc.value / 1000 * T; };
     setInterval(() => { sc.value = Math.round(tPlay / T * 1000); tc.textContent = tPlay.toFixed(1) + ' s'; }, 100);
   }
   const cards = built.filter(b => b.surf.back);
@@ -694,20 +714,30 @@ void main(){
   };
   const loop = (now) => { const dt = (now - last) / 1000; last = now;
     tickFlips(now);
-    if (!window.__capturing) { if (V && playing) tPlay = (tPlay + dt) % T; render(V ? tPlay : 0, now); }
+    if (!window.__capturing) {
+      if (V && playing) {
+        tPlay = clock && ac?.state === 'running' ? Math.max(clock.from, clock.from + ac.currentTime - clock.when) : tPlay + dt;
+        if (tPlay >= T) { tPlay %= T; if (SND) soundOn(tPlay); }
+      }
+      render(V ? tPlay : 0, now);
+    }
     if (!V) updateHud();
     requestAnimationFrame(loop); };
   window.__gt = {
-    frame: (t) => { window.__capturing = true; render(t, 0); gl.finish(); return cv.toDataURL('image/jpeg', .93); },
+    frame: (t) => { if (handle) soundOff(); window.__capturing = true; render(t, 0); gl.finish(); return cv.toDataURL('image/jpeg', .93); },
     // draw one moment into the canvas and stop the live loop; { bare: true } draws only the lit surfaces on transparent
     draw: (t, o = {}) => {
-      window.__capturing = true; bare = !!o.bare;
+      if (handle) soundOff(); window.__capturing = true; bare = !!o.bare;
       if (bare) gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       try { render(t, 0); gl.finish(); } finally { bare = false; gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); }
       return cv;
     },
     canvas: cv, scene: S,
-    dispose: () => { window.__capturing = true; gl.getExtension('WEBGL_lose_context')?.loseContext(); },
+    dispose: () => { window.__capturing = true; soundOff(); gl.getExtension('WEBGL_lose_context')?.loseContext(); },
+    // the soundtrack, rendered offline for export: an AudioBuffer, or a WAV file as base64
+    sound: SND, soundBuffer: (sr = 48000) => SND ? GTSound.render(SND, T, sr) : Promise.resolve(null),
+    soundWav: async (sr = 48000) => { if (!SND) return null; const u = new Uint8Array(GTSound.wav(await GTSound.render(SND, T, sr))); let s = '';
+      for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); },
     video: V, buildMs, steps: allSteps.length, faces: built.map(b => Object.keys(b.surf)),
     setTilt: (x, y) => { manual = true; light = [x, y]; }, show, flip,
     fps: () => frames / ((performance.now() - tf) / 1000),

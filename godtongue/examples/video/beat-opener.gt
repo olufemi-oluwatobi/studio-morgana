@@ -1,0 +1,100 @@
+-- Budding Gilgamesh · a beat-cut opener (8 s, 120 bpm): one idea per bar, word · object · word, cut on the beat.
+-- Sound and picture share one clock: every time below is a beat or a bar.
+Let there be a flat video called beat-opener, 1920 by 1080, on #0b1322, 8 s long, fps 30.
+set the tempo to 120 bpm.
+
+-- ── the score: A minor, F, G, A minor ──────────────────────────────────────
+make an instrument called keys from a soft electric piano, reverb 0.35, volume 0.9.
+make an instrument called bass from a dark bass, volume 0.8.
+make an instrument called bell from a bell, reverb 0.5, volume 0.5.
+play "A3+C4+E4 ~ ~ ~ F3+A3+C4 ~ ~ ~ G3+B3+D4 ~ ~ ~ A3+C4+E4 ~ ~ ~" on the keys at bar 1, each 1 beat.
+play "F1 F1 F1 F1 G1 G1 G1 G1 A1 ~ ~ ~" on the bass at bar 2, each 1 beat, held 0.4 s.
+play "..x...x...x...x." on the hat from bar 1 to bar 5, volume 0.7.
+play "x...x...x...x..." on the kick from bar 2 to bar 4.
+play "....x.......x..." on the clap from bar 2 to bar 4.
+play the whoosh at beat 4, over 1 beat.
+play the whoosh at beat 8, over 1 beat.
+play the riser from bar 3, over 1 bar, volume 0.6.
+play the impact at bar 4.
+play "E5 A5~~" on the bell at bar 4, each 1 beat.
+play the pop at beat 2, volume 0.6.
+play the pop at beat 6, volume 0.6.
+play the pop at beat 10, volume 0.6.
+play the tick at beat 1, volume 0.5.
+play the tick at beat 3, volume 0.5.
+play the tick at beat 5, volume 0.5.
+play the tick at beat 7, volume 0.5.
+play the tick at beat 9, volume 0.5.
+play the tick at beat 11, volume 0.5.
+fade everything out at 7.4 s, over 0.6 s.
+
+-- ── bar 1 · cream: "Distribution [ziggurat] is terrain." ────────────────────
+make a sticker called s1 from ink, 1920 by 1080, at 960 540.
+draw a rectangle called s1-bg, 1920 by 1080, at 960 540.
+write "Distribution" called s1-a in Bodoni Moda, at 790 560, size 84, aligned right.
+write "is terrain." called s1-b in Bodoni Moda, at 1130 560, size 84, aligned left.
+enamel the s1-bg in #efe6d1.
+enamel the s1-a in #0b1322.
+enamel the s1-b in #b08a3e.
+reveal the s1-a at beat 1, over 0.25 s, fading.
+reveal the s1-b at beat 3, over 0.25 s, fading.
+remove the s1 at beat 4, to the left.
+
+make a sticker called zig from ink, 400 by 240, at 960 530.
+draw @ziggurat.svg called zig-art, at 20 20, scale 1.
+plate the zig-art with gold, satin.
+bring in the zig at beat 2, popping.
+remove the zig at beat 4, to the left.
+
+-- ── bar 2 · navy: "Every feed [rings] has a slope." ─────────────────────────
+make a sticker called s2 from ink, 1800 by 200, at 960 540.
+write "Every feed" called s2-a in Bodoni Moda, at 730 120, size 84, aligned right.
+write "has a slope." called s2-b in Bodoni Moda, at 1070 120, size 84, aligned left.
+enamel the s2-a in #efe6d1.
+enamel the s2-b in #c8a55f.
+reveal the s2-a at beat 5, over 0.25 s, fading.
+reveal the s2-b at beat 7, over 0.25 s, fading.
+remove the s2 at beat 8, fading.
+
+make a sticker called rings from ink, 280 by 280, at 960 530.
+draw a circle called ring-3, 260 big, at 140 140.
+draw a circle called ring-2, 180 big, at 140 140.
+draw a circle called ring-1, 100 big, at 140 140.
+draw a circle called ring-0, 28 big, at 140 140.
+hollow the ring-3 and the ring-2 and the ring-1, 3 wide.
+plate the ring-3 and the ring-2 and the ring-1 and the ring-0 with gold, satin.
+bring in the rings at beat 6, popping.
+pulse the rings, by 0.04, every 1 beat.
+remove the rings at beat 8, shrinking.
+
+-- ── bar 3 · "We map [diamond] the ground." ─────────────────────────────────
+make a sticker called s3 from ink, 1800 by 200, at 960 540.
+write "We map" called s3-a in Bodoni Moda, at 760 120, size 84, aligned right.
+write "the ground." called s3-b in Bodoni Moda, at 1040 120, size 84, aligned left.
+enamel the s3-a in #efe6d1.
+enamel the s3-b in #c8a55f.
+reveal the s3-a at beat 9, over 0.25 s, fading.
+reveal the s3-b at beat 11, over 0.25 s, fading.
+remove the s3 at beat 12, fading.
+
+make a sticker called gem from ink, 200 by 200, at 960 530, turned 45.
+draw a rectangle called gem-a, 110 by 110, at 100 100.
+draw a rectangle called gem-b, 70 by 70, at 100 100.
+hollow the gem-a, 3 wide.
+plate the gem-a and the gem-b with gold, satin.
+bring in the gem at beat 10, popping.
+turn the gem, every 2 s.
+remove the gem at beat 12, shrinking.
+
+-- ── bar 4 · the name ────────────────────────────────────────────────────────
+make a sticker called end from ink, 1300 by 360, at 960 540.
+write "BUDDING GILGAMESH" called end-name in Bodoni Moda, at 650 170, size 110.
+draw a rectangle called end-rule, 560 by 2, at 650 235.
+write "THE TERRAIN SERIES" called end-kick in Martian Mono, at 650 290, size 24.
+plate the end-name with gold.
+plate the end-rule with gold, satin.
+enamel the end-kick in #a9b0bd.
+reveal the end-rule at beat 14, over 1 beat, from the left.
+reveal the end-kick at beat 14.5, over 0.3 s, fading.
+bring in the end at bar 4, zooming.
+pulse the end, by 0.015, every 1 beat.

@@ -14,7 +14,8 @@ import { cutoutPath } from '../core/cutout.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-const MIME = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', gif: 'image/gif', svg: 'image/svg+xml' };
+const MIME = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', gif: 'image/gif', svg: 'image/svg+xml',
+  mp3: 'audio/mpeg', wav: 'audio/wav', ogg: 'audio/ogg', m4a: 'audio/mp4', aac: 'audio/aac', flac: 'audio/flac' };
 const STOCK = { brass: '#b8923f', stainless: '#b9bdc2', aluminium: '#c9ccd1', titanium: '#8f8a83', 'anodized-navy': '#17225e', 'anodized-midnight': '#0a1458', 'anodized-black': '#1c1e23' };
 const mixHex = (a, b, t = .5) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('');
 
@@ -114,8 +115,11 @@ export function toScene(doc) {
     };
   });
   for (const m of Object.values(doc.materials)) if (m.finish?.startsWith('holo') || m.finish === 'crystal') unsupported.add(m.finish);
+  // sound (packs/sound.js): clips are packed into the page like images; the rest is notes and levels
+  const sound = doc.sound && doc.video ? { ...doc.sound, clips: doc.sound.clips.map(c => { const a = doc.assets[c.asset];
+    return { ...c, src: `data:${MIME[a.path.split('.').pop().toLowerCase()] || 'audio/mpeg'};base64,${fs.readFileSync(a.path).toString('base64')}` }; }) } : null;
   return {
-    name: doc.name, kind: doc.kind === 'stage' ? 'stage' : 'card', video: doc.video || null, timeline,
+    name: doc.name, kind: doc.kind === 'stage' ? 'stage' : 'card', video: doc.video || null, timeline, sound,
     W, H, pxmm, bench: doc.stage?.background || c.bench, elements, unsupported: [...unsupported],
   };
 }
@@ -130,10 +134,11 @@ export default {
     const scene = toScene(doc);
     if (scene.unsupported.length) log?.(`web engine: not yet supported, skipped: ${scene.unsupported.join(', ')}`);
     const runtime = fs.readFileSync(path.join(HERE, '..', 'web', 'engine.js'), 'utf8');
+    const soundRuntime = scene.sound ? `<script>${fs.readFileSync(path.join(HERE, '..', 'web', 'sound.js'), 'utf8')}</script>` : '';
     const html = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(doc.name)}</title>
 <style>[hidden]{display:none!important}html,body{margin:0;height:100%;background:${scene.bench};overflow:hidden;font:12px system-ui,sans-serif;color:#9aa0a8}canvas{display:block;margin:auto;height:100vh;max-width:100vw;object-fit:contain;touch-action:none}#hud{position:fixed;left:12px;bottom:10px}button{position:fixed;right:12px;bottom:10px;font:inherit;padding:6px 12px;border-radius:6px;border:1px solid #444;background:#1b1d22;color:#ddd}</style></head>
 <body><canvas id="gl"></canvas><div id="hud"></div><button id="flip" hidden>Flip</button><div id="bar" hidden style="position:fixed;left:50%;transform:translateX(-50%);bottom:34px;display:flex;gap:10px;align-items:center;background:#000a;padding:6px 12px;border-radius:8px"><button id="play" style="position:static">Pause</button><input id="scrub" type="range" min="0" max="1000" value="0" style="width:min(60vw,420px)"><span id="tc" style="min-width:52px;color:#ddd">0.0 s</span></div>
-<script>window.SCENE=${JSON.stringify(scene)};</script><script>${runtime}</script></body></html>`;
+<script>window.SCENE=${JSON.stringify(scene)};</script>${soundRuntime}<script>${runtime}</script></body></html>`;
     fs.writeFileSync(path.join(outDir, 'index.html'), html);
     return { entry: 'index.html', files: ['index.html'] };
   },

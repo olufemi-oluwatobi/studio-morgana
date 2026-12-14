@@ -24,5 +24,5 @@ State at 12 Nov 2026, branch `morgana-p0`. Read this with `docs/morgana-executio
    - The execution table says golden tolerance is 2%; the code uses 0.1% (`TOL` in `test/web.js`). Fix the table.
 5. **Video speed.** Encoding renders every frame in the browser. That is fine with a graphics card, but about 0.6 s a frame with software graphics.
 6. **Rooms** do not render in the web engine.
-7. **Sound.** Deferred to the end.
+7. **Sound.** Phase 1 is in (tempo and beat times, synths and drums, notes, patterns, clips, fades, ducking, live playback, MP4 export). Left: more effects (delay, filter sweeps), TTS word timings ("at the word 'fixed'"), and video clips on the same clock.
 8. **Deploy.** The app runs locally (`wrangler dev --env offline`); it needs a Cloudflare account to deploy and to use Workers AI. Git is not pushed; no GitHub account is linked.

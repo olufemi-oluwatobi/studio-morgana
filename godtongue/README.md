@@ -90,7 +90,7 @@ Open `tools/studio/studio.html` in a browser. Pick a sample, edit the godtongue 
 | `core/` | the compiler: split statements, read words and units, expand `$variables`, dispatch verbs |
 | `packs/` | verbs and generators, each a plug-in (`card`, `elements`, `shapes`, `room`, …) |
 | `engines/` | `web.js` (default), `svg-preview.js`, `fancard-py.js` (reference only), `room.js` |
-| `web/` | the browser runtime (`engine.js`), capture and video tools (`capture.cjs`, `video.cjs`) |
+| `web/` | the browser runtime (`engine.js`, and `sound.js` for soundtracks), capture and video tools (`capture.cjs`, `video.cjs`) |
 | `tools/studio/` | the studio build and its page |
 | `examples/` | samples: `hello.gt`, the Goku card, `stage/`, `video/`, `canvas/`, `rooms/` |
 | `test/` | `run.js` (language tests), `web.js` (golden frames) |
@@ -107,6 +107,7 @@ Open `tools/studio/studio.html` in a browser. Pick a sample, edit the godtongue 
 - **Images** come from files next to the source: `print @photo.jpg in the window.`
 - **Stages and cards:** `place a card called ticket from @ticket.gt at 540 900, scale 0.6.` and `flip the card …` with a timing.
 - **Video:** a stage can carry a `timeline` with reveals, camera moves and captions; `web/video.cjs` exports it to MP4.
+- **Sound:** a video can carry a soundtrack (`packs/sound.js`, played by `web/sound.js` with Web Audio): a tempo, synths and drums, notes and drum patterns, recorded clips, fades and ducking. Once a tempo is set, any time in any sentence can be a beat or a bar ("bring in the coin at beat 9"). The player plays it in sync with the picture; `web/video.cjs` and the app's export add it to the MP4. See `examples/video/beat-opener.gt`; `node test/sound.js` checks it in a browser.
 
 `docs/properties.md` lists every word the language accepts, and `node bin/gt.js reference` prints the verbs with their examples.
 

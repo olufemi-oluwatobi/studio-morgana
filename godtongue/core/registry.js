@@ -15,6 +15,7 @@ export class Registry {
     this.styles = new Map(); this.styleList = [];
     this.words = new Map(); this.wordList = [];       // what "make" and "give" can apply: effects, states, transforms, motions
     this.finishers = [];                              // run once after the last statement
+    this.rewriters = [];                              // (ctx, toks) → toks, before a statement finds its verb
   }
   use(pack) { pack(this); return this; }
   verb(v) { this.verbList.push(v); for (const w of v.words) this.verbs.set(w, v); }
@@ -24,6 +25,8 @@ export class Registry {
   // reg.word({ words: ['glow', 'glowing'], kind: 'effect', help, example, apply(ctx, a) }): a known word for "make the x glow"
   word(w) { this.wordList.push(w); for (const k of w.words) this.words.set(k, w); }
   finish(fn) { this.finishers.push(fn); }
+  // reg.rewrite((ctx, toks) => toks): a pack can turn its own phrases into plain tokens for every verb ("at beat 9" → "at 5 s")
+  rewrite(fn) { this.rewriters.push(fn); }
   style(s) { this.styleList.push(s); for (const w of [s.name, ...(s.words || [])]) this.styles.set(w, s); }
 
   // multi-word lookup: longest phrase of words from the start of toks that names an entry

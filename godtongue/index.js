@@ -15,8 +15,9 @@ import room from './packs/room.js';
 import elements from './packs/elements.js';
 import english from './packs/english.js';
 import layout from './packs/layout.js';
+import sound from './packs/sound.js';
 
-export const PACKS = [materials, card, ops, text, art, shapes, styles, room, elements, english, layout];   // english, then layout: they build on the others
+export const PACKS = [materials, card, ops, text, art, shapes, styles, room, elements, english, layout, sound];   // english, then layout, then sound: they build on the others
 
 export function createRegistry(packs = PACKS) {
   const reg = new Registry();

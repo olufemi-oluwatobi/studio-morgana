@@ -15,7 +15,7 @@ Everything the platform can make, every property each part has, what the rendere
 
 | Status | Meaning | Properties |
 | --- | --- | --- |
-| yes | rendered, and the plain-English words reach it | 161 |
+| yes | rendered, and the plain-English words reach it | 171 |
 | older words | rendered, but only verbs the plain-English layer replaces reach it (create, draw, set, glide, bring in, …) | 20 |
 | partly | some values reachable, some not | 16 |
 | **no word** | rendered, but nothing in the language reaches it | 4 |
@@ -93,6 +93,7 @@ The craft operations (emboss, engrave, deboss, etch, plate, foil, inlay, spray, 
 | `canvas` | object |  | Present for a canvas (see Canvas). | Let there be a canvas … | yes |
 | `stage` | object |  | Present for a stage or video (see Stage and video). | Let there be a stage / video … | yes |
 | `video` | object |  | Present for a video (see Stage and video). | Let there be a video …, 5 s long | yes |
+| `sound` | object |  | A video's soundtrack: tempo, instruments, notes, clips, fades (see Sound). | set the tempo to 96 bpm · play … | yes |
 | `assets` | map | `{}` | Files the piece uses (photos, drawings, placed cards), by key, with their hash. | @photo.jpg anywhere a file is named | yes |
 | `materials` | map | `{}` | Every material the steps use, defined once (see Materials). | (from make, plate, enamel, mix …) | compiler |
 | `layers` | map | `{}` | Every thing drawn or written, by name (see Things). | Let there be …, Write … | yes |
@@ -326,6 +327,22 @@ The craft operations (emboss, engrave, deboss, etch, plate, foil, inlay, spray, 
 | `captions[]` | { text, t0, dur, marks } |  | Captions that appear word by word; marked words take a colour. | caption "TEXT" at 2 s, for 3 s, "word" in #e94f37 | yes |
 | `captionStyle` | { font, size, color, y, weight } | `Jost 60` | How captions look. | style the captions in Jost, size 62, #1d1b18, at 1560 | yes |
 | `camera[]` | { t0, dur, to, zoom } |  | The camera moves and zooms. | glide the camera to 700 600, zoom 1.2, at 9 s, over 0.5 s | older words |
+
+### Sound
+
+`doc.sound` · A video's soundtrack, played live in the page and rendered into the exported video (web/sound.js, Web Audio). All times are seconds; beats and bars become seconds when the piece is compiled.
+
+| Property | Type | Default | What it does | How to say it | Status |
+| --- | --- | --- | --- | --- | --- |
+| `tempo` | beats per minute |  | The tempo. Once set, any time in any sentence can be a beat or a bar. | set the tempo to 96 bpm · bring in the coin at beat 9 · over 2 beats | yes |
+| `beatsPerBar` | number | `4` | Beats in a bar. | set the tempo to 120 bpm, 3 beats a bar | yes |
+| `offset` | seconds | `0` | When beat 1 falls (a pickup before the music starts). | set the tempo to 96 bpm, starting at 0.4 s | yes |
+| `instruments.<name>` | { preset, drum, volume, pan, reverb, octave, brightness, attack, release, soft, hard, bright, dark, warm, short, long, wide } |  | An instrument: a synth (piano, keys, pad, strings, pluck, bass, sub, lead, bell, marimba, organ, sine, triangle, square, sawtooth) or a drum or effect (kick, snare, hat, open-hat, clap, rim, tom, shaker, tick, pop, impact, whoosh, riser). A drum named in "play" needs no "make". | make an instrument called keys from a soft piano, volume 0.8, reverb 0.3 | yes |
+| `notes[].i / t / d / p / v / line` | { i, t, d, p, v } |  | Every note: instrument, start, length, pitch (MIDI; none for drums) and loudness. | play "C4 E4 G4" on the keys at bar 1, each 0.5 beat · play "x...x..." on the kick from bar 1 to bar 9 · play the impact at 2 s | yes |
+| `clips[].name / asset / t / role / volume / until / skip / line` | { name, asset, t, role, volume, until, skip } |  | A recorded sound file: the voice, or music. | play @voice.mp3 as the voice at 0.5 s, volume 0.9 | yes |
+| `fades[].target / t / d / to / from / line` | { target, t, d, to, from } |  | A level moving over time, on the music, the voice, everything, or one instrument or clip. | fade the music out at 35 s, over 2 s · fade the music down to 0.3 at 4 s | yes |
+| `duck[].bus / under / amount / line` | { bus, under, amount } |  | One sound dips while another plays. | duck the music under the voice, by 0.7 | yes |
+| `levels.<name>` | 0–1 | `1` | A standing level for the music, the voice, everything, or one instrument or clip. | set the volume of the music to 0.8 | yes |
 
 ### Materials
 
@@ -770,7 +787,6 @@ Every first word a sentence can start with.
 | `element` | (internal) the element form of "make": make a paper \| card \| piece \| plate \| sheet called … from <body>, W by H, at X Y. |
 | `slam` | Slam an element down onto the stage at a time, like a rubber stamp: "slam the sell-stamp in at 7 s." |
 | `remove` | Take an element off the stage at a time: "remove the title at 4 s, to the left." Or in place: shrinking, fading or sinking. |
-| `fade` | Fade an element in or out over time: "fade in the title at 1 s, over 0.5 s." "fade out the title at 4 s, over 0.4 s." |
 | `float`, `pulse`, `sway`, `bob`, `breathe`, `rock` | Motion that keeps going for the whole video: "float the badge, 14 high, every 3 s." "pulse the button, by 0.06, every 1.2 s." "sway the tag, 5 degrees, every 2 s." A wheel that keeps turning: "turn the wheel, every 4 s." |
 | `glide` | Move an element (or the camera) to a new place over time: "glide the chart to 540 700, turned 3, at 9 s, over 0.6 s." "glide the camera to 700 600, zoom 1.2, at 9 s, over 0.5 s." The motion eases in and out unless you add: linear, ease-in, ease-out, overshoot, bounce or elastic. |
 | `caption`, `say` | A caption that appears word by word: caption "TEXT" at T s, for D s, "keyword" in #colour. |
@@ -779,11 +795,15 @@ Every first word a sentence can start with.
 | `bring`, `send` | Change stacking: "bring the memo to the front", "send the seal to the back", "send the seal behind the memo". In a video, "bring in the memo at 1 s, from the left" makes an entrance; instead of a side it can arrive popping, rising, zooming or fading. |
 | `mix` | Mix a paint from pigments (Kubelka-Munk, like real paint): parts, "a touch of", "a little"; then a finish. |
 | `let` | Brings a thing into being: "Let there be a flat canvas called poster, 1080 by 1350." "Let there be a circle called sun, 330 big, at 800 330." Several at once, instead of a loop: "Let there be 9 circles called orbit, at 540 560, the first 70 big, each 70 bigger than the last.", "… in a row, 46 apart", "… in a grid 8 by 5, 46 apart, from 70 70", "… in a ring around 540 560, 450 out", "each turned 30 more". Afterwards "the orbits" means all of them, and "the third orbit", "the last orbit" or "every other orbit" picks some. Also names a value: "Let gold be #ffb347." Layout: "Let the margin be 120.", "Let text be in Jost, size 26, aligned left.", "Let a heading be Martian Mono, size 26, tracking 6, brass." Things can be placed when they are made ("…, under the heading, 40 apart", "…, pointing right, in the play"). A table: "Let there be a table called playlist, 1436 by 448, at 800 650, 8 rows, columns at 28, 78, 818 and 1398 right, in Jost, size 24." |
-| `make` | Applies a known word to a thing. A colour or material: "make the card #10131f", "make the title gold". An effect: glow, shadowed, outlined, frosted, grainy, vignetted. A state: grayscale, blurred 6, 40% see-through, uppercase. A transform: bigger, 780 wide, turned -24, flipped, line up on the left. A motion (video): float, pulse, sway, spin, fade in. Details follow as commas, and several words can share a sentence: "make the title gold, shadowed and uppercase." (Also shapes a zone: "make the window 756 by 1345.") |
 | `give` | Gives a thing something it has: "give the title a shadow, 10 down, blur 14", "give the card the colour #10131f", "give the card a vignette of 0.35". Also sets one value: "give the title a size of 170", "give the glow a width of 90" (width, blur, strength, colour, opacity). |
 | `move` | Puts a thing somewhere else: "move the badge to 540 300", "move the badge 40 right, 20 down". With a time it travels there (an object in a video): "move the ball to 880 300 over 1.4 s, bouncing" (bouncing, elastic, overshooting, linear, ease-in, ease-out). Or by words: "move the badge under the title, 20 apart", "move the badge in the panel, at the top right, 16 in". |
 | `change` | A change over time, for an object in a video: "change the title to invisible over 0.5 s", "change the badge to 120% size for 0.5 s, then back", "change the tag to turned 20 over 1 s". States: visible, invisible, N% size, N times bigger, turned N. "for N s" holds it and returns; "then back" returns after a moment. Use "move" for place. |
 | `when`, `once`, `after` | An event in a video: the rest of the sentence happens at that moment. Moments: "the video starts", "the video reaches 2 s" (or "after 2 s"), "the video ends", and what an object does: "the ball arrives" (its move ends), "the title appears", "the title leaves". Chain them, so nobody adds up seconds. |
+| `set` | Set a room setting: exposure, daylight, bulb, bounces, size (pixels). For sound: "set the tempo to 96 bpm." (then times can be beats and bars) and "set the volume of the music to 0.8." |
+| `make` | Applies a known word to a thing. A colour or material: "make the card #10131f", "make the title gold". An effect: glow, shadowed, outlined, frosted, grainy, vignetted. A state: grayscale, blurred 6, 40% see-through, uppercase. A transform: bigger, 780 wide, turned -24, flipped, line up on the left. A motion (video): float, pulse, sway, spin, fade in. Details follow as commas, and several words can share a sentence: "make the title gold, shadowed and uppercase." (Also shapes a zone: "make the window 756 by 1345.") An instrument: "make an instrument called keys from a soft piano, volume 0.8, reverb 0.3." Synths: piano, keys, pad, strings, pluck, bass, sub, lead, bell, marimba, organ, sine, triangle, square, sawtooth. Drums and effects: kick, snare, hat, open-hat, clap, rim, tom, shaker, tick, pop, impact, whoosh, riser. Options: volume, pan (-1 to 1), reverb (0 to 1), octave, brightness, attack, release; soft, bright, dark, short, long. |
+| `play` | Play notes, a drum pattern, one hit or a recorded clip. Notes: play "C4 E4 G4 B4" on the keys at bar 1, each 0.5 beat (chords join with +: "C3+E3+G3"; - is a rest, ~ holds the last note). A pattern: play "x...x...x..x.x.." on the kick from bar 1 to bar 9 (x a hit, X a hard hit, o a soft one; 16 steps fill a bar). One hit: play the impact at 2 s. A clip: play @voice.mp3 as the voice at 0.5 s, volume 0.9. |
+| `fade` | Fade an element in or out over time: "fade in the title at 1 s, over 0.5 s." "fade out the title at 4 s, over 0.4 s." Sound too: "fade the music out at 35 s, over 2 s." "fade in the music at 0 s, over 1 s." "fade the music down to 0.3 at 4 s." |
+| `duck` | Lower one sound while another plays: "duck the music under the voice, by 0.7." (0.7 takes it down to 30%). |
 
 ## Engines
 

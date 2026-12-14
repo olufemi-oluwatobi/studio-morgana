@@ -1,5 +1,6 @@
 // godtongue tests: good cards compile, broken cards fail with a clear message on the right line.
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { compile, createRegistry } from '../index.js';
@@ -266,7 +267,28 @@ ok('reports every problem in one run', many.diagnostics.filter(d => d.level === 
     ok('motion: reveals, camera, captions', mv.ok && mv.doc.timeline.reveals.price.dur === 2.6 && mv.doc.timeline.camera.length === 3 && mv.doc.timeline.captions.length === 8 && mv.doc.timeline.captions[0].marks[0].text === 'snap back');
     ok('ink body for stamps', mv.ok && mv.doc.elements['sell-stamp'].body.family === 'ink');
     const bad = compile('create a canvas called x.', { baseDir: ex });
-    ok('canvas needs a size', !bad.ok && /needs a size/.test(bad.diagnostics[0].msg)); }
+    ok('canvas needs a size', !bad.ok && /needs a size/.test(bad.diagnostics[0].msg));
+    // sound: tempo, beats and bars as times, notes, patterns, hits, clips, fades, ducking
+    const SV = 'Let there be a flat video called v, 400 by 400, on #111111, 8 s long.\nset the tempo to 120 bpm.\nLet there be a card called ball, of kraft, 100 by 100, at 200 200.\n';
+    const sd = compile(SV + 'play "x...x...x...x..." on the kick from bar 1 to bar 3.\nplay "C4+E4+G4 ~ - A4~" on the piano at bar 2, each 1 beat.\nplay the impact at beat 9.\nplay the whoosh at 3 s, over 2 beats.\nfade the music out at bar 4, over 1 bar.\nbring in the ball at beat 3, popping.\npulse the ball, by 0.05, every beat.\nfade in the ball at bar 2, over half a beat.', { baseDir: ex });
+    const N = sd.doc?.sound?.notes || [], by = (i) => N.filter(n => n.i === i);
+    ok('sound: drum pattern fills its bars', sd.ok && by('kick').length === 8 && by('kick')[1].t === .5 && by('kick')[7].t === 3.5, JSON.stringify(sd.diagnostics));
+    ok('sound: chords, holds and rests', sd.ok && by('piano').length === 4 && by('piano')[0].t === 2 && by('piano')[0].d === 1 && by('piano')[3].p === 69 && by('piano')[3].d === 1 && by('piano')[3].t === 3.5);
+    ok('sound: one hit, a sweep', sd.ok && by('impact')[0].t === 4 && by('whoosh')[0].d === 1);
+    ok('sound: beats and bars are times for every verb', sd.ok && sd.doc.elements.ball.enter.t0 === 1 && sd.doc.elements.ball.loops[0].period === .5 && sd.doc.elements.ball.fades[0].t0 === 2 && sd.doc.elements.ball.fades[0].dur === .25 && sd.doc.sound.fades[0].t === 6 && sd.doc.sound.fades[0].d === 2);
+    const nt = compile('Let there be a flat video called v, 400 by 400, 4 s long.\nLet there be a card called ball, of kraft, 100 by 100, at 200 200.\nbring in the ball at beat 3.', { baseDir: ex });
+    ok('sound: beats need a tempo', !nt.ok && /tempo/.test(nt.diagnostics[0].msg));
+    const bi = compile(SV + 'make an instrument called keys from a soft electric piano, reverb 0.3, octave -1.\nplay "Bb2 F#3" on the keys at 0 s, each 0.25 s.\nplay "C9" on the trumpet at 0 s.', { baseDir: ex });
+    ok('sound: instruments and note names', bi.doc.sound.instruments.keys.preset === 'keys' && bi.doc.sound.instruments.keys.soft && bi.doc.sound.instruments.keys.octave === -1 && bi.doc.sound.notes[0].p === 46 && bi.doc.sound.notes[1].p === 54 && bi.diagnostics.some(d => /trumpet/.test(d.msg)));
+    { const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'gt-sound-')), w = Buffer.alloc(44 + 800);
+      w.write('RIFF', 0); w.writeUInt32LE(36 + 800, 4); w.write('WAVEfmt ', 8); w.writeUInt32LE(16, 16); w.writeUInt16LE(1, 20); w.writeUInt16LE(1, 22); w.writeUInt32LE(8000, 24); w.writeUInt32LE(16000, 28); w.writeUInt16LE(2, 32); w.writeUInt16LE(16, 34); w.write('data', 36); w.writeUInt32LE(800, 40);
+      fs.writeFileSync(path.join(tmp, 'vo.wav'), w);
+      const cl = compile(SV + 'play @vo.wav as the voice at 0.5 s.\nplay "x" on the kick at 0 s.\nduck the music under the voice, by 0.7.\nset the volume of the music to 0.8.', { baseDir: tmp });
+      const c0 = cl.doc?.sound?.clips?.[0];
+      ok('sound: a voice clip, ducking, levels', cl.ok && c0.name === 'voice' && c0.role === 'voice' && c0.t === .5 && cl.doc.sound.duck[0].amount === .7 && cl.doc.sound.levels.music === .8, JSON.stringify(cl.diagnostics));
+      const sc = toScene(cl.doc); ok('sound: clips are packed into the page', /^data:audio\/wav;base64,/.test(sc.sound.clips[0].src)); }
+    const ns = compile('Let there be a flat video called v, 400 by 400, 4 s long.\nset the tempo to 96 bpm.', { baseDir: ex });
+    ok('sound: a tempo alone adds no soundtrack', ns.ok && !ns.doc.sound); }
   const L = compile(fs.readFileSync(path.join(rx, 'lagos-lounge.gt'), 'utf8'), { baseDir: rx });
   const R = L.doc.room;
   ok('lounge: shots, panorama and walk', R.shots.length === 8 && R.panoramas.length === 1 && R.walks.length === 1, JSON.stringify([R.shots.length, R.panoramas?.length, R.walks?.length]));

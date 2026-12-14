@@ -79,7 +79,7 @@ function toTokens(v) {   // batch values: numbers, files, colours, text
   const s = String(v).trim();
   if (/^-?\d+(\.\d+)?$/.test(s)) return [{ t: 'num', v: parseFloat(s), unit: null }];
   if (/^#[0-9a-f]{3,6}$/i.test(s)) return [{ t: 'color', v: s.toLowerCase() }];
-  if (/\.(jpe?g|png|webp|svg|gif)$/i.test(s)) return [{ t: 'asset', v: s.replace(/^@/, '') }];
+  if (/\.(jpe?g|png|webp|svg|gif|mp3|wav|ogg|m4a|aac|flac)$/i.test(s)) return [{ t: 'asset', v: s.replace(/^@/, '') }];
   return [{ t: 'str', v: s }];
 }
 
@@ -152,6 +152,7 @@ function makeContext(doc, reg, diagnostics, baseDir, assetDirs) {
       if (!toks.length) return;
       const isDefine = toks[0].t === 'word' && toks[0].v === 'define';
       if (!(isDefine && toks[1]?.t === 'word')) toks = fold(ctx, expand(ctx, toks, isDefine));   // object definitions keep their $settings unexpanded
+      for (const rw of reg.rewriters || []) toks = rw(ctx, toks);
       const hit = reg.match(reg.verbs, toks, 0, 3);
       if (!hit) {
         const w = toks[0].t === 'word' ? toks[0].v : show(toks[0]);

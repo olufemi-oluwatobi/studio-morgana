@@ -28,6 +28,8 @@ export async function audit() {
     for (const k of keys(d.stage)) need(`stage.stage.${k}`, w);
     for (const k of keys(d.video)) need(`stage.video.${k}`, w);
     for (const k of keys(d.timeline)) need(`timeline.${k}`, w);
+    for (const k of keys(d.sound)) need(`sound.${k}`, w);
+    for (const [list, xs] of [['notes', d.sound?.notes], ['clips', d.sound?.clips], ['fades', d.sound?.fades], ['duck', d.sound?.duck]]) for (const x of xs || []) for (const k of keys(x)) need(`sound.${list}.${k}`, w);
     for (const z of Object.values(d.zones)) for (const k of keys(z)) need(`zone.${k}`, w);
     for (const L of Object.values(d.layers)) {
       const part = L.kind === 'vector' ? 'shape' : L.kind;
