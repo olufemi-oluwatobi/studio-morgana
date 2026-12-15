@@ -43,8 +43,9 @@ function textSvg(name, L, asText, skip) {
 
 // one SVG per step: the step's area in white on transparent, carrying only the layers and fonts it uses
 // (text as outlines; asText keeps it as text, for SVG export that stays editable)
-export function maskSvg(doc, area, { asText = false } = {}) {
-  const [W, H] = doc.card.grid, defs = [], filters = new Set(), fonts = new Map();
+export function maskSvg(doc, area, { asText = false, size = null } = {}) {
+  // an element bigger than the frame (a band that slides across it) gets a mask as big as itself
+  const W = Math.max(doc.card.grid[0], size?.[0] || 0), H = Math.max(doc.card.grid[1], size?.[1] || 0), defs = [], filters = new Set(), fonts = new Map();
   for (const [fam, rel] of Object.entries(doc.fonts || {})) if (doc.assets[rel]) own(fam, doc.assets[rel].path);
   const refs = [...area.terms, ...(area.minus || []), ...(area.within || [])];
   for (const name of new Set(refs.map(t => t.ref))) {
@@ -55,7 +56,9 @@ export function maskSvg(doc, area, { asText = false } = {}) {
     else if (L?.kind === 'text') defs.push(textSvg(name, L, asText, new Set(Object.values(doc.layers).filter(P => P.kind === 'picked' && P.from === name).flatMap(P => P.glyphs))));
     else if (L?.kind === 'picked') { const set = shapeText(doc.layers[L.from]); defs.push(`<path id="L-${name}" fill="#fff" d="${set ? L.glyphs.map(n => set.glyphs[n]?.d || '').join('') : ''}"/>`); }
     else if (L?.kind === 'signature') defs.push(`<text id="L-${name}" transform="translate(${L.center[0]} ${L.center[1]}) rotate(${L.rotate_deg})" font-family="${esc(L.font.family)}, cursive" font-size="${L.size}" textLength="${L.max_width}" lengthAdjust="spacingAndGlyphs" text-anchor="middle" fill="#fff">${esc(L.text)}</text>`);
-    else if (z?.rect) defs.push(`<rect id="L-${name}" x="${z.rect[0]}" y="${z.rect[1]}" width="${z.rect[2]}" height="${z.rect[3]}" rx="${z.r || 0}" fill="#fff"/>`);
+    // the card itself, on an element bigger than the frame, is the whole element
+    else if (z?.rect) { const r = name === 'card' && size && (size[0] > doc.card.grid[0] || size[1] > doc.card.grid[1]) ? [0, 0, size[0], size[1]] : z.rect;
+      defs.push(`<rect id="L-${name}" x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" rx="${z.r || 0}" fill="#fff"/>`); }
   }
   const flat = (id, v) => { if (!filters.has(id)) { filters.add(id); defs.push(`<filter id="${id}" filterUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 ${v} 0 0 0 0 ${v} 0 0 0 0 ${v} 0 0 0 1 0"/></filter>`); } return id; };
   const grow = (r, v) => { const id = `g${v}_${String(r).replace('.', '_')}`; if (!filters.has(id)) { filters.add(id); defs.push(`<filter id="${id}" filterUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}" color-interpolation-filters="sRGB"><feMorphology operator="dilate" radius="${r}"/><feColorMatrix values="0 0 0 0 ${v} 0 0 0 0 ${v} 0 0 0 0 ${v} 0 0 0 1 0"/></filter>`); } return id; };
@@ -74,7 +77,7 @@ const cardBody = (card) => ({
 });
 
 // a document's steps → what the runtime needs; d supplies the layers, zones, materials and assets they use
-function faceSet(d, sides, unsupported) {
+function faceSet(d, sides, unsupported, size = null) {
   const mat = (key) => {
     const m = d.materials[key] || {};
     if (m.type === 'enamel') return { metal: 0, rough: m.process === 'niello-inlay' ? .35 : .2, color: m.hex };
@@ -87,7 +90,7 @@ function faceSet(d, sides, unsupported) {
     return { metal: 1, rough: m.polish === 'mirror' ? .05 : m.polish === 'satin' ? .22 : .32, color: holo ? mixHex(hi, '#ffffff', .45) : mixHex(hi, lo, /black/.test(m.finish || '') ? .72 : .3), ...(holo ? { irid: 245, rough: .12 } : {}) };
   };
   const stepOf = (s) => {
-    const out = { op: s.op, line: s.line, params: s.params || {}, kind: s.kind, mask: 'data:image/svg+xml;base64,' + Buffer.from(maskSvg(d, s.area)).toString('base64') };
+    const out = { op: s.op, line: s.line, params: s.params || {}, kind: s.kind, mask: 'data:image/svg+xml;base64,' + Buffer.from(maskSvg(d, s.area, { size })).toString('base64') };
     if (s.material) out.mat = mat(s.material);
     if (s.op === 'texture' && s.params?.asset) { const a = d.assets[s.params.asset]; out.params = { ...out.params, src: `data:${MIME[a.path.split('.').pop().toLowerCase()]};base64,${fs.readFileSync(a.path).toString('base64')}` }; delete out.params.asset; }
     if (s.image) { const a = d.assets[s.image.asset], z = d.zones[s.image.zone] || d.zones.window, file = s.image.cutout ? cutoutPath(a.path) : a.path; out.image = { src: `data:${MIME[file.split('.').pop().toLowerCase()]};base64,${fs.readFileSync(file).toString('base64')}`, rect: s.image.rect || z.rect, focus: s.image.focus || [.5, .5], onFoil: !!s.on_foil, ...(s.image.filter ? { filter: s.image.filter } : {}), ...(s.image.duotone ? { duotone: s.image.duotone } : {}), ...(s.image.ink ? { ink: s.image.ink } : {}), ...(s.image.halftone ? { halftone: s.image.halftone } : {}), ...(s.image.shaded ? { shaded: true } : {}), ...(s.image.grade ? { grade: s.image.grade } : {}), ...(s.image.stipple ? { stipple: s.image.stipple } : {}) }; }
@@ -157,7 +160,7 @@ export function toScene(doc) {
     if (doc.kind === 'stage') {
       // a stage element is one face: its own steps, with reveals timed from the layers it draws
       const src = doc.sides[name]?.steps || [];
-      const steps = faceSet(doc, { front: { steps: src } }, unsupported).front;
+      const steps = faceSet(doc, { front: { steps: src } }, unsupported, e.size).front;
       steps.forEach((st, k) => { const hit = src[k].area?.terms.map(x => rv[x.ref]).find(Boolean); if (hit) st.reveal = hit; animators(doc, src[k], st); });
       return { name, ...e, ...(doc.canvas?.flat ? { flat: true } : {}), faces: { front: steps } };
     }

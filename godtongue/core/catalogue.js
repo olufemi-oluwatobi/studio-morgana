@@ -231,6 +231,7 @@ export const PARTS = [
       P('corners', 'px', 0, 'Corner radius.', '…, corners 40', 'ok'),
       P('thick_mm', 'mm', 'from the stock', 'Its thickness.', '…, 2 mm thick', 'partial', 'only when made'),
       P('up_mm', 'mm', 'from the stock', 'How far it lifts off the surface below (its shadow).', '…, up 3 mm', 'partial', 'only when made'),
+      P('lifted', 'yes/no', false, 'In a flat piece, only a lifted thing casts a shadow.', '…, up 3 mm · …, lifted', 'ok'),
       P('aged', '0–1', 0, 'Wear: yellowing, creases, dirt.', '…, aged 0.4', 'partial', 'only when made; no "make it aged"'),
       P('edge', '{ style: clean | torn | deckle | bevel, side }', 'from the stock', 'A torn, deckled or bevelled edge, on one side or all.', '…, torn top edge · deckled edges', 'partial', 'only when made; no "make the paper torn"'),
       P('held', 'yes/no', false, 'Held in a hand (the surface tilts with the light) rather than lying on the stage.', '', 'internal'),

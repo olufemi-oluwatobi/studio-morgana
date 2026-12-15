@@ -305,10 +305,11 @@
     // the shadow is the silhouette blurred by height; the maps are colour, material, height up, height down,
     // silhouette, shadow and flakes (glitter and metal flake density and size)
     // a flat piece is drawn from its colour and silhouette alone, so its other maps are 1 by 1: a full-frame flat
-    // background then costs two maps, not seven (an ink sticker casts no shadow either)
+    // background then costs two maps, not seven (an ink sticker casts no shadow either; in a flat piece only a lifted
+    // thing does: "up 4 mm" or "lifted")
     const lite = !!e.flat, ink = e.body.color === 'none';
     let sh = mk(1, 1);
-    if (!(lite && ink)) { sh = mk(w + 160, h + 160); const shx = sh.getContext('2d');
+    if (!(lite && (ink || !e.lifted))) { sh = mk(w + 160, h + 160); const shx = sh.getContext('2d');
       shx.filter = `blur(${2 + e.up_mm * PXMM * .9}px)`; shx.translate(80, 80); shx.fill(P.shape); }
     P.maps = [0, 0, 0, 0, 0, 0, 0, 0].map((_, i) => lite && i !== 0 && i !== 4 ? mk(1, 1) : mk(w, h)); P.maps[5] = sh;
     const o = P.maps[4].getContext('2d'); if (e.body.color !== 'none') { o.fillStyle = '#fff'; o.fill(P.shape); }
@@ -977,6 +978,7 @@ void main(){
   };
   await Promise.all(built.map(b => ensure(b, primary(b)).then(() => b.e.flips?.length && b.surf.back && ensure(b, 'back'))));
   const buildMs = performance.now() - t0;
+  const TIMES = { compose: 0, draw: 0, encode: 0 };
   const bg = [1, 3, 5].map(i => parseInt(S.bench.slice(i, i + 2), 16) / 255);
   const lin = (h) => [1, 3, 5].map(i => Math.pow(parseInt(h.slice(i, i + 2), 16) / 255, 2.2));
   const norm2 = (x, y) => { const l = Math.hypot(x, y); return [x / l, y / l]; }, norm3 = (x, y, z) => { const l = Math.hypot(x, y, z); return [x / l, y / l, z / l]; };
@@ -1050,12 +1052,19 @@ void main(){
       const f = clamp((t - k.t0) / (k.dur || .001)), to = hexRgb(k.to); c = c.map((v, i) => v + (to[i] - v) * f); a += (1 - a) * f; }
     return { rgb: c, a };
   }
-  function camera(t) {
+  // the camera. With shots, each shot has its own: it starts at rest, moves only by the camera keys written inside it,
+  // and a shot going out under a transition keeps its last push going (a linear move does not stop dead at the cut).
+  // A piece with no camera keys at all drifts in slowly (4% over the whole piece, or over each shot).
+  const shotOfKey = (k) => { let i = -1; (S.shots || []).forEach((sh, j) => { if (k.t0 >= sh.t0 - 1e-6) i = j; }); return i; };
+  function camera(t, shot = null) {
     const c = { x: W / 2, y: H / 2, zoom: 1 };
     if (!V) return c;
-    if (!TL.camera.length) { c.zoom = 1 + .04 * (t / T); return c; }
-    for (const k of TL.camera.slice().sort((a, b) => a.t0 - b.t0)) { if (t <= k.t0) break; const e = easeOf(k.ease)(clamp((t - k.t0) / k.dur));
-      if (k.to) { c.x += (k.to[0] - c.x) * e; c.y += (k.to[1] - c.y) * e; } if (k.zoom != null) c.zoom += (k.zoom - c.zoom) * e; }
+    const SH2 = S.shots || [], sh = shot != null && SH2.length ? SH2[shot] : null;
+    if (!TL.camera.length) { c.zoom = sh ? 1 + .04 * clamp((t - sh.t0) / (sh.dur + (SH2[shot + 1]?.in?.dur || 0))) : 1 + .04 * (t / T); return c; }
+    const keys = TL.camera.filter(k => !sh || shotOfKey(k) === shot).sort((a, b) => a.t0 - b.t0), past = sh && t > sh.t0 + sh.dur;
+    keys.forEach((k, i) => { if (t <= k.t0) return; const x = (t - k.t0) / k.dur;
+      const e = past && i === keys.length - 1 && k.ease === 'linear' && x > 1 ? x : easeOf(k.ease)(clamp(x));
+      if (k.to) { c.x += (k.to[0] - c.x) * e; c.y += (k.to[1] - c.y) * e; } if (k.zoom != null) c.zoom += (k.zoom - c.zoom) * e; });
     return c;
   }
   // ── the director (docs/when.md): before the first frame, play the timeline once, check every rule, and write each
@@ -1332,7 +1341,7 @@ void main() { gtOut = transition(gl_FragCoord.xy / uView); }`));
     if (V?.hold) t = Math.floor(t * V.hold + 1e-6) / V.hold;   // "drawn at 10 fps": the picture steps, like stop-motion
     if (V) {
       const jump = lastT < 0 || Math.abs(t - lastT) > .5;
-      if (jump || busy(t) || busy(lastT)) refresh(t, jump);
+      if (jump || busy(t) || busy(lastT)) { const r0 = performance.now(); refresh(t, jump); TIMES.compose = performance.now() - r0; } else TIMES.compose = 0;
       lastT = t;
       if (!manual) light = [-.35 + Math.sin(t * .4) * .25, -.15 + Math.sin(t * .3) * .08];
     } else if (!manual) light = [Math.sin(now / 2300) * .5, Math.cos(now / 3100) * .3];
@@ -1346,6 +1355,7 @@ void main() { gtOut = transition(gl_FragCoord.xy / uView); }`));
     const k = SH.length && V ? shotAt(t) : -1, tr = k > 0 && SH[k].in?.name && t < SH[k].t0 + SH[k].in.dur ? SH[k].in : null;
     const scene = (only, target = null) => {
       if (bare) gl.clearColor(0, 0, 0, 0); else gl.clearColor(bg[0], bg[1], bg[2], 1); gl.clear(gl.COLOR_BUFFER_BIT);
+      if (only != null) { const sc = camera(t, only); gl.uniform2f(U('uCam'), sc.x, sc.y); gl.uniform1f(U('uZoom'), sc.zoom); }
     for (const b of built) {
       const e = b.e; if (only != null && e.shot != null && e.shot !== only) continue;
       const q = pose(e, t); if (!q) continue;
@@ -1396,7 +1406,7 @@ void main() { gtOut = transition(gl_FragCoord.xy / uView); }`));
     else {
       const [fa, fb] = shotFbos();
       gl.bindFramebuffer(gl.FRAMEBUFFER, fa.fb); scene(k - 1, fa.fb); gl.bindFramebuffer(gl.FRAMEBUFFER, fb.fb); scene(k, fb.fb); gl.bindFramebuffer(gl.FRAMEBUFFER, P0?.fb ?? null);
-      mixShots(tr, fa.tex, fb.tex, Math.max(0, Math.min(1, (t - SH[k].t0) / tr.dur)));
+      mixShots(tr, fa.tex, fb.tex, easeOf(tr.ease || 'easeInOutSine')(Math.max(0, Math.min(1, (t - SH[k].t0) / tr.dur))));   // eased: it starts and lands softly
     }
     if (P0) fxChain(post, t, fxPool().slice(0, 4), null, false);
     if (TL.captions.length && drawCaptions(t)) {
@@ -1459,7 +1469,9 @@ void main() { gtOut = transition(gl_FragCoord.xy / uView); }`));
     if (!V) updateHud();
     requestAnimationFrame(loop); };
   window.__gt = {
-    frame: (t) => { if (handle) soundOff(); window.__capturing = true; render(t, 0); gl.finish(); return cv.toDataURL('image/jpeg', .93); },
+    // one frame as a JPEG; __gt.times says where its time went (compose: the 2D maps of moving faces, draw: the GPU, encode)
+    frame: (t) => { if (handle) soundOff(); window.__capturing = true; const a = performance.now(); render(t, 0); gl.finish(); const b = performance.now(); const u = cv.toDataURL('image/jpeg', .93); TIMES.draw = b - a - TIMES.compose; TIMES.encode = performance.now() - b; return u; },
+    get times() { return { ...TIMES }; },
     // draw one moment into the canvas and stop the live loop; { bare: true } draws only the lit surfaces on transparent
     draw: (t, o = {}) => {
       if (handle) soundOff(); window.__capturing = true; bare = !!o.bare;

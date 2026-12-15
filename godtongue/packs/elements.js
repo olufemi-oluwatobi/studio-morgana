@@ -86,7 +86,7 @@ export default function elements(reg) {
       const els = (ctx.doc.elements ||= {});
       els[name] = {
         kind, body, size: [w, h], at, turn: mods.turned != null ? num(mods.turned) : 0,
-        up_mm: mods.up ? ctx.mm(mods.up) : (body.family === 'paper' ? .3 : body.family === 'metal' ? 1 : .5),
+        up_mm: mods.up ? ctx.mm(mods.up) : (body.family === 'paper' ? .3 : body.family === 'metal' ? 1 : .5), ...(mods.up || mods.lifted ? { lifted: true } : {}),
         outline: flag(mods, 'round', 'circle', 'disc') ? 'circle' : 'rect', corners: mods.corners != null ? num(mods.corners) : 0,
         edge, aged: mods.aged != null ? num(mods.aged) : 0, order: Object.keys(els).length, line: ctx.line,
       };

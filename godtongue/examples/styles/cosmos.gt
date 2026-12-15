@@ -1,0 +1,113 @@
+-- Flat vector science · after the kurzgesagt-cosmos recipe (explainer-video, MIT): saturated flat shapes, soft light
+-- only on what glows (sun, crystal, beam), dark shapes touching bright fills with no outlines, a heavy geometric sans
+-- used sparingly ("White light", "Dispersion"). Our own scenes, drawn from shapes.
+Let there be a flat video called cosmos, 1920 by 1080, on #12253f, 15 s long, fps 30.
+set the tempo to 90 bpm.
+
+make an instrument called pad from a warm pad, reverb 0.6, volume 0.5.
+make an instrument called bells from a bell, reverb 0.5, volume 0.45.
+play "D3+F#3+A3 ~ ~ ~ ~ ~ ~ ~ B2+D3+F#3 ~ ~ ~ ~ ~ ~ ~ G2+B2+D3 ~ ~ ~ ~ ~ ~ ~" on the pad at 0 s, each 1 beat.
+play "A5 F#5 D5 ~ B5 A5 F#5 ~" on the bells at 5 s, each 0.5 beat.
+play the whoosh at 4.6 s, over 0.5 s.
+play the riser at 8.5 s, over 1.5 s, volume 0.5.
+play the impact at 10 s, volume 0.4.
+fade everything out at 14.2 s, over 0.8 s.
+Give everything a bloom, 15%.
+
+-- ── 1 · white light falls on a crystal ─────────────────────────────────────
+Let there be a shot called crystal, 5 s long.
+make a sticker called sky from ink, 1920 by 1080, at 960 540.
+draw a rectangle called sky-fill, 1920 by 1080, at 960 540.
+enamel the sky-fill in a gradient from #78EBF9 to #2f6fb5, angled 90.
+draw a circle called sun, 120 big, at 260 260.
+enamel the sun in #FFF6C8.
+glow the sun in #FFE58A, 140 wide.
+draw a rectangle called sea, 1920 by 330, at 960 915.
+enamel the sea in #56CFE0.
+draw a rectangle called foam, 1920 by 14, at 960 756.
+enamel the foam in #F2FFFA.
+draw a triangle called rock, 520 big, at 1300 820.
+enamel the rock in #153E32.
+draw a triangle called crystal, 230 big, at 1300 520.
+enamel the crystal in a gradient from #E9D5FF to #9B6BD6, angled 60.
+glow the crystal in #C692C6, 50 wide, 60% opacity.
+draw a shape called beam from 300 290 to 340 250 to 1240 505 to 1225 540, at 0 0.
+enamel the beam in #FFFDF2.
+glow the beam in #ffffff, 24 wide, 70% opacity.
+write "White light" called label in Jost 800, at 640 200, size 72.
+enamel the label in #0f2340.
+reveal the beam at 0.8 s, over 1 s, from the left.
+animate the label in letter by letter, popping, at 1.8 s, over 0.8 s.
+make the crystal wiggle, 3 far, turning 2, slow.
+
+Cut to the next shot with a circle iris, 0.6 s.
+
+-- ── 2 · it comes out as colours ─────────────────────────────────────────────
+Let there be a shot called spread, 5 s long.
+make a sticker called lab from ink, 1920 by 1080, at 960 540.
+draw a rectangle called lab-fill, 1920 by 1080, at 960 540.
+enamel the lab-fill in a radial gradient from #1d5a49 to #0b231c.
+draw a shape called in-beam from 0 500 to 0 540 to 720 545 to 720 520, at 0 0.
+enamel the in-beam in #FFFDF2.
+glow the in-beam in #ffffff, 30 wide.
+draw a triangle called prism, 380 big, at 820 560.
+enamel the prism in a gradient from #F3E8FF to #B488E8, angled 70.
+glow the prism in #C692C6, 50 wide, 60% opacity.
+draw a shape called b1 from 900 520 to 900 532 to 1920 300 to 1920 230, at 0 0.
+draw a shape called b2 from 900 532 to 900 544 to 1920 370 to 1920 300, at 0 0.
+draw a shape called b3 from 900 544 to 900 556 to 1920 440 to 1920 370, at 0 0.
+draw a shape called b4 from 900 556 to 900 568 to 1920 510 to 1920 440, at 0 0.
+draw a shape called b5 from 900 568 to 900 580 to 1920 580 to 1920 510, at 0 0.
+draw a shape called b6 from 900 580 to 900 592 to 1920 650 to 1920 580, at 0 0.
+draw a shape called b7 from 900 592 to 900 604 to 1920 720 to 1920 650, at 0 0.
+enamel the b1 in #FF5770.
+enamel the b2 in #FF9F45.
+enamel the b3 in #FFD349.
+enamel the b4 in #6EE07A.
+enamel the b5 in #36C5F0.
+enamel the b6 in #4F6BFF.
+enamel the b7 in #9B5CF6.
+reveal the in-beam at 0.2 s, over 0.6 s, from the left.
+reveal the b1 at 1 s, over 0.9 s, from the left.
+reveal the b2 at 1.08 s, over 0.9 s, from the left.
+reveal the b3 at 1.16 s, over 0.9 s, from the left.
+reveal the b4 at 1.24 s, over 0.9 s, from the left.
+reveal the b5 at 1.32 s, over 0.9 s, from the left.
+reveal the b6 at 1.4 s, over 0.9 s, from the left.
+reveal the b7 at 1.48 s, over 0.9 s, from the left.
+write "Dispersion" called label2 in Jost 800, at 1460 880, size 84.
+write "each colour bends a little differently" called sub2 in Jost 500, at 1460 950, size 34.
+enamel the label2 in #F2FFFA.
+enamel the sub2 in #A5D6BE.
+animate the label2 in letter by letter, rising, at 2.4 s, over 0.8 s.
+animate the sub2 in word by word, fading, at 3 s, over 0.8 s.
+glide the camera to 1000 540, zoom 1.08, at 0 s, over 5 s, gently.
+
+Cut to the next shot with a dreamy zoom, 0.8 s.
+
+-- ── 3 · a ringed world in a sky full of colour ─────────────────────────────
+Let there be a shot called world, 5 s long.
+make a sticker called space from ink, 1920 by 1080, at 960 540.
+draw a rectangle called space-fill, 1920 by 1080, at 960 540.
+enamel the space-fill in a gradient from #1f2560 to #7a4c8e, angled 90.
+draw a star called s1, 5 points, 10 big, 4 inner, at 240 180.
+draw a star called s2, 5 points, 7 big, 3 inner, at 520 300.
+draw a star called s3, 5 points, 12 big, 5 inner, at 1650 160.
+draw a star called s4, 5 points, 8 big, 3 inner, at 1420 320.
+draw a star called s5, 5 points, 6 big, 2 inner, at 860 140.
+enamel the s1 and the s2 and the s3 and the s4 and the s5 in #FFF6C8.
+draw an ellipse called ring-back, 900 by 150, at 960 600.
+hollow the ring-back, 26 wide.
+enamel the ring-back in #FFD349.
+draw a circle called planet, 260 big, at 960 600.
+enamel the planet in a gradient from #FF5770 to #FFBC84, angled 120.
+draw a curve called band-a from 720 520 through 960 545 to 1200 520, 30 wide.
+enamel the band-a in #ED278F.
+draw a curve called ring-front from 520 610 through 960 680 to 1400 610, 26 wide.
+enamel the ring-front in #FFD349.
+write "Every colour was already in the light." called end in Jost 800, at 960 940, size 60.
+enamel the end in #FFF6C8.
+reveal the ring-back drawn on at 0.3 s, over 1.4 s.
+reveal the ring-front drawn on at 0.9 s, over 0.8 s.
+animate the end in word by word, rising, at 1.6 s, over 1.4 s.
+glide the camera to 960 600, zoom 1.1, at 0 s, over 5 s, gently.

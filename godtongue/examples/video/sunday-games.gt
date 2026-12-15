@@ -1,0 +1,330 @@
+-- Sunday games · a vertical stats short: dark pitch, match cards, model vs market, word-by-word captions.
+-- Figures are examples for the template, not real odds.
+Let there be a flat video called sunday, 1080 by 1920, on #0a0a0a, 31 s long, fps 30.
+
+-- the pitch, barely there
+make a sticker called pitch from ink, 1080 by 1920, at 540 960.
+draw a line called p1 from 90 140 to 90 1780, 3 wide.
+draw a line called p2 from 990 140 to 990 1780, 3 wide.
+draw a line called p3 from 90 140 to 990 140, 3 wide.
+draw a line called p4 from 90 1780 to 990 1780, 3 wide.
+draw a line called p5 from 90 960 to 990 960, 3 wide.
+draw a line called p6 from 300 140 to 300 420, 3 wide.
+draw a line called p7 from 780 140 to 780 420, 3 wide.
+draw a line called p8 from 300 420 to 780 420, 3 wide.
+draw a line called p9 from 300 1500 to 300 1780, 3 wide.
+draw a line called p10 from 780 1500 to 780 1780, 3 wide.
+draw a line called p11 from 300 1500 to 780 1500, 3 wide.
+draw a circle called p12, 360 big, at 540 960, hollow 3.
+enamel the p1 and the p2 and the p3 and the p4 and the p5 and the p6 and the p7 and the p8 and the p9 and the p10 and the p11 and the p12 in #181818.
+
+-- sound: a whoosh between games, a soft hit when the market odds land (a voiceover goes in with: play @voice.mp3 as the voice)
+play the whoosh at 5.7 s, over 0.4 s, volume 0.5.
+play the whoosh at 16.0 s, over 0.4 s, volume 0.5.
+play the whoosh at 26.3 s, over 0.4 s, volume 0.5.
+play the impact at 13.1 s, volume 0.3.
+play the impact at 23.4 s, volume 0.3.
+
+style the captions in Inter 700, size 50, #ffffff, at 1470.
+
+-- ── the hook ──
+make a sticker called hook from ink, 1000 by 360, at 540 440.
+write "These are the games
+almost nobody will
+watch this Sunday." called head in Inter 800, at 500 150, size 74, leading 1.02, tracking -2.
+enamel the head in #ffffff.
+pick out "almost nobody" from the head as nobody.
+enamel the nobody in #F2C230.
+animate the head in word by word, rising, at 0.2 s, over 1.6 s.
+make a card called m1 from cardstock, 900 by 170, corners 28, at 540 760.
+enamel the card in #141414.
+draw a rectangle called m1-edge, 898 by 168, corners 27, hollow, 2 wide, at 450.0 85.0.
+enamel the m1-edge in #2c2c2c.
+write "Northbridge vs Halden" called m1-t in Inter 800, at 450 78, size 40.
+enamel the m1-t in #ffffff.
+write "Northland, Second Division" called m1-s in Inter 600, at 450 120, size 26.
+enamel the m1-s in #9a9a9a.
+draw a circle called m1-a, 50 big, at 92 85.0.
+enamel the m1-a in #b3202a.
+draw a circle called m1-a-ring, 50 big, at 92 85.0, hollow 3.
+enamel the m1-a-ring in #e8e8e8.
+write "NB" called m1-a-ini in Inter 800, at 92 94.0, size 24.
+enamel the m1-a-ini in #ffffff.
+draw a circle called m1-b, 50 big, at 808 85.0.
+enamel the m1-b in #1f4fa8.
+draw a circle called m1-b-ring, 50 big, at 808 85.0, hollow 3.
+enamel the m1-b-ring in #e8e8e8.
+write "HA" called m1-b-ini in Inter 800, at 808 94.0, size 24.
+enamel the m1-b-ini in #ffffff.
+make a card called m2 from cardstock, 900 by 170, corners 28, at 540 950.
+enamel the card in #141414.
+draw a rectangle called m2-edge, 898 by 168, corners 27, hollow, 2 wide, at 450.0 85.0.
+enamel the m2-edge in #2c2c2c.
+write "Rivermouth vs Stanmore" called m2-t in Inter 800, at 450 78, size 40.
+enamel the m2-t in #ffffff.
+write "Westmark, Premier League" called m2-s in Inter 600, at 450 120, size 26.
+enamel the m2-s in #9a9a9a.
+draw a circle called m2-a, 50 big, at 92 85.0.
+enamel the m2-a in #7a5600.
+draw a circle called m2-a-ring, 50 big, at 92 85.0, hollow 3.
+enamel the m2-a-ring in #e8e8e8.
+write "RV" called m2-a-ini in Inter 800, at 92 94.0, size 24.
+enamel the m2-a-ini in #ffffff.
+draw a circle called m2-b, 50 big, at 808 85.0.
+enamel the m2-b in #333333.
+draw a circle called m2-b-ring, 50 big, at 808 85.0, hollow 3.
+enamel the m2-b-ring in #e8e8e8.
+write "ST" called m2-b-ini in Inter 800, at 808 94.0, size 24.
+enamel the m2-b-ini in #ffffff.
+make a card called m3 from cardstock, 900 by 170, corners 28, at 540 1140.
+enamel the card in #141414.
+draw a rectangle called m3-edge, 898 by 168, corners 27, hollow, 2 wide, at 450.0 85.0.
+enamel the m3-edge in #2c2c2c.
+write "Kestrel vs Dunmore" called m3-t in Inter 800, at 450 78, size 40.
+enamel the m3-t in #ffffff.
+write "Eastvale, First League" called m3-s in Inter 600, at 450 120, size 26.
+enamel the m3-s in #9a9a9a.
+draw a circle called m3-a, 50 big, at 92 85.0.
+enamel the m3-a in #1c7a44.
+draw a circle called m3-a-ring, 50 big, at 92 85.0, hollow 3.
+enamel the m3-a-ring in #e8e8e8.
+write "KE" called m3-a-ini in Inter 800, at 92 94.0, size 24.
+enamel the m3-a-ini in #ffffff.
+draw a circle called m3-b, 50 big, at 808 85.0.
+enamel the m3-b in #6a1b9a.
+draw a circle called m3-b-ring, 50 big, at 808 85.0, hollow 3.
+enamel the m3-b-ring in #e8e8e8.
+write "DU" called m3-b-ini in Inter 800, at 808 94.0, size 24.
+enamel the m3-b-ini in #ffffff.
+bring in the m1 at 1.9 s, rising.
+bring in the m2 at 2.3 s, rising.
+bring in the m3 at 2.7 s, rising.
+make a sticker called fine from ink, 1000 by 90, at 540 1700.
+write "18+ · For information only. Stats and odds don't guarantee results. Gamble responsibly.
+Example figures, for the template." called fine-t in Inter 600, at 500 38, size 22, leading 1.3.
+enamel the fine-t in #6b6b6b.
+bring in the fine at 0.4 s, fading.
+remove the hook at 5.6 s, fading.
+remove the m1 at 5.6 s, fading.
+remove the m2 at 5.6 s, fading.
+remove the m3 at 5.6 s, fading.
+remove the fine at 5.6 s, fading.
+caption "These are the games" at 0.2 s, for 1.3 s, "the games" in #F2C230.
+caption "almost nobody will watch this Sunday." at 1.5 s, for 2 s, "almost nobody" in #F2C230.
+caption "That's where the good bets hide." at 3.6 s, for 2 s, "good bets hide" in #F2C230.
+
+-- ── number 1 ──
+make a card called g1 from cardstock, 900 by 210, corners 28, at 540 380.
+enamel the card in #141414.
+draw a rectangle called g1-edge, 898 by 208, corners 27, hollow, 2 wide, at 450.0 105.0.
+enamel the g1-edge in #2c2c2c.
+write "Number 1 · Northland, Second Division" called g1-n in Inter 600, at 450 46, size 26.
+enamel the g1-n in #9a9a9a.
+write "Northbridge vs Halden" called g1-t in Inter 800, at 450 104, size 40.
+enamel the g1-t in #ffffff.
+write "Sun 12:30 GMT · odds Fri" called g1-s in Inter 600, at 450 146, size 26.
+enamel the g1-s in #9a9a9a.
+draw a circle called g1-a, 50 big, at 92 117.0.
+enamel the g1-a in #b3202a.
+draw a circle called g1-a-ring, 50 big, at 92 117.0, hollow 3.
+enamel the g1-a-ring in #e8e8e8.
+write "NB" called g1-a-ini in Inter 800, at 92 126.0, size 24.
+enamel the g1-a-ini in #ffffff.
+draw a circle called g1-b, 50 big, at 808 117.0.
+enamel the g1-b in #1f4fa8.
+draw a circle called g1-b-ring, 50 big, at 808 117.0, hollow 3.
+enamel the g1-b-ring in #e8e8e8.
+write "HA" called g1-b-ini in Inter 800, at 808 126.0, size 24.
+enamel the g1-b-ini in #ffffff.
+bring in the g1 at 5.9 s, rising.
+make a card called g1s1 from cardstock, 420 by 230, corners 28, at 320 700.
+enamel the card in #141414.
+draw a rectangle called g1s1-edge, 418 by 228, corners 27, hollow, 2 wide, at 210.0 115.0.
+enamel the g1s1-edge in #2c2c2c.
+write "0.60" called g1s1-v in Inter 800, at 210.0 108, size 92.
+enamel the g1s1-v in #ffffff.
+write "Northbridge concede
+per home game" called g1s1-l in Inter 600, at 210.0 170, size 28, leading 1.15.
+enamel the g1s1-l in #9a9a9a.
+make a card called g1s2 from cardstock, 420 by 230, corners 28, at 760 700.
+enamel the card in #141414.
+draw a rectangle called g1s2-edge, 416 by 226, corners 27, hollow, 4 wide, at 210.0 115.0.
+enamel the g1s2-edge in #F2C230.
+write "2.67" called g1s2-v in Inter 800, at 210.0 108, size 92.
+enamel the g1s2-v in #F2C230.
+write "Halden concede per
+away game" called g1s2-l in Inter 600, at 210.0 170, size 28, leading 1.15.
+enamel the g1s2-l in #9a9a9a.
+bring in the g1s1 at 6.800000000000001 s, popping.
+bring in the g1s2 at 8.4 s, popping.
+remove the g1s1 at 10.100000000000001 s, fading.
+remove the g1s2 at 10.100000000000001 s, fading.
+make a sticker called g1p from ink, 1000 by 100, at 540 600.
+write "Northbridge to win" called g1p-t in Inter 800, at 500 70, size 54.
+enamel the g1p-t in #ffffff.
+bring in the g1p at 10.3 s, rising.
+make a card called g1m from cardstock, 280 by 230, corners 28, at 250 760.
+enamel the card in #141414.
+draw a rectangle called g1m-edge, 278 by 228, corners 27, hollow, 2 wide, at 140.0 115.0.
+enamel the g1m-edge in #2c2c2c.
+write "51%" called g1m-v in Inter 800, at 140.0 108, size 92.
+enamel the g1m-v in #ffffff.
+write "Model" called g1m-l in Inter 600, at 140.0 170, size 28, leading 1.15.
+enamel the g1m-l in #9a9a9a.
+make a card called g1f from cardstock, 280 by 230, corners 28, at 540 760.
+enamel the card in #141414.
+draw a rectangle called g1f-edge, 278 by 228, corners 27, hollow, 2 wide, at 140.0 115.0.
+enamel the g1f-edge in #2c2c2c.
+write "1.96" called g1f-v in Inter 800, at 140.0 108, size 92.
+enamel the g1f-v in #ffffff.
+write "Fair odds" called g1f-l in Inter 600, at 140.0 170, size 28, leading 1.15.
+enamel the g1f-l in #9a9a9a.
+make a card called g1k from cardstock, 280 by 230, corners 28, at 830 760.
+enamel the card in #141414.
+draw a rectangle called g1k-edge, 276 by 226, corners 27, hollow, 4 wide, at 140.0 115.0.
+enamel the g1k-edge in #F2C230.
+write "2.16" called g1k-v in Inter 800, at 140.0 108, size 92.
+enamel the g1k-v in #F2C230.
+write "Market" called g1k-l in Inter 600, at 140.0 170, size 28, leading 1.15.
+enamel the g1k-l in #9a9a9a.
+bring in the g1m at 10.9 s, popping.
+bring in the g1f at 12.0 s, popping.
+bring in the g1k at 13.100000000000001 s, popping.
+make a sticker called g1v from ink, 1000 by 140, at 540 1030.
+write "2.16 pays more than the risk" called g1v-t in Inter 800, at 500 50, size 44.
+enamel the g1v-t in #ffffff.
+pick out "2.16" from the g1v-t as g1vn.
+enamel the g1vn in #F2C230.
+write "The risk: they score just 1.2 a game at home." called g1v-r in Inter 600, at 500 112, size 30.
+enamel the g1v-r in #9a9a9a.
+bring in the g1v at 14.0 s, rising.
+remove the g1 at 16.0 s, fading.
+remove the g1p at 16.0 s, fading.
+remove the g1m at 16.0 s, fading.
+remove the g1f at 16.0 s, fading.
+remove the g1k at 16.0 s, fading.
+remove the g1v at 16.0 s, fading.
+caption "Number one." at 6.0 s, for 0.9 s.
+caption "Northbridge concede 0.6 at home." at 6.9 s, for 1.5 s, "0.6" in #F2C230.
+caption "Away, Halden concede 2.67." at 8.5 s, for 1.6 s, "2.67" in #F2C230.
+caption "Northbridge to win:" at 10.3 s, for 0.7 s.
+caption "the model says 51%." at 11.0 s, for 1 s, "51%" in #F2C230.
+caption "Fair odds: 1.96." at 12.100000000000001 s, for 1 s, "1.96" in #F2C230.
+caption "The market pays 2.16." at 13.2 s, for 1.2 s, "2.16" in #F2C230.
+caption "That gap is the bet." at 14.5 s, for 1.4 s, "the bet" in #F2C230.
+
+-- ── number 2 ──
+make a card called g2 from cardstock, 900 by 210, corners 28, at 540 380.
+enamel the card in #141414.
+draw a rectangle called g2-edge, 898 by 208, corners 27, hollow, 2 wide, at 450.0 105.0.
+enamel the g2-edge in #2c2c2c.
+write "Number 2 · Westmark, Premier League" called g2-n in Inter 600, at 450 46, size 26.
+enamel the g2-n in #9a9a9a.
+write "Rivermouth vs Stanmore" called g2-t in Inter 800, at 450 104, size 40.
+enamel the g2-t in #ffffff.
+write "Sun 12:30 GMT · odds Fri" called g2-s in Inter 600, at 450 146, size 26.
+enamel the g2-s in #9a9a9a.
+draw a circle called g2-a, 50 big, at 92 117.0.
+enamel the g2-a in #7a5600.
+draw a circle called g2-a-ring, 50 big, at 92 117.0, hollow 3.
+enamel the g2-a-ring in #e8e8e8.
+write "RV" called g2-a-ini in Inter 800, at 92 126.0, size 24.
+enamel the g2-a-ini in #ffffff.
+draw a circle called g2-b, 50 big, at 808 117.0.
+enamel the g2-b in #333333.
+draw a circle called g2-b-ring, 50 big, at 808 117.0, hollow 3.
+enamel the g2-b-ring in #e8e8e8.
+write "ST" called g2-b-ini in Inter 800, at 808 126.0, size 24.
+enamel the g2-b-ini in #ffffff.
+bring in the g2 at 16.2 s, rising.
+make a card called g2s1 from cardstock, 420 by 230, corners 28, at 320 700.
+enamel the card in #141414.
+draw a rectangle called g2s1-edge, 418 by 228, corners 27, hollow, 2 wide, at 210.0 115.0.
+enamel the g2s1-edge in #2c2c2c.
+write "5 of 6" called g2s1-v in Inter 800, at 210.0 108, size 92.
+enamel the g2s1-v in #ffffff.
+write "Rivermouth home games
+over 2.5" called g2s1-l in Inter 600, at 210.0 170, size 28, leading 1.15.
+enamel the g2s1-l in #9a9a9a.
+make a card called g2s2 from cardstock, 420 by 230, corners 28, at 760 700.
+enamel the card in #141414.
+draw a rectangle called g2s2-edge, 416 by 226, corners 27, hollow, 4 wide, at 210.0 115.0.
+enamel the g2s2-edge in #F2C230.
+write "4.4" called g2s2-v in Inter 800, at 210.0 108, size 92.
+enamel the g2s2-v in #F2C230.
+write "goals a game,
+Stanmore's last 5" called g2s2-l in Inter 600, at 210.0 170, size 28, leading 1.15.
+enamel the g2s2-l in #9a9a9a.
+bring in the g2s1 at 17.099999999999998 s, popping.
+bring in the g2s2 at 18.7 s, popping.
+remove the g2s1 at 20.4 s, fading.
+remove the g2s2 at 20.4 s, fading.
+make a sticker called g2p from ink, 1000 by 100, at 540 600.
+write "Over 2.5 goals" called g2p-t in Inter 800, at 500 70, size 54.
+enamel the g2p-t in #ffffff.
+bring in the g2p at 20.6 s, rising.
+make a card called g2m from cardstock, 280 by 230, corners 28, at 250 760.
+enamel the card in #141414.
+draw a rectangle called g2m-edge, 278 by 228, corners 27, hollow, 2 wide, at 140.0 115.0.
+enamel the g2m-edge in #2c2c2c.
+write "63%" called g2m-v in Inter 800, at 140.0 108, size 92.
+enamel the g2m-v in #ffffff.
+write "Model" called g2m-l in Inter 600, at 140.0 170, size 28, leading 1.15.
+enamel the g2m-l in #9a9a9a.
+make a card called g2f from cardstock, 280 by 230, corners 28, at 540 760.
+enamel the card in #141414.
+draw a rectangle called g2f-edge, 278 by 228, corners 27, hollow, 2 wide, at 140.0 115.0.
+enamel the g2f-edge in #2c2c2c.
+write "1.58" called g2f-v in Inter 800, at 140.0 108, size 92.
+enamel the g2f-v in #ffffff.
+write "Fair odds" called g2f-l in Inter 600, at 140.0 170, size 28, leading 1.15.
+enamel the g2f-l in #9a9a9a.
+make a card called g2k from cardstock, 280 by 230, corners 28, at 830 760.
+enamel the card in #141414.
+draw a rectangle called g2k-edge, 276 by 226, corners 27, hollow, 4 wide, at 140.0 115.0.
+enamel the g2k-edge in #F2C230.
+write "1.78" called g2k-v in Inter 800, at 140.0 108, size 92.
+enamel the g2k-v in #F2C230.
+write "Market" called g2k-l in Inter 600, at 140.0 170, size 28, leading 1.15.
+enamel the g2k-l in #9a9a9a.
+bring in the g2m at 21.2 s, popping.
+bring in the g2f at 22.299999999999997 s, popping.
+bring in the g2k at 23.4 s, popping.
+make a sticker called g2v from ink, 1000 by 140, at 540 1030.
+write "1.78 pays more than the risk" called g2v-t in Inter 800, at 500 50, size 44.
+enamel the g2v-t in #ffffff.
+pick out "1.78" from the g2v-t as g2vn.
+enamel the g2vn in #F2C230.
+write "The risk: Stanmore away, only 2 of 6 went over." called g2v-r in Inter 600, at 500 112, size 30.
+enamel the g2v-r in #9a9a9a.
+bring in the g2v at 24.299999999999997 s, rising.
+remove the g2 at 26.299999999999997 s, fading.
+remove the g2p at 26.299999999999997 s, fading.
+remove the g2m at 26.299999999999997 s, fading.
+remove the g2f at 26.299999999999997 s, fading.
+remove the g2k at 26.299999999999997 s, fading.
+remove the g2v at 26.299999999999997 s, fading.
+caption "Number two." at 16.3 s, for 0.9 s.
+caption "Five of Rivermouth's six home games went over." at 17.2 s, for 1.5 s, "went over" in #F2C230.
+caption "Stanmore's last five averaged 4.4." at 18.8 s, for 1.6 s, "4.4" in #F2C230.
+caption "Over 2.5 goals:" at 20.6 s, for 0.7 s.
+caption "the model says 63%." at 21.299999999999997 s, for 1 s, "63%" in #F2C230.
+caption "Fair is 1.58." at 22.4 s, for 1 s, "1.58" in #F2C230.
+caption "The market pays 1.78." at 23.5 s, for 1.2 s, "1.78" in #F2C230.
+caption "Same story." at 24.799999999999997 s, for 1.4 s.
+
+-- ── follow ──
+make a sticker called end from ink, 1000 by 420, at 540 800.
+write "Two games.
+Nobody watching.
+The value is there." called end-t in Inter 800, at 500 130, size 74, leading 1.02, tracking -2.
+enamel the end-t in #ffffff.
+pick out "Nobody watching." from the end-t as endy.
+enamel the endy in #F2C230.
+animate the end-t in line by line, rising, at 26.6 s, over 1 s.
+write "Follow for next Sunday" called end-f in Inter 600, at 500 330, size 40.
+enamel the end-f in #9a9a9a.
+bring in the end at 26.5 s, fading.
+bring in the fine at 27.6 s, fading.
+caption "Two games nobody is watching." at 26.7 s, for 1.8 s, "nobody" in #F2C230.
+caption "Follow for next Sunday's games." at 28.7 s, for 2 s, "Follow" in #F2C230.

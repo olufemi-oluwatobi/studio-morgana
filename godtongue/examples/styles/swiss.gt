@@ -1,0 +1,115 @@
+-- Swiss kinetic typography · after the swiss-kinetic recipe (explainer-video, MIT): museum paper, press black,
+-- International Orange and Zurich cobalt on a visible column grid; four 5-second acts cut with a shutter.
+Let there be a flat video called swiss, 1920 by 1080, on #F4F1EA, 20 s long, fps 30.
+set the tempo to 120 bpm.
+
+-- ── sound: a dry pulse, a stamp on every slam ──────────────────────────────
+play "x...x...x...x..." on the kick from bar 1 to bar 11, volume 0.7.
+play "..x...x...x...x." on the hat from bar 1 to bar 11, volume 0.4.
+make an instrument called bass from a dark bass, volume 0.7.
+play "C2 ~ ~ ~ C2 ~ Eb2 ~ F2 ~ ~ ~ G2 ~ Bb1 ~" on the bass from bar 1 to bar 11, each 0.5 beat.
+play the impact at 0.4 s, volume 0.6.
+play the whoosh at 4.8 s, over 0.4 s.
+play the whoosh at 9.8 s, over 0.4 s.
+play the whoosh at 14.8 s, over 0.4 s.
+play the impact at 16.2 s, volume 0.7.
+fade everything out at 19.2 s, over 0.8 s.
+
+-- ── act 0 · the grid snaps, a giant 01, OBJECTIVE / VISUAL / ORDER ──────────
+Let there be a shot called order, 5 s long.
+make a sticker called grid from ink, 1920 by 1080, at 960 540.
+draw a line called c1 from 120 0 to 120 1080, 1 wide.
+draw a line called c2 from 600 0 to 600 1080, 1 wide.
+draw a line called c3 from 1080 0 to 1080 1080, 1 wide.
+draw a line called c4 from 1560 0 to 1560 1080, 1 wide.
+draw a line called r1 from 0 120 to 1920 120, 1 wide.
+draw a line called r2 from 0 960 to 1920 960, 1 wide.
+enamel the c1 and the c2 and the c3 and the c4 and the r1 and the r2 in #c9c3b8.
+write "PLAKAT 01 — ZÜRICH" called folio in Ibm Plex Mono 600, at 120 90, size 24, aligned left.
+write "01" called big in Inter 900, at 1500 1010, size 900, tracking -40.
+write "OBJECTIVE\nVISUAL\nORDER." called head in Inter 900, at 120 440, size 150, leading 0.9, tracking -6, aligned left.
+enamel the folio in #78716C.
+enamel the big in #0D0D0D.
+enamel the head in #0D0D0D.
+animate the folio in letter by letter, typed, at 0.1 s, over 0.6 s.
+animate the big in letter by letter, from 700 lower, sharply, at 0.2 s, over 0.7 s.
+animate the head in line by line, sliding, from 300 left, invisible, at 0.5 s, over 1 s, snappily.
+
+make a card called slab from cardstock, 420 by 600, at 1290 560.
+enamel the card in #FF3B00.
+make a card called bar from cardstock, 900 by 36, at 570 820.
+enamel the card in #0D0D0D.
+make a card called dot from cardstock, 220 by 220, round, at 1680 260.
+enamel the card in #2563EB.
+bring in the slab at 0.4 s, from the right.
+bring in the bar at 1 s, from the left.
+bring in the dot at 1.3 s, popping.
+
+Cut to the next shot with a colour panel wipe, 0.7 s, color1 #FF3B00, color2 #0D0D0D, color3 #2563EB, skew 0.35.
+
+-- ── act 1 · counter-sliding bands: CLARITY / OVER / DECORATION ──────────────
+Let there be a shot called bands, 5 s long.
+make a card called band1 from cardstock, 3200 by 300, at 1100 230.
+enamel the card in #0D0D0D.
+write "CLARITY  CLARITY  CLARITY" called w1 in Inter 900, at 1600 215, size 230, tracking -6.
+enamel the w1 in #F4F1EA.
+make a card called band2 from cardstock, 3200 by 300, at 820 540.
+enamel the card in #FF3B00.
+write "OVER  OVER  OVER  OVER" called w2 in Inter 900, at 1600 215, size 230, tracking -6.
+enamel the w2 in #0D0D0D.
+make a card called band3 from cardstock, 3200 by 300, at 1100 850.
+enamel the card in #2563EB.
+write "DECORATION  DECORATION" called w3 in Inter 900, at 1600 215, size 230, tracking -6.
+enamel the w3 in #F4F1EA.
+glide the band1 to 700 230, at 0 s, over 5 s, linear.
+glide the band2 to 1220 540, at 0 s, over 5 s, linear.
+glide the band3 to 700 850, at 0 s, over 5 s, linear.
+
+Cut to the next shot with a colour panel wipe, 0.7 s, color1 #FF3B00, color2 #0D0D0D, color3 #2563EB, skew 0.35.
+
+-- ── act 2 · the ratio: 80% signal, 20% pure ink ────────────────────────────
+Let there be a shot called ratio, 5 s long.
+make a sticker called rgrid from ink, 1920 by 1080, at 960 540.
+draw a line called q1 from 120 0 to 120 1080, 1 wide.
+draw a line called q2 from 1440 0 to 1440 1080, 1 wide.
+enamel the q1 and the q2 in #c9c3b8.
+write "80% SIGNAL" called sig in Inter 900, at 120 150, size 96, tracking -3, aligned left.
+write "1 : 1.618" called phi in Ibm Plex Mono 600, at 120 210, size 30, aligned left.
+enamel the sig in #0D0D0D.
+enamel the phi in #78716C.
+animate the sig in letter by letter, rising, at 0.2 s, over 0.6 s.
+animate the phi in letter by letter, typed, at 0.8 s, over 0.5 s.
+make a card called big-c from cardstock, 618 by 618, round, at 760 600.
+enamel the card in #2563EB.
+make a card called small-c from cardstock, 382 by 382, round, at 1031 704.
+enamel the card in #FF3B00.
+bring in the big-c at 0.5 s, popping.
+bring in the small-c at 0.9 s, popping.
+make a card called ink from cardstock, 360 by 1080, at 1740 540.
+enamel the card in #0D0D0D.
+write "20%\nPURE\nINK" called ink-word in Inter 900, at 40 620, size 110, leading 0.9, tracking -4, aligned left.
+enamel the ink-word in #F4F1EA.
+bring in the ink at 1.2 s, from the right.
+
+Cut to the next shot with a colour panel wipe, 0.7 s, color1 #FF3B00, color2 #0D0D0D, color3 #2563EB, skew 0.35.
+
+-- ── act 3 · diagonal rhythm, the lockup ───────────────────────────────────
+Let there be a shot called lockup, 5 s long.
+make a card called d1 from cardstock, 1100 by 80, at 1180 330, turned -30.
+enamel the card in #FF3B00.
+make a card called d2 from cardstock, 1100 by 80, at 1330 410, turned -30.
+enamel the card in #0D0D0D.
+make a card called d3 from cardstock, 1100 by 80, at 1480 490, turned -30.
+enamel the card in #2563EB.
+bring in the d1 at 0.1 s, from the left.
+bring in the d2 at 0.25 s, from the left.
+bring in the d3 at 0.4 s, from the left.
+make a sticker called lock from ink, 1920 by 1080, at 960 540.
+write "LESS," called l1 in Inter 900, at 120 760, size 190, tracking -8, aligned left.
+write "BUT BETTER." called l2 in Inter 900, at 120 950, size 190, tracking -8, aligned left.
+write "DIETER RAMS, 1976" called l3 in Ibm Plex Mono 600, at 1800 950, size 26, aligned right.
+enamel the l1 and the l2 in #0D0D0D.
+enamel the l3 in #78716C.
+animate the l1 in word by word, from 200 lower, invisible, at 1.2 s, over 0.5 s, punchy.
+animate the l2 in word by word, from 200 lower, invisible, at 1.5 s, over 0.6 s, punchy.
+animate the l3 in letter by letter, typed, at 2.4 s, over 0.6 s.

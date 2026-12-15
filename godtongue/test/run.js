@@ -454,6 +454,18 @@ ok('reports every problem in one run', many.diagnostics.filter(d => d.level === 
     const pn = compile(fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), 'fixtures', 'spacing.gt'), 'utf8'), {});
     ok('panel: sized behind a group with padding across and down, rounded, painted under it', pn.ok && (() => { const L = pn.doc.layers, P = L.panel.path, H = [L.title.box, L.sub.box, L.cta.box]; return Math.abs(P.rect[0] - (Math.min(...H.map(b => b[0])) - 40)) < .2 && Math.abs(P.rect[1] - (Math.min(...H.map(b => b[1])) - 32)) < .2 && L.panel.shapes[0].pts.length > 4 && Object.keys(L).indexOf('panel') < Object.keys(L).indexOf('title'); })(), JSON.stringify(pn.diagnostics));
   }
+  // gt check: what a viewer would see go wrong, without rendering (core/check.js)
+  { const { check, contrast } = await import('../core/check.js'), FX = path.join(path.dirname(new URL(import.meta.url).pathname), 'fixtures'), C = (f) => check(compile(fs.readFileSync(f, 'utf8'), { baseDir: path.dirname(f) }).doc);
+    ok('check: contrast is WCAG\'s', Math.abs(contrast([0, 0, 0], [1, 1, 1]) - 21) < .01 && Math.abs(contrast([1, 1, 1], [1, 1, 1]) - 1) < .01);
+    const sw = C(path.join(FX, 'check-swiss-draft.gt')), nr = C(path.join(FX, 'check-noir-draft.gt'));
+    ok('check: black words over a black bar that crosses them', sw.some(f => f.level === 'error' && /the l1 is hard to read: #0d0d0d on #0d0d0d/.test(f.msg)), JSON.stringify(sw));
+    ok('check: words the camera pushes off the frame', nr.some(f => f.level === 'error' && /the src is cut off at the left edge .*camera is zoomed in/.test(f.msg)), JSON.stringify(nr));
+    const fin = ['swiss', 'noir', 'cosmos'].map(n => C(path.join(ex, 'styles', n + '.gt')));
+    ok('check: the finished style pieces have no errors', fin.every(F => !F.some(f => f.level === 'error')), JSON.stringify(fin.map(F => F.filter(f => f.level === 'error'))));
+    const V2 = 'Let there be a flat video called v, 1920 by 1080, on #ffffff, 14 s long.\nLet there be a shot called opening, 4 s long.\nmake a sticker called s from ink, 1920 by 1080, at 960 540.\nwrite "Hello there" called h1 in Jost 600, at 960 500, size 90.\nwrite "General Kenobi" called h2 in Jost 600, at 980 520, size 90.\nwrite "tiny" called h3 in Jost, at 300 900, size 14.\nwrite "late" called h4 in Jost 600, at 960 200, size 60.\nenamel the h1 and the h2 and the h3 and the h4 in #222222.\nanimate the h4 in letter by letter, rising, at 6 s.\nLet there be a shot called empty, 10 s long.\n';
+    const g = check(compile(V2, {}).doc), has = (re, lv) => g.some(f => re.test(f.msg) && (!lv || f.level === lv));
+    ok('check: words over words, tiny text, an animation after its shot, a long hold, an empty shot', has(/the h2 overlaps the h1/, 'error') && has(/the h3 is .* px at 1080p/, 'warning') && has(/starts at 6 s into the opening shot, which is only 4 s long/, 'warning') && has(/nothing new happens from/, 'hint') && has(/the empty shot has nothing in it/, 'warning'), JSON.stringify(g));
+  }
   ok('every verb has help and an example', missing.length === 0, 'missing: ' + missing.join(', '));
 }
 

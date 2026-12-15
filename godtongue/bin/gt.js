@@ -35,7 +35,13 @@ else if (cmd === 'batch') {
 else if (cmd === 'check') {
   const src = fs.readFileSync(rest[0], 'utf8'), r = compile(src, { baseDir: path.dirname(path.resolve(rest[0])) });
   r.diagnostics.forEach(say); console.log(r.ok ? `✓ ${Object.keys(r.doc.layers).length} layers, ${Object.values(r.doc.sides).reduce((a, s) => a + s.steps.length, 0)} steps` : '✗ not buildable');
-  process.exit(r.ok ? 0 : 1);
+  if (!r.ok) process.exit(1);
+  // what a viewer would see go wrong, found without rendering (core/check.js)
+  const { check } = await import('../core/check.js'), found = check(r.doc), mark = { error: '✗', warning: '!', hint: '·' };
+  for (const f of found) console.log(`${mark[f.level]} ${f.line ? 'line ' + f.line + ': ' : ''}${f.msg}`);
+  const n = (l) => found.filter(f => f.level === l).length;
+  console.log(found.length ? `${n('error')} errors, ${n('warning')} warnings, ${n('hint')} hints` : '✓ nothing to fix');
+  process.exit(n('error') ? 2 : 0);
 }
 else if (cmd === 'engines') { for (const e of Object.values(await engines())) console.log(`${e.name.padEnd(14)} ${e.label}\n${' '.repeat(15)}${e.describe}`); }
 else if (cmd === 'reference') {

@@ -11,7 +11,7 @@ import { isWord } from '../core/phrases.js';
 
 let LIB = null;
 export const library = () => LIB ||= JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'web', 'transitions.json'), 'utf8'));
-const squash = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+const squash = (s) => s.toLowerCase().replace(/colour/g, 'color').replace(/grey/g, 'gray').replace(/[^a-z0-9]/g, '');   // British spellings too
 // "clock wipe" → ClockWipe; "an ink bleed" → InkBleed; "cube" → cube
 export function findTransition(words) {
   const T = library().transitions, key = squash(words.join(''));
@@ -68,7 +68,7 @@ export default function shots(reg) {
       const p = Object.keys(def).find(k => squash(k) === squash(opts[i].v)); if (!p) continue;
       const vals = []; let j = i + 1; while (opts[j]?.t === 'num') vals.push(opts[j++].v);
       const col = opts[j]?.t === 'color' ? opts[j].v : null;
-      if (col) cut.params = { ...cut.params, [p]: [1, 3, 5].map(k => parseInt(col.slice(k, k + 2), 16) / 255) };
+      if (col) { const rgb = [1, 3, 5].map(k => parseInt(col.slice(k, k + 2), 16) / 255); cut.params = { ...cut.params, [p]: Array.isArray(def[p]) && def[p].length === 4 ? [...rgb, 1] : rgb }; }
       else if (vals.length) cut.params = { ...cut.params, [p]: vals.length === 1 ? vals[0] : vals };
     }
     const S = ctx.doc.shots || [];

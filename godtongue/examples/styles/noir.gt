@@ -1,0 +1,120 @@
+-- Noir dossier · after the lemmino-noir-dossier recipe (explainer-video, MIT): an archive field of #101010, paper
+-- #EAE9E5 for print and the clearest type, one vermilion subject carried through every cut, muted cyan survey lines,
+-- an amber approach; light sans for names, serif italic for sources, typewriter figures for times. The story is invented.
+Let there be a flat video called noir, 1920 by 1080, on #101010, 20 s long, fps 30.
+set the tempo to 60 bpm.
+
+-- ── sound: a low drone, a clock, a bell at the turn ───────────────────────
+make an instrument called drone from a dark pad, reverb 0.6, volume 0.55.
+make an instrument called low from a sub, volume 0.5.
+play "D2+A2 ~ ~ ~ ~ ~ ~ ~ C2+G2 ~ ~ ~ ~ ~ ~ ~ Bb1+F2 ~ ~ ~" on the drone at 0 s, each 1 beat.
+play "D1 ~ ~ ~ ~ ~ ~ ~ C1 ~ ~ ~ ~ ~ ~ ~ Bb0 ~ ~ ~" on the low at 0 s, each 1 beat.
+play "x.......x.......x.......x......." on the tick from bar 1 to bar 6, volume 0.35.
+make an instrument called toll from a bell, reverb 0.7, volume 0.5.
+play "D5" on the toll at 10.2 s.
+play the riser at 13.5 s, over 1.5 s, volume 0.4.
+play the impact at 15 s, volume 0.5.
+fade everything out at 19 s, over 1 s.
+lay grain over everything, moving.
+lay dust over everything, 40%.
+
+-- ── 1 · the print, the name, the date ─────────────────────────────────────
+Let there be a shot called print, 5 s long.
+make a card called plate from cardstock, 560 by 700, at 640 540.
+enamel the card in #EAE9E5.
+draw a shape called tower from 240 600 to 320 600 to 300 250 to 260 250, at 0 0.
+draw a rectangle called gallery, 90 by 20, at 280 240.
+draw a circle called lamp, 22 big, at 280 205.
+draw a line called sea from 40 600 to 520 600, 3 wide.
+draw a curve called swell from 40 640 through 160 625 through 280 645 through 400 625 to 520 640, 2 wide.
+enamel the tower and the gallery and the sea and the swell in #1a1a1a.
+enamel the lamp in #D83D43.
+grain the card, 0.35.
+draw a rectangle called border, 520 by 660, at 280 350.
+hollow the border, 4 wide.
+enamel the border in #D83D43.
+reveal the border drawn on at 0.6 s, over 1.6 s.
+make a sticker called idcard from ink, 800 by 400, at 1400 540.
+write "ELIAS VORNE" called keeper in Jost 300, at 0 160, size 84, tracking 14, aligned left.
+write "Keeper, Ardgour Point light" called role in Newsreader 400 italic, at 0 230, size 40, aligned left.
+write "14 · XII · 1931" called when in Ibm Plex Mono 400, at 0 300, size 34, aligned left.
+enamel the keeper in #EAE9E5.
+enamel the role in #98B7BA.
+enamel the when in #C7AD79.
+animate the keeper in letter by letter, focusing, at 1 s, over 1.4 s.
+animate the role in word by word, fading, at 2 s, over 0.8 s.
+animate the when in letter by letter, typed, at 2.8 s, over 0.8 s.
+glide the camera to 960 540, zoom 1.04, at 0 s, over 5 s, linear.
+
+Cut to the next shot with a fade, 0.6 s.
+
+-- ── 2 · the survey: the island, the approach ─────────────────────────────
+Let there be a shot called survey, 5 s long.
+make a sticker called chart from ink, 1920 by 1080, at 960 540.
+draw a circle called ring-1, 140 big, at 1100 560.
+draw a circle called ring-2, 260 big, at 1100 560.
+draw a circle called ring-3, 380 big, at 1100 560.
+hollow the ring-1, 2 wide.
+hollow the ring-2, 2 wide.
+hollow the ring-3, 2 wide.
+enamel the ring-1 and the ring-2 and the ring-3 in #98B7BA.
+draw a shape called isle from 1010 520 to 1060 470 to 1150 480 to 1200 540 to 1180 620 to 1090 650 to 1020 610, at 0 0.
+enamel the isle in #2a2a28.
+draw a circle called light, 12 big, at 1120 540.
+enamel the light in #D83D43.
+draw a curve called approach from 260 900 through 520 820 through 760 700 through 960 600 to 1110 545, 4 wide.
+enamel the approach in #C7AD79.
+write "Ardgour Point, survey of 1929" called src in Newsreader 400 italic, at 300 220, size 40, aligned left.
+write "the supply boat's course" called lbl in Ibm Plex Mono 400, at 280 960, size 26, aligned left.
+enamel the src in #EAE9E5.
+enamel the lbl in #C7AD79.
+reveal the ring-3 drawn on at 0.2 s, over 1.2 s.
+reveal the ring-2 drawn on at 0.4 s, over 1.2 s.
+reveal the ring-1 drawn on at 0.6 s, over 1.2 s.
+reveal the approach drawn on at 1.4 s, over 2 s.
+animate the src in word by word, fading, at 0.5 s, over 1 s.
+animate the lbl in letter by letter, typed, at 2.6 s, over 0.8 s.
+glide the camera to 1040 560, zoom 1.12, at 0.5 s, over 4.5 s, gently.
+
+Cut to the next shot with a fade, 0.6 s.
+
+-- ── 3 · two times, seventy-five minutes apart ───────────────────────────
+Let there be a shot called times, 5 s long.
+make a sticker called gap from ink, 1920 by 1080, at 960 540.
+write "03:30" called t1 in Ibm Plex Mono 400, at 520 480, size 120.
+write "lamp lit, entered in the log" called t1-note in Newsreader 400 italic, at 520 560, size 34.
+write "04:45" called t2 in Ibm Plex Mono 400, at 1400 480, size 120.
+write "the light is seen to stop" called t2-note in Newsreader 400 italic, at 1400 560, size 34.
+draw a line called span from 700 440 to 1220 440, 3 wide.
+write "75 MINUTES" called mins in Jost 300, at 960 760, size 64, tracking 16.
+enamel the t1 and the t1-note in #EAE9E5.
+enamel the t2 in #D83D43.
+enamel the t2-note in #98B7BA.
+enamel the span in #D83D43.
+enamel the mins in #EAE9E5.
+animate the t1 in letter by letter, typed, at 0.3 s, over 0.6 s.
+animate the t1-note in word by word, fading, at 0.9 s, over 0.6 s.
+reveal the span at 1.4 s, over 1.2 s, from the left.
+animate the t2 in letter by letter, typed, at 2.6 s, over 0.6 s.
+animate the t2-note in word by word, fading, at 3.1 s, over 0.6 s.
+animate the mins in letter by letter, gathering, at 3.6 s, over 1 s.
+
+Cut to the next shot with a fade, 0.6 s.
+
+-- ── 4 · the log, one line at a time ─────────────────────────────────────
+Let there be a shot called log, 5 s long.
+make a card called mount from cardstock, 1180 by 620, at 960 560.
+enamel the card in #EAE9E5.
+grain the card, 0.3.
+write "THE KEEPER'S LOG · ENTRY 412" called hdr in Cinzel 600, at 590 110, size 30, tracking 10.
+write "Wind from the west, sea moderate." called g1 in Newsreader 400 italic, at 590 250, size 46.
+write "At half past three the lamp was lit." called g2 in Newsreader 400 italic, at 590 330, size 46.
+write "It was seen to turn, and then it did not." called g3 in Newsreader 400 italic, at 590 450, size 52.
+enamel the hdr in #1a1a1a.
+enamel the g1 and the g2 in #1a1a1a.
+enamel the g3 in #b8484c.
+animate the hdr in letter by letter, fading, at 0.2 s, over 0.6 s.
+animate the g1 in word by word, fading, at 0.6 s, over 0.8 s.
+animate the g2 in word by word, fading, at 1.4 s, over 0.8 s.
+animate the g3 in word by word, focusing, at 2.4 s, over 1.4 s.
+glide the camera to 960 560, zoom 1.03, at 0 s, over 5 s, linear.

@@ -15,7 +15,7 @@ Everything the platform can make, every property each part has, what the rendere
 
 | Status | Meaning | Properties |
 | --- | --- | --- |
-| yes | rendered, and the plain-English words reach it | 234 |
+| yes | rendered, and the plain-English words reach it | 235 |
 | older words | rendered, but only verbs the plain-English layer replaces reach it (create, draw, set, glide, bring in, …) | 20 |
 | partly | some values reachable, some not | 16 |
 | **no word** | rendered, but nothing in the language reaches it | 4 |
@@ -305,6 +305,7 @@ The craft operations (emboss, engrave, deboss, etch, plate, foil, inlay, spray, 
 | `corners` | px | `0` | Corner radius. | …, corners 40 | yes |
 | `thick_mm` | mm | `from the stock` | Its thickness. _(only when made)_ | …, 2 mm thick | partly |
 | `up_mm` | mm | `from the stock` | How far it lifts off the surface below (its shadow). _(only when made)_ | …, up 3 mm | partly |
+| `lifted` | yes/no | `false` | In a flat piece, only a lifted thing casts a shadow. | …, up 3 mm · …, lifted | yes |
 | `aged` | 0–1 | `0` | Wear: yellowing, creases, dirt. _(only when made; no "make it aged")_ | …, aged 0.4 | partly |
 | `edge` | { style: clean \| torn \| deckle \| bevel, side } | `from the stock` | A torn, deckled or bevelled edge, on one side or all. _(only when made; no "make the paper torn")_ | …, torn top edge · deckled edges | partly |
 | `held` | yes/no | `false` | Held in a hand (the surface tilts with the light) rather than lying on the stage. |  | compiler |
