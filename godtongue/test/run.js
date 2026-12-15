@@ -138,7 +138,8 @@ ok('reports every problem in one run', many.diagnostics.filter(d => d.level === 
       ok('text: on an arc', fr.ok && L.arc.curve === 222);
       ok('path: placed, scaled and turned', fr.ok && /translate\(720 640\) rotate\(-24\) scale\(1.6\)/.test(L.leaf.svg));
       const { maskSvg } = await import('../engines/web.js');
-      ok('text masks: tspans per line, textPath on an arc', fr.ok && (maskSvg(fr.doc, { terms: [{ ref: 'title' }] }).match(/<tspan/g) || []).length === 2 && /<textPath/.test(maskSvg(fr.doc, { terms: [{ ref: 'arc' }] })));
+      ok('text masks: tspans per line, textPath on an arc (as text)', fr.ok && (maskSvg(fr.doc, { terms: [{ ref: 'title' }] }, { asText: true }).match(/<tspan/g) || []).length === 2 && /<textPath/.test(maskSvg(fr.doc, { terms: [{ ref: 'arc' }] }, { asText: true })));
+      ok('text masks: glyph outlines from the font, no font file embedded', fr.ok && /<path id="L-title" fill="#fff" d="M/.test(maskSvg(fr.doc, { terms: [{ ref: 'title' }] })) && !/@font-face/.test(maskSvg(fr.doc, { terms: [{ ref: 'title' }] })));
       const vp = path.join(ex, 'video', 'fade-ease.gt'); const vr = compile(fs.readFileSync(vp, 'utf8'), { baseDir: path.dirname(vp) });
       ok('motion: fades and easing', vr.ok && vr.doc.elements.title.fades.map(f => f.to).join() === '1,0' && vr.doc.elements.ball.moves[0].ease === 'bounce', JSON.stringify(vr.diagnostics));
       const bad = compile('create a canvas called x, 100 by 100.\non the front.\nenamel the card in a gradient from #ffffff.', {});
@@ -399,6 +400,60 @@ ok('reports every problem in one run', many.diagnostics.filter(d => d.level === 
 {
   const reg = createRegistry();
   const missing = reg.verbList.filter(v => !v.help || !(v.examples && v.examples.length)).map(v => v.words[0]);
+  // the font system and text animators (docs/text.md)
+  { const { shape, lineWidth } = await import('../core/glyphs.js'), { faceOf } = await import('../core/fonts.js'), mods = await import('../engines/web.js'), { toScene } = mods;
+    const lil = { family: 'Lilita One', weight: 400, style: 'normal' }, jost = (w, st = 'normal') => ({ family: 'Jost', weight: w, style: st });
+    ok('fonts: the nearest weight, as CSS picks it', faceOf(jost(650)).weight === 700 && faceOf(jost(450)).weight === 500 && faceOf(jost(350)).weight === 300);
+    ok('fonts: kerning from the font (AV is tighter than A then V)', lineWidth(lil, 'AV', 100) < lineWidth(lil, 'A', 100) + lineWidth(lil, 'V', 100) - 1);
+    const yo = shape({ text: 'Ọjọ́ ₦50 →', font: jost(400), size: 80, at: [400, 300] });
+    ok('fonts: letters the family lacks come from Noto Sans and Noto Sans Math, accents stay on their letters', yo.missing.length === 0 && yo.notes.some(n => /Noto Sans/.test(n)) && yo.glyphs.filter(g => g.c === '́').length <= 1);
+    ok('fonts: runs of spaces count as one', Math.abs(lineWidth(jost(400), 'a  b', 50) - lineWidth(jost(400), 'a b', 50)) < .01);
+    const cv = shape({ text: 'ARC', font: lil, size: 60, at: [300, 300], curve: 200 });
+    ok('fonts: letters on a curve stand on it, turned', cv.glyphs[0].a < -3 && cv.glyphs[2].a > 3 && Math.abs(cv.glyphs[1].a) < 3);
+    const V = 'Let there be a video called v, 800 by 400, on #eee, 4 s long.\nmake a card called board from cardstock, 760 by 360, at the perfect centre.\n';
+    const a1 = compile(V + 'write "GET IT FREE" called t in Lilita One, size 80, at 400 150.\nenamel the t in #e94f37.\nanimate the t in letter by letter, rising, at 1 s, over 1 s.\nanimate the t out word by word, from the middle, to 40 higher, invisible, blurred 6, at 3 s.\n', {});
+    const A = a1.ok ? a1.doc.timeline.animators.t : [];
+    ok('animate: a preset in em, and what is said', a1.ok && A[0].dir === 'in' && A[0].by === 'letter' && Math.abs(A[0].props.y - 48) < .01 && A[0].props.opacity === 0 && A[1].dir === 'out' && A[1].by === 'word' && A[1].order === 'middle' && A[1].props.y === -40 && A[1].props.blur === 6, JSON.stringify(a1.diagnostics || A));
+    const a2 = compile(V + 'write "UP" called t in Lilita One, size 100, at 400 150.\nenamel the t in #000.\nanimate the t out letter by letter, rising, spinning, at 1 s.\n', {});
+    ok('animate: going out, a preset carries on its way and speeds up', a2.ok && a2.doc.timeline.animators.t[0].props.y < 0 && a2.doc.timeline.animators.t[0].props.turn > 0 && /^easeIn/.test(a2.doc.timeline.animators.t[0].ease));
+    const sc = a1.ok ? toScene(a1.doc) : null, st = sc?.elements[0].faces.front.find(x => x.anims);
+    ok('animate: steps carry the glyphs and timed animators', !!st && st.glyphs.length === 9 && Math.abs(st.anims[0].end - 2) < 1e-6 && st.anims[0].gap > 0 && st.glyphs[0].d.startsWith('M'));
+    const a3 = compile(V + 'write "Get it FREE today" called t in Jost 600, size 50, at 400 150.\nenamel the t in #222.\npick out "FREE" from the t as free.\nenamel the free in #e94f37.\nlight up the t word by word in #ffd23f at 1 s, over 2 s.\nmake the free wiggle, 3 far.\n', {});
+    const fr = a3.ok ? a3.doc.layers.free : null, s3 = a3.ok ? toScene(a3.doc).elements[0].faces.front : [];
+    ok('pick out: the letters of a word, as their own layer', fr?.kind === 'picked' && fr.glyphs.join() === '5,6,7,8', JSON.stringify(a3.diagnostics));
+    ok('pick out: the text leaves them out; their wiggle moves them wherever the text is drawn', a3.ok && (() => { const { maskSvg } = mods; const m = maskSvg(a3.doc, { terms: [{ ref: 't' }] }), d = (m.match(/ d="([^"]+)"/) || [])[1] || ''; return d.split('M').length - 1 < shape(a3.doc.layers.t).glyphs.reduce((n, g) => n + g.d.split('M').length - 1, 0); })() && s3.every(x => !x.anims || x.anims.some(a => a.only?.join() === '5,6,7,8')));
+    ok('light up: each word takes the colour and keeps it', a3.ok && a3.doc.timeline.animators.t[0].dir === 'out' && a3.doc.timeline.animators.t[0].props.color === '#ffd23f' && a3.doc.timeline.animators.t[0].by === 'word');
+    const a4 = compile(V + 'write "SIGNAL" called t in Lilita One, size 60, at 400 150.\nenamel the t in #222.\nreveal the t letter by letter, popping, at 1 s, over 1 s.\nanimate the t in letter by letter, scrambled, at 2 s.\n', {});
+    const s4 = a4.ok ? toScene(a4.doc).elements[0].faces.front.find(x => x.anims) : null;
+    ok('animate: a letter reveal of text becomes an animator; a scramble brings other letters', !!s4 && !s4.reveal && s4.anims[0].props.scale === 0 && s4.glyphs[0].alt?.length === 6);
+    const tf = '/usr/share/fonts/truetype/google-fonts/ofl/opensans/OpenSans[wdth,wght].ttf';
+    if (fs.existsSync(tf)) { const a5 = compile(`Let there be a flat canvas called x, 600 by 300.\nuse the font "${tf}" as Brand.\nwrite "office 1/2" called t in Brand 800, size 60, at 300 150, old-style figures.\n`, {});
+      ok('fonts: a font file of your own, set at any weight of a variable font, with its features', a5.ok && a5.doc.layers.t.features?.onum === true && shape(a5.doc.layers.t)?.glyphs.length > 5 && lineWidth({ family: 'Brand', weight: 800 }, 'Hi', 100) > lineWidth({ family: 'Brand', weight: 400 }, 'Hi', 100), JSON.stringify(a5.diagnostics)); }
+    const a6 = compile('Let there be a flat canvas called x, 1000 by 600.\n' + [1, 2, 3, 4, 5].map(k => `Let there be a rectangle called tag${k}, 200 by 50, at 100 100.`).join('\n') + '\ngroup the tag1, the tag2, the tag3, the tag4 and the tag5 as tags.\narrange the tags in a row, 20 apart, wrapping at 700.\n', {});
+    ok('arrange (Yoga): a row that wraps at a width', a6.ok && (() => { const ys = [1, 2, 3, 4, 5].map(k => Math.round(a6.doc.layers['tag' + k].shapes[0].pts.reduce((m, p) => Math.min(m, p[1]), 1e9))); return ys[0] === ys[2] && ys[3] > ys[2] + 60 && ys[3] === ys[4]; })(), JSON.stringify(a6.diagnostics));
+    // alignment that reads the layout (docs/arrange.md)
+    const al = compile(fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), 'fixtures', 'align.gt'), 'utf8').replace(/^/, ''), {});
+    const AB = (n) => { const L = al.doc.layers[n]; if (L.shapes) { const p = L.shapes.flatMap(x => x.pts); return [Math.min(...p.map(q => q[0])), Math.min(...p.map(q => q[1])), Math.max(...p.map(q => q[0])), Math.max(...p.map(q => q[1]))]; } return L.box; };
+    ok('align: a row lines up across (bottoms), and "right" moves the row as a block to the page', al.ok && ['r1', 'r2', 'r3'].every(n => Math.abs(AB(n)[3] - AB('r1')[3]) < .2) && Math.abs(AB('r3')[2] - 1200) < .2 && Math.abs((AB('r2')[0] - AB('r1')[2]) - 50) < .2, JSON.stringify(al.diagnostics));
+    ok('align: a column lines up on its left; a two-line text is set flush left too', al.ok && al.doc.layers.sub.align === 'left' && ['title', 'sub', 'cta'].every(n => Math.abs(AB(n)[0] - 60) < .3));
+    ok('align: a group to a corner of the page, with a margin; one thing with another (which stays)', al.ok && Math.abs(AB('title')[1] - 60) < .3 && Math.abs(AB('badge')[0] - AB('title')[0]) < .3);
+    const al2 = compile('Let there be a flat canvas called x, 1000 by 600.\nLet there be a circle called c1, 80 big, at 100 100.\nLet there be a circle called c2, 80 big, at 300 120.\nalign everything to the dead centre.\n', {});
+    const cc = (n) => { const p = al2.doc.layers[n].shapes.flatMap(x => x.pts); return [(Math.min(...p.map(q => q[0])) + Math.max(...p.map(q => q[0]))) / 2, (Math.min(...p.map(q => q[1])) + Math.max(...p.map(q => q[1]))) / 2]; };
+    ok('align: everything to the dead centre, as a block', al2.ok && Math.abs((cc('c1')[0] + cc('c2')[0]) / 2 - 500) < .5 && Math.abs(cc('c2')[0] - cc('c1')[0] - 200) < .5 && Math.abs(cc('c1')[1] - 300) < .5, JSON.stringify(al2.diagnostics));
+    const al3 = compile(fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), 'fixtures', 'align-cards.gt'), 'utf8'), {}), E3 = al3.ok ? al3.doc.elements : {};
+    ok('align: cards in a grid to the bottom right; two cards (plain English) by their tops', al3.ok && E3['tile-6'].at[0] + 70 === 1240 && E3['tile-6'].at[1] + 90 === 680 && E3.badge.at[1] - 40 === E3.chip.at[1] - 60, JSON.stringify(al3.diagnostics));
+    // spacing (docs/arrange.md)
+    const SB = 'Let there be a flat canvas called x, 1200 by 800.\nLet there be a rectangle called r1, 100 by 60, at 200 300.\nLet there be a rectangle called r2, 120 by 140, at 380 330.\nLet there be a rectangle called r3, 100 by 90, at 700 310.\nwrite "Big title" called title in Lilita One, size 70, at 600 150.\nwrite "a subtitle" called sub in Jost, size 32, at 610 260.\nwrite "Read more" called cta in Jost 600, size 28, at 590 420.\n';
+    const SP = (src) => { const r = compile(SB + src + '\n', {}); const bb = (n) => { const L = r.doc.layers[n]; if (L.shapes) { const p = L.shapes.flatMap(x => x.pts); return [Math.min(...p.map(q => q[0])), Math.min(...p.map(q => q[1])), Math.max(...p.map(q => q[0])), Math.max(...p.map(q => q[1]))]; } return L.box; };
+      const gaps = (ns, a) => { const B = ns.map(bb).sort((p, q) => p[a] - q[a]); return B.slice(1).map((b, k) => Math.round(b[a] - B[k][a + 2])); }; return { r, bb, gaps, R: (a) => gaps(['r1', 'r2', 'r3'], a), T: (a) => gaps(['title', 'sub', 'cta'], a) }; };
+    ok('space: a column of text is spaced down, a row across', SP('space the title, the sub and the cta 24 apart.').T(1).join() === '24,24' && SP('space the r1, the r2 and the r3 40 apart.').R(0).join() === '40,40');
+    ok('space: evenly between the first and the last; across the page; with room at the ends', SP('space the title, the sub and the cta evenly.').T(1).every(g => Math.abs(g - 100) <= 1) && SP('space the r1, the r2 and the r3 evenly across the page.').R(0).join() === '440,440' && (() => { const x = SP('space the r1, the r2 and the r3 evenly across the page, with room at the ends.'); return x.R(0).join() === '220,220' && Math.round(x.bb('r1')[0]) === 220; })());
+    ok('space: gaps by feel against the piece\'s gap; centre to centre', SP('stack the title, the sub and the cta, tight.').T(1).join() === '8,8' && SP('Let the gap be 30.\nstack the title, the sub and the cta, loose.').T(1).join() === '60,60' && (() => { const x = SP('space the r1, the r2 and the r3 300 apart, centre to centre.'); const c = (n) => (x.bb(n)[0] + x.bb(n)[2]) / 2; return Math.round(c('r2') - c('r1')) === 300 && Math.round(c('r3') - c('r2')) === 300; })());
+    ok('space: put / leave N between two things; move N closer to or further from', SP('put 40 between the title and the sub.').T(1)[0] === 40 && SP('leave 50 between the title and the sub.').T(1)[0] === 50 && SP('move the sub 20 closer to the title.').T(1)[0] === 50 && SP('move the sub 20 further from the title.').T(1)[0] === 90);
+    ok('space: spread across a span; line up and space in one go; a row spread across the page', SP('spread the r1, the r2 and the r3 across 900.').R(0).join() === '290,290' && (() => { const x = SP('line up the r1, the r2 and the r3 at the top, 30 apart.'); return x.R(0).join() === '30,30' && new Set(['r1', 'r2', 'r3'].map(n => Math.round(x.bb(n)[1]))).size === 1; })() && SP('arrange the r1, the r2 and the r3 in a row, spread across the page.').R(0).join() === '440,440');
+    const pn = compile(fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), 'fixtures', 'spacing.gt'), 'utf8'), {});
+    ok('panel: sized behind a group with padding across and down, rounded, painted under it', pn.ok && (() => { const L = pn.doc.layers, P = L.panel.path, H = [L.title.box, L.sub.box, L.cta.box]; return Math.abs(P.rect[0] - (Math.min(...H.map(b => b[0])) - 40)) < .2 && Math.abs(P.rect[1] - (Math.min(...H.map(b => b[1])) - 32)) < .2 && L.panel.shapes[0].pts.length > 4 && Object.keys(L).indexOf('panel') < Object.keys(L).indexOf('title'); })(), JSON.stringify(pn.diagnostics));
+  }
   ok('every verb has help and an example', missing.length === 0, 'missing: ' + missing.join(', '));
 }
 

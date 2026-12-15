@@ -67,8 +67,8 @@ export function boxOf(ctx, th) {
   if (th.zone) { const r = ctx.doc.zones[th.name].rect; return [r[0], r[1], r[0] + r[2], r[1] + r[3]]; }
   return null;
 }
-const union = (bs) => bs.filter(Boolean).reduce((a, b) => a ? [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])] : b, null);
-function nudge(ctx, th, dx, dy) {
+export const union = (bs) => bs.filter(Boolean).reduce((a, b) => a ? [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])] : b, null);
+export function nudge(ctx, th, dx, dy) {
   if (!dx && !dy) return;
   if (th.el) { th.el.at = [r1(th.el.at[0] + dx), r1(th.el.at[1] + dy)]; return; }
   const L = th.L; if (!L) return;

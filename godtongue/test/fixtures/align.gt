@@ -1,0 +1,21 @@
+Let there be a flat canvas called al, 1200 by 800.
+Let there be a rectangle called r1, 100 by 60, at 300 500.
+Let there be a rectangle called r2, 100 by 140, at 450 520.
+Let there be a rectangle called r3, 100 by 90, at 600 480.
+write "Big title" called title in Lilita One, size 70, at 700 150.
+write "a subtitle that runs\nover two lines" called sub in Jost, size 32, at 640 240.
+write "Read more" called cta in Jost 600, size 28, at 760 320.
+write "NEW" called badge in Lilita One, size 30, at 1000 700.
+group the title, the sub and the cta as header.
+align the r1, the r2 and the r3 to the bottom.
+align the r1, the r2 and the r3 on the right.
+align the title, the sub and the cta on the left.
+align the header at the top left of the page, 60 in.
+align the badge with the title on the left.
+enamel the r1 in #e94f37.
+enamel the r2 in #16233f.
+enamel the r3 in #ffd23f.
+enamel the title in #1c1b1a.
+enamel the sub in #555.
+enamel the cta in #e94f37.
+enamel the badge in #16233f.

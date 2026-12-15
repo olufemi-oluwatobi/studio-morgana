@@ -143,6 +143,16 @@ export const PARTS = [
       P('curve', 'px', null, 'Sets the words on an arc of this radius (negative: the other way).', '…, curved 220', 'ok'),
       P('turn', 'degrees', 0, 'Tilts the words round their point.', '…, turned -6 · Make the title turned -6', 'ok'),
       P('box', '[x0, y0, x1, y1]', null, 'Where the words are, measured in the font; used for align, distribute and gradients.', '', 'internal'),
+      P('features', '{ smcp, onum, tnum, liga, ss01, … }', null, 'OpenType features, when the font has them (docs/text.md).', '…, small caps · …, old-style figures · …, no ligatures · …, stylistic set 2', 'ok'),
+    ],
+  },
+  {
+    id: 'picked', title: 'Picked letters', path: 'doc.layers.<name> (kind picked)',
+    does: 'Letters picked out of a text as a layer of their own; the text leaves them out, and they move with it.',
+    props: [
+      P('from', 'text layer', null, 'The text they come from.', 'Pick out "FREE" from the sub as free', 'ok'),
+      P('glyphs', '[index]', null, 'Which of its letters.', '', 'internal'),
+      P('box', '[x0, y0, x1, y1]', null, 'Where they are.', '', 'internal'),
     ],
   },
   {
@@ -257,6 +267,7 @@ export const PARTS = [
     does: 'What happens over a video that is not an object moving.',
     props: [
       P('reveals.<thing>', '{ t0, dur, from }', null, 'A thing is drawn or written on over time, from a side or by fading.', 'reveal the price at 5 s, over 3 s, from the left', 'ok'),
+      P('animators.<text>[]', '{ dir: in | out | loop, by: letter | word | line, order, t0, over, gap, unit, ease, props }', null, 'Text animated the way After Effects does: units take turns from a start state (in) or to an end state (out); props: x, y, scale, sx, sy, turn, skew, flip, swing, opacity, blur, track, color, scramble, flicker, cursor (docs/text.md).', 'Animate the title in letter by letter, rising, at 1 s · Light up the title word by word in #ffd23f · Make the title wiggle', 'ok'),
       P('captions[]', '{ text, t0, dur, marks }', null, 'Captions that appear word by word; marked words take a colour.', 'caption "TEXT" at 2 s, for 3 s, "word" in #e94f37', 'ok'),
       P('captionStyle', '{ font, size, color, y, weight }', 'Jost 60', 'How captions look.', 'style the captions in Jost, size 62, #1d1b18, at 1560', 'ok'),
       P('camera[]', '{ t0, dur, to, zoom }', null, 'The camera moves and zooms.', 'glide the camera to 700 600, zoom 1.2, at 9 s, over 0.5 s', 'old'),
@@ -393,6 +404,19 @@ export const OPERATIONS = [
     P('height_mm', 'mm', 0.25, 'How high it rises.', '…, 0.3 mm high', 'ok'),
     P('width_px', 'px', 14, 'How far in from the edge the slope runs (a dome rises across the whole shape).', '…, 16 wide', 'ok'),
     P('contact', '0–1', 0.45, 'The contact shadow round it.', '…, no contact', 'ok'),
+  ]),
+  O('extrude', 'Depth like block letters: the shape repeated back along an angle, darker as it goes; or a long shadow that fades (docs/text.md).', 'extrude the title 14 deep, in #5a1a10 · Give the title a long shadow, 90 long', 'ok', [
+    P('depth', 'px', 12, 'How far back it goes.', '…, 14 deep · …, 90 long', 'ok'),
+    P('angle', 'degrees', 45, 'Which way: 45 is down and to the right.', '…, angled 30', 'ok'),
+    P('color', 'colour', '#3a2a20', 'Its colour.', '…, in #5a1a10', 'ok'),
+    P('fade', 'yes/no', false, 'Fades out as it goes (a long shadow).', '…, fading', 'ok'),
+    P('opacity', '0–1', 0.55, 'How strong a long shadow starts.', '', 'internal'),
+  ]),
+  O('highlight', 'A marker stroke behind words, a little uneven (docs/text.md).', 'highlight the sub in #ffe066 · Make the sub highlighted', 'ok', [
+    P('color', 'colour', '#ffe066', 'The marker.', '…, in #ffe066', 'ok'),
+    P('opacity', '0–1', 0.85, 'How strong.', '…, 60%', 'ok'),
+    P('pad', 'share of the height', 0.18, 'How far past the words it runs.', '', 'internal'),
+    P('from', 'share of the height', 0.38, 'Where the stroke starts, down from the top of the words.', '', 'internal'),
   ]),
   O('finish', 'How a surface answers light, on top of its colour (docs/materials.md): brushed, velvet, pearl, oil-slick, holo, gloss or satin coat.', 'finish the card brushed across · finish the title velvet · finish the logo with a gloss coat', 'ok', [
     P('kind', 'brushed | sheen | pearl | oil | holo | coat', null, 'Which finish.', 'finish the card pearl', 'ok'),

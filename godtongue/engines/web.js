@@ -11,6 +11,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fontFile } from '../core/config.js';
 import { cutoutPath } from '../core/cutout.js';
+import { shape as shapeText } from '../core/glyphs.js';
+import { own } from '../core/fonts.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -19,8 +21,10 @@ const MIME = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'i
 const STOCK = { brass: '#b8923f', stainless: '#b9bdc2', aluminium: '#c9ccd1', titanium: '#8f8a83', 'anodized-navy': '#17225e', 'anodized-midnight': '#0a1458', 'anodized-black': '#1c1e23' };
 const mixHex = (a, b, t = .5) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('');
 
-// a text layer: one line, several lines (aligned, with leading; the block is centred on its point), or set on an arc
-function textSvg(name, L) {
+// a text layer: its glyphs' outlines, set by fontkit (core/glyphs.js); without the font's files, the browser sets it
+function textSvg(name, L, asText, skip) {
+  const set = asText ? null : shapeText(L);
+  if (set && !set.missing.length) return `<path id="L-${name}" fill="#fff" d="${set.glyphs.filter((g, i) => !skip?.has(i)).map(g => g.d).join('')}"/>`;
   const [x, y] = L.at, anchor = { left: 'start', right: 'end' }[L.align] || 'middle';
   const tf = L.turn ? ` transform="rotate(${L.turn} ${x} ${y})"` : '';
   const face = `font-family="${esc(L.font.family)}, serif" font-weight="${L.font.weight}" font-style="${L.font.style}" font-size="${L.size}" letter-spacing="${L.track || 0}" fill="#fff"`;
@@ -38,14 +42,18 @@ function textSvg(name, L) {
 }
 
 // one SVG per step: the step's area in white on transparent, carrying only the layers and fonts it uses
-export function maskSvg(doc, area) {
+// (text as outlines; asText keeps it as text, for SVG export that stays editable)
+export function maskSvg(doc, area, { asText = false } = {}) {
   const [W, H] = doc.card.grid, defs = [], filters = new Set(), fonts = new Map();
+  for (const [fam, rel] of Object.entries(doc.fonts || {})) if (doc.assets[rel]) own(fam, doc.assets[rel].path);
   const refs = [...area.terms, ...(area.minus || []), ...(area.within || [])];
   for (const name of new Set(refs.map(t => t.ref))) {
     const L = doc.layers[name], z = doc.zones[name];
-    if (L?.font) { const f = fontFile(L.font.family, L.font.weight, L.font.style); if (f) fonts.set(f, `@font-face{font-family:"${L.font.family}";font-weight:${L.font.weight};font-style:${L.font.style};src:url(data:font/woff2;base64,${fs.readFileSync(f).toString('base64')}) format("woff2")}`); }
+    if (L?.font && !(L.kind === 'text' && !asText && shapeText(L) && !shapeText(L).missing.length)) { const f = fontFile(L.font.family, L.font.weight, L.font.style); if (f) fonts.set(f, `@font-face{font-family:"${L.font.family}";font-weight:${L.font.weight};font-style:${L.font.style};src:url(data:font/woff2;base64,${fs.readFileSync(f).toString('base64')}) format("woff2")}`); }
     if (L?.kind === 'vector') defs.push(`<g id="L-${name}">${L.svg}</g>`);
-    else if (L?.kind === 'text') defs.push(textSvg(name, L));
+    // letters picked out of a text (packs/animate.js) are their own layer's, so the text leaves them out
+    else if (L?.kind === 'text') defs.push(textSvg(name, L, asText, new Set(Object.values(doc.layers).filter(P => P.kind === 'picked' && P.from === name).flatMap(P => P.glyphs))));
+    else if (L?.kind === 'picked') { const set = shapeText(doc.layers[L.from]); defs.push(`<path id="L-${name}" fill="#fff" d="${set ? L.glyphs.map(n => set.glyphs[n]?.d || '').join('') : ''}"/>`); }
     else if (L?.kind === 'signature') defs.push(`<text id="L-${name}" transform="translate(${L.center[0]} ${L.center[1]}) rotate(${L.rotate_deg})" font-family="${esc(L.font.family)}, cursive" font-size="${L.size}" textLength="${L.max_width}" lengthAdjust="spacingAndGlyphs" text-anchor="middle" fill="#fff">${esc(L.text)}</text>`);
     else if (z?.rect) defs.push(`<rect id="L-${name}" x="${z.rect[0]}" y="${z.rect[1]}" width="${z.rect[2]}" height="${z.rect[3]}" rx="${z.r || 0}" fill="#fff"/>`);
   }
@@ -89,6 +97,49 @@ function faceSet(d, sides, unsupported) {
   return Object.fromEntries(Object.entries(sides).map(([f, S]) => [f, S.steps.map(stepOf)]));
 }
 
+// text animators (packs/animate.js) for a step that draws text: the text's glyphs (outline, box, pivot, word, line) and
+// its animators, timed in full. A letter-by-letter reveal of text becomes an animator too, so it moves exact letters.
+const REVEAL_AS = { rise: 'rising', drop: 'dropping', slide: 'sliding', pop: 'popping' };
+function animators(doc, step, st) {
+  const tl = doc.timeline || {}, refs = step.area?.terms.map(x => x.ref) || [];
+  for (const ref of refs) {
+    const L = doc.layers[ref], T = L?.kind === 'text' ? L : L?.kind === 'picked' ? doc.layers[L.from] : null; if (!T) continue;
+    // the text's own animators, and those of letters picked out of it (they move those letters wherever the text is drawn)
+    const tname = L.kind === 'picked' ? L.from : ref, picks = Object.entries(doc.layers).filter(([, P]) => P.kind === 'picked' && P.from === tname);
+    const list = [...(tl.animators?.[tname] || []), ...picks.flatMap(([pn, P]) => (tl.animators?.[pn] || []).map(a => ({ ...a, only: P.glyphs })))].map(a => ({ ...a, props: { ...a.props } }));
+    const r = st.reveal, em = T.size;
+    if (r && (r.style || r.by === 'letter' || r.by === 'word')) {   // a reveal of text, as an animator
+      const a = r.style === 'wave' ? { dir: 'loop', wave: true, by: r.by || 'letter', t0: r.t0, speed: r.speed ?? .8, props: { y: r.amp ?? em * .12 } }
+        : { dir: 'in', by: r.by || 'letter', t0: r.t0, over: r.dur, order: 'forward', ...(r.style ? { ease: 'easeOutCubic', props: { y: { rise: .6, drop: -.6 }[r.style] * em || 0, x: r.style === 'slide' ? .5 * em : 0, ...(r.style === 'pop' ? { scale: 0 } : {}), opacity: 0 } } : { ease: 'easeOutSine', unit: .25, props: { opacity: 0 } }) };
+      if (r.style === 'pop') a.ease = 'easeOutBack';
+      list.unshift(a); delete st.reveal;
+    }
+    if (!list.length) return;
+    const set = shapeText(T); if (!set || set.missing.length) return;
+    for (const a of list) {
+      const gs = a.only ? set.glyphs.filter((g, gi) => a.only.includes(gi)) : set.glyphs;
+      const units = { letter: gs.length, word: new Set(gs.map(g => g.word)).size, line: new Set(gs.map(g => g.line)).size }[a.by] || 1, last = a.order === 'middle' || a.order === 'edges' ? (units - 1) / 2 : units - 1;
+      if (a.dir === 'loop') { a.end = doc.video?.seconds ?? 1e4; continue; }
+      // a unit's own time: given, or a share of "over" (so a cascade overlaps), or the default
+      a.unit ??= a.over != null ? Math.max(.12, Math.min({ letter: .5, word: .6, line: .7 }[a.by], a.over * { letter: .35, word: .5, line: .6 }[a.by])) : { letter: .5, word: .6, line: .7 }[a.by]; a.order ??= 'forward';
+      if (a.gap == null) { const over = a.over ?? a.unit + last * .04; if (a.unit > over) a.unit = over; a.gap = last > 0 ? (over - a.unit) / last : 0; }
+      a.end = a.t0 + a.gap * last + a.unit;
+    }
+    st.anims = list; st.em = em;
+    const alts = list.some(a => a.props.scramble);
+    st.glyphs = set.glyphs.map(g => ({ d: g.d, box: g.box, o: g.o, line: g.line, word: g.word, ...(alts ? { alt: scrambles(T, g) } : {}) }));
+    return;
+  }
+}
+// random letters in a glyph's place, for a scramble: of the same kind (capitals, small letters, figures) and a few signs
+function scrambles(T, g) {
+  const pool = /[A-Z]/.test(g.c) ? 'ABCDEFGHJKLMNPRSTUVWXYZ#%&@' : /[0-9]/.test(g.c) ? '0123456789#%' : 'abcdefghkmnoprstuvwxyz#%&', out = [];
+  let seed = [...g.c].reduce((a, c) => a * 31 + c.charCodeAt(0), g.o[0] | 0) >>> 0;
+  for (let k = 0; k < 6; k++) { seed = (seed * 1664525 + 1013904223) >>> 0; const ch = pool[seed % pool.length];
+    const one = shapeText({ ...T, text: ch, lines: null, curve: null, align: 'center', at: g.o, turn: g.a || 0 }); if (one?.glyphs[0]) out.push(one.glyphs[0].d); }
+  return out;
+}
+
 export function toScene(doc) {
   const c = doc.card, W = c.grid[0], H = c.grid[1], pxmm = c.rect[2] / c.size_mm[0];
   const unsupported = new Set();
@@ -107,7 +158,7 @@ export function toScene(doc) {
       // a stage element is one face: its own steps, with reveals timed from the layers it draws
       const src = doc.sides[name]?.steps || [];
       const steps = faceSet(doc, { front: { steps: src } }, unsupported).front;
-      steps.forEach((st, k) => { const hit = src[k].area?.terms.map(x => rv[x.ref]).find(Boolean); if (hit) st.reveal = hit; });
+      steps.forEach((st, k) => { const hit = src[k].area?.terms.map(x => rv[x.ref]).find(Boolean); if (hit) st.reveal = hit; animators(doc, src[k], st); });
       return { name, ...e, ...(doc.canvas?.flat ? { flat: true } : {}), faces: { front: steps } };
     }
     // a card or canvas: the blank is its stock, sized to its body rectangle inside the grid; faces are its sides

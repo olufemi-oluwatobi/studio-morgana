@@ -133,14 +133,14 @@ export default function shapes(reg) {
     (ctx, m) => { const [x, y] = at(ctx, m), r = m.big != null ? ctx.px(m.big) : m.wide != null ? ctx.px(m.wide) / 2 : 20; return [{ pts: ellipse(x, y, r, r), closed: true, ...paintOf(ctx, m.wide != null && !flag(m, 'hollow') ? { ...m, wide: undefined } : m) }]; });
   el('ellipse', ['ellipses', 'oval'], 'An ellipse, "W by H".', { size: '40 by 70', at: '0 0' },
     (ctx, m) => { const [x, y] = at(ctx, m), [w, h] = m.size ? m.size.map(ctx.px) : [40, 70]; return [{ pts: ellipse(x, y, w / 2, h / 2), closed: true, ...paintOf(ctx, m) }]; });
-  el('rectangle', ['rect', 'square', 'box', 'rectangles'], 'A rectangle, "W by H", or a square, "60 big" (its side); optional "corners 10".', { size: '100 by 60', corners: 0, at: '0 0' },
-    (ctx, m) => { const [x, y] = at(ctx, m), [w, h] = m.size ? m.size.map(ctx.px) : m.big != null ? [ctx.px(m.big), ctx.px(m.big)] : [100, 60]; return [{ pts: rectangle(x, y, w, h, m.corners != null ? ctx.px(m.corners) : 0), closed: true, ...paintOf(ctx, m) }]; });
+  el('rectangle', ['rect', 'square', 'box', 'rectangles'], 'A rectangle, "W by H", or a square, "60 big" (its side); optional "corners 10" (or "rounded 10").', { size: '100 by 60', corners: 0, at: '0 0' },
+    (ctx, m) => { const [x, y] = at(ctx, m), [w, h] = m.size ? m.size.map(ctx.px) : m.big != null ? [ctx.px(m.big), ctx.px(m.big)] : [100, 60]; return [{ pts: rectangle(x, y, w, h, (m.corners ?? m.rounded) != null ? ctx.px(m.corners ?? m.rounded) : 0), closed: true, ...paintOf(ctx, m) }]; });
   el('star', ['stars', 'sparkle', 'sparkles'], 'A star: "5 points, 40 big, 16 inner".', { points: 5, big: 40, inner: 16, at: '0 0' },
     (ctx, m) => { const [x, y] = at(ctx, m), R = m.big != null ? ctx.px(m.big) : 40; return [{ pts: star(x, y, num(m.points, 5), R, m.inner != null ? ctx.px(m.inner) : R * .4), closed: true, ...paintOf(ctx, m) }]; });
   const ngon = (name, words, n, rot, help) => el(name, words, help, { big: 40, at: '0 0' },
     (ctx, m) => { const [x, y] = at(ctx, m), R = m.big != null ? ctx.px(m.big) : 40, [w, h] = m.size ? m.size.map(ctx.px) : [R * 2, R * 2];
       const pts = Array.from({ length: n }, (_, i) => { const a = rot + i / n * TAU; return [x + Math.cos(a) * w / 2, y + Math.sin(a) * h / 2]; });
-      return [{ pts: m.corners != null ? roundPoly(pts, ctx.px(m.corners)) : pts, closed: true, ...paintOf(ctx, m) }]; });
+      return [{ pts: (m.corners ?? m.rounded) != null ? roundPoly(pts, ctx.px(m.corners ?? m.rounded)) : pts, closed: true, ...paintOf(ctx, m) }]; });
   ngon('triangle', ['triangles'], 3, -Math.PI / 2, 'A triangle pointing up: "60 big" or "W by H". "corners 8" rounds it.');
   ngon('diamond', ['diamonds', 'rhombus'], 4, -Math.PI / 2, 'A diamond: "60 big" or "W by H".');
   ngon('pentagon', ['pentagons'], 5, -Math.PI / 2, 'A pentagon: "60 big".');

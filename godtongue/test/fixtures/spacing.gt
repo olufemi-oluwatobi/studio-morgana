@@ -1,0 +1,23 @@
+Let there be a flat canvas called x, 1200 by 800.
+Let the gap be 24.
+write "Big title" called title in Lilita One, size 70, at 600 150.
+write "a subtitle that runs\nover two lines" called sub in Jost, size 32, at 610 260.
+write "Read more" called cta in Jost 600, size 28, at 590 420.
+group the title, the sub and the cta as header.
+stack the title, the sub and the cta, tight, on the left.
+align the header at the top left of the page, 80 in.
+Let there be a rectangle called panel behind the header, padded 40 32, rounded 24.
+Let there be a rectangle called r1, 160 by 100, at 200 600.
+Let there be a rectangle called r2, 160 by 160, at 380 620.
+Let there be a rectangle called r3, 160 by 120, at 700 610.
+Let there be a rectangle called r4, 160 by 80, at 900 600.
+arrange the r1, the r2, the r3 and the r4 in a row, spread across the page, with room at the ends.
+align the r1, the r2, the r3 and the r4 to the bottom.
+Make the panel #16233f.
+Make the title white.
+Make the sub #c9c4ba.
+Make the cta #ffd23f.
+Make the r1 #e94f37.
+Make the r2 #16233f.
+Make the r3 #ffd23f.
+Make the r4 #59a88a.

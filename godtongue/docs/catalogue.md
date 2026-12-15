@@ -15,12 +15,12 @@ Everything the platform can make, every property each part has, what the rendere
 
 | Status | Meaning | Properties |
 | --- | --- | --- |
-| yes | rendered, and the plain-English words reach it | 223 |
+| yes | rendered, and the plain-English words reach it | 234 |
 | older words | rendered, but only verbs the plain-English layer replaces reach it (create, draw, set, glide, bring in, …) | 20 |
 | partly | some values reachable, some not | 16 |
 | **no word** | rendered, but nothing in the language reaches it | 4 |
 | not drawn | in the language, but the web renderer does not draw it | 2 |
-| compiler | set by the compiler, never written by hand | 34 |
+| compiler | set by the compiler, never written by hand | 39 |
 
 The craft operations (emboss, engrave, deboss, etch, plate, foil, inlay, spray, print, illustrate, mix, sign, reveal, caption, place) keep their own first word by design, so they count as "yes".
 
@@ -211,6 +211,17 @@ The craft operations (emboss, engrave, deboss, etch, plate, foil, inlay, spray, 
 | `curve` | px |  | Sets the words on an arc of this radius (negative: the other way). | …, curved 220 | yes |
 | `turn` | degrees | `0` | Tilts the words round their point. | …, turned -6 · Make the title turned -6 | yes |
 | `box` | [x0, y0, x1, y1] |  | Where the words are, measured in the font; used for align, distribute and gradients. |  | compiler |
+| `features` | { smcp, onum, tnum, liga, ss01, … } |  | OpenType features, when the font has them (docs/text.md). | …, small caps · …, old-style figures · …, no ligatures · …, stylistic set 2 | yes |
+
+### Picked letters
+
+`doc.layers.<name> (kind picked)` · Letters picked out of a text as a layer of their own; the text leaves them out, and they move with it.
+
+| Property | Type | Default | What it does | How to say it | Status |
+| --- | --- | --- | --- | --- | --- |
+| `from` | text layer |  | The text they come from. | Pick out "FREE" from the sub as free | yes |
+| `glyphs` | [index] |  | Which of its letters. |  | compiler |
+| `box` | [x0, y0, x1, y1] |  | Where they are. |  | compiler |
 
 ### Signature
 
@@ -332,6 +343,7 @@ The craft operations (emboss, engrave, deboss, etch, plate, foil, inlay, spray, 
 | Property | Type | Default | What it does | How to say it | Status |
 | --- | --- | --- | --- | --- | --- |
 | `reveals.<thing>` | { t0, dur, from } |  | A thing is drawn or written on over time, from a side or by fading. | reveal the price at 5 s, over 3 s, from the left | yes |
+| `animators.<text>[]` | { dir: in \| out \| loop, by: letter \| word \| line, order, t0, over, gap, unit, ease, props } |  | Text animated the way After Effects does: units take turns from a start state (in) or to an end state (out); props: x, y, scale, sx, sy, turn, skew, flip, swing, opacity, blur, track, color, scramble, flicker, cursor (docs/text.md). | Animate the title in letter by letter, rising, at 1 s · Light up the title word by word in #ffd23f · Make the title wiggle | yes |
 | `captions[]` | { text, t0, dur, marks } |  | Captions that appear word by word; marked words take a colour. | caption "TEXT" at 2 s, for 3 s, "word" in #e94f37 | yes |
 | `captionStyle` | { font, size, color, y, weight } | `Jost 60` | How captions look. | style the captions in Jost, size 62, #1d1b18, at 1560 | yes |
 | `camera[]` | { t0, dur, to, zoom } |  | The camera moves and zooms. | glide the camera to 700 600, zoom 1.2, at 9 s, over 0.5 s | older words |
@@ -539,6 +551,29 @@ Raises a shape: its height follows the distance from its edge, through a profile
 | `width_px` | px | `14` | How far in from the edge the slope runs (a dome rises across the whole shape). | …, 16 wide | yes |
 | `contact` | 0–1 | `0.45` | The contact shadow round it. | …, no contact | yes |
 
+### extrude
+
+Depth like block letters: the shape repeated back along an angle, darker as it goes; or a long shadow that fades (docs/text.md). **Say:** extrude the title 14 deep, in #5a1a10 · Give the title a long shadow, 90 long · **Status:** yes
+
+| Setting | Type | Default | What it does | How to say it | Status |
+| --- | --- | --- | --- | --- | --- |
+| `depth` | px | `12` | How far back it goes. | …, 14 deep · …, 90 long | yes |
+| `angle` | degrees | `45` | Which way: 45 is down and to the right. | …, angled 30 | yes |
+| `color` | colour | `#3a2a20` | Its colour. | …, in #5a1a10 | yes |
+| `fade` | yes/no | `false` | Fades out as it goes (a long shadow). | …, fading | yes |
+| `opacity` | 0–1 | `0.55` | How strong a long shadow starts. |  | compiler |
+
+### highlight
+
+A marker stroke behind words, a little uneven (docs/text.md). **Say:** highlight the sub in #ffe066 · Make the sub highlighted · **Status:** yes
+
+| Setting | Type | Default | What it does | How to say it | Status |
+| --- | --- | --- | --- | --- | --- |
+| `color` | colour | `#ffe066` | The marker. | …, in #ffe066 | yes |
+| `opacity` | 0–1 | `0.85` | How strong. | …, 60% | yes |
+| `pad` | share of the height | `0.18` | How far past the words it runs. |  | compiler |
+| `from` | share of the height | `0.38` | Where the stroke starts, down from the top of the words. |  | compiler |
+
 ### finish
 
 How a surface answers light, on top of its colour (docs/materials.md): brushed, velvet, pearl, oil-slick, holo, gloss or satin coat. **Say:** finish the card brushed across · finish the title velvet · finish the logo with a gloss coat · **Status:** yes
@@ -686,7 +721,7 @@ Things that can be let or drawn: `Let there be a <name> called …`.
 | `burst` (`star burst`, `asterisk`, `spark`) | A small burst of rays, like ✺: "22 big (the radius), at X Y, 20 rays, a ring 6 big in the middle". |
 | `circle` (`circles`, `dot`, `disc`) | A circle. "40 big" is its radius. |
 | `ellipse` (`ellipses`, `oval`) | An ellipse, "W by H". |
-| `rectangle` (`rect`, `square`, `box`, `rectangles`) | A rectangle, "W by H", or a square, "60 big" (its side); optional "corners 10". |
+| `rectangle` (`rect`, `square`, `box`, `rectangles`) | A rectangle, "W by H", or a square, "60 big" (its side); optional "corners 10" (or "rounded 10"). |
 | `star` (`stars`, `sparkle`, `sparkles`) | A star: "5 points, 40 big, 16 inner". |
 | `triangle` (`triangles`) | A triangle pointing up: "60 big" or "W by H". "corners 8" rounds it. |
 | `diamond` (`diamonds`, `rhombus`) | A diamond: "60 big" or "W by H". |
@@ -829,6 +864,11 @@ The dictionary. A new effect, state, transform or motion is one entry (`docs/eng
 | `fade in`, `appear` | motion | Fades the object in: "at 1 s, over 0.5 s". | Make the title fade in at 1 s, over 0.5 s. |
 | `fade out`, `disappear`, `vanish` | motion | Fades the object out: "at 4 s, over 0.4 s". | Make the title fade out at 4 s. |
 | `readable`, `legible` | colour | Light or dark, whichever reads best against what is under the thing. Give the two to choose from: "readable, bone or ink" (default white or near-black). | Make the labels readable, bone or ink. |
+| `extruded`, `3d`, `block letters` | effect | Depth like block letters: "14 deep", "in #5a1a10", "angled 30". | Make the title extruded, 14 deep, in #5a1a10. |
+| `long shadow` | effect | A long shadow that fades out: "90 long", "in #1c1b1a", "angled 30". | Give the title a long shadow, 90 long. |
+| `highlighted`, `marked` | effect | A marker stroke behind the words: "in #ffe066". | Make the title highlighted in #ffe066. |
+| `wave`, `waving`, `wavy` | motion | Every letter bobs, one after another, all the time: "10 high", "fast" or "slow". | Make the title wave, 10 high. |
+| `wiggle`, `wiggling`, `jitter`, `jittering`, `shake`, `shaking` | motion | Every letter drifts on its own, all the time: "4 far", "turning 6", "fast" or "slow", "by word". | Make the title wiggle, 4 far, turning 6. |
 
 ### Verbs
 
@@ -880,8 +920,8 @@ Every first word a sentence can start with.
 | `solidify`, `make-solid` | (the opposite of hollow; also "fill it.") |
 | `dash` | Turn lines into dashes: "18 on 12 off". |
 | `group`, `join`, `combine` | Gather elements into one: "group the wings and the keel as plane." |
-| `align`, `line-up` | Line shapes and text up by their edges or centres: left, right, top, bottom, centre (left to right) or middle (top to bottom). Several things align to the group they make; one thing aligns to the canvas. "20 in" keeps a margin from the canvas edge. |
-| `distribute`, `space` | Space three or more shapes or texts evenly between the first and the last: "horizontally" (default) or "vertically". "40 apart" sets the gap instead. |
+| `align`, `line-up` | Lines things up, reading how they are laid out. A row lines up across: top, middle or bottom; a column: left, centre or right. A side along a row or column (left for a row), or any side for a grid or a lone thing, moves the whole block to that side of the page. Corners: "at the bottom left". "to the page" uses the page; "with the title" or "to the title" lines them up with it (it stays). "each" lines every thing up on its own; "together" moves them as one block. "dead centre" is both ways. "60 in" keeps a margin. Text lined up left or right is set flush that way too. |
+| `distribute`, `space` | Spaces things along the way they run (a column down, a row across; or say "vertically", "horizontally"): "24 apart" (between edges), "150 apart, centre to centre", "tight", "close", "loose", "roomy" (against "Let the gap be …"), or evenly between the first and the last. "across the page" or "across 900" spreads them over that; "with room at the ends" leaves equal space at the ends too. |
 | `place`, `put`, `stamp` | Place a defined object (see "define a … as:"), with its settings: "place a rose at 620 900, size 90, petals 7, turned 15." Several: "place 3 roses from 300 1300, 160 apart." |
 | `create`, `start` | Start a room: its width (west to east), depth (south to north) and ceiling height, in metres. |
 | `make`, `paint`, `finish` | Give a surface its material or colour: the floor, the walls, the ceiling, the skirting, the window frames. |
@@ -920,6 +960,15 @@ Every first word a sentence can start with.
 | `lay`, `texture` | Place a piece: a sofa, armchair, coffee table, rug, art or pendant. Say where with "against the … wall", "in front of …", "facing …", "over …", "under …" or "at e n". On a stage, a card file goes on as one element: "place a card called ticket from @ticket.gt at 540 900, scale 0.6." Objects: "place a rose at 620 900." Also, a texture: Lays a texture over or under something: "lay paper over the card, 40%." "lay grain under the pip." "lay riso over everything, multiply, moving." "lay @scan.jpg under everything." Textures: grain, paper, riso, halftone (dots), scanlines, dust (scratches), or a picture. Options: an amount (40% or 0.4), a blend (multiply, screen, overlay, soft light), coarse / fine or "3 big" for the scale, "angled 45" for halftone and lines, "in #1d3557" to tint it, and "moving" for grain that boils each frame. Over or under a layer puts it in that object's stack; over or under an object, or everything, makes a texture layer across the frame. |
 | `finish` | How a surface answers light, on top of its colour: brushed (across, down, round, angled 30), velvet (flocked, suede, soft-touch), pearl, oil-slick, holo, and a gloss or satin coat (spot UV). An amount: "velvet, 60%". |
 | `bevel` | Raises a shape with a bevel: its height follows the distance from its edge. Profiles: round (default), flat, pillow, chisel, dome (the whole shape rises to a crown). Details: 0.3 mm high, 16 wide; it casts a soft contact shadow where it sits ("no contact" leaves it off). |
+| `stack` | Puts things one under another, lined up, "24 apart" (or the gap): "stack the title, the subtitle and the button, 24 apart, at the top centre." Lined up in the middle, or on the left or right. "side by side" stacks them across. |
+| `arrange`, `lay out` | Puts things in a row, a column or a grid, "40 apart" (or the gap), then places the block: "arrange the cards in a row, 40 apart, in the middle." "in a grid 3 across". A row "wrapping at 900" starts a new row when it is that wide (tags, chips, word clouds). |
+| `spread`, `spread out` | Spreads things evenly: "spread the cards across the page", "across 900", "with room at the ends". |
+| `leave`, `keep` | A gap between things, the later one moving: "leave 40 between the title and the sub." |
+| `extrude` | Gives a thing depth, like block letters: "extrude the title 14 deep, in #5a1a10" (angled 45: down and to the right). "a long shadow" fades out instead: "extrude the title 90 long, fading, in #1c1b1a". |
+| `highlight` | A marker stroke behind words: "highlight the title in #ffe066". "60%" for how strong. |
+| `animate` | Animates words the way After Effects does: each letter, word or line is a unit, and the units take turns. "in" (the default) starts them as described and brings them to rest; "out" takes them away. Presets: rising, dropping, falling, sliding, popping, zooming, focusing, spinning, flipping, swinging, gathering, stretching, skidding, scrambled, flickering, typed, fading. Or say it: "from 80 lower, invisible, turned 12, blurred 6, 30 apart, 50% size, slanted 20, flipped, in #ff0". Order: backwards, from the middle, from the edges, in random order. Timing: at, over, "each 0.05 s after the last", "each over 0.4 s", and an easing ("springy", "eased out back"). |
+| `light up`, `colour in`, `color in` | Each letter or word takes a colour in turn and keeps it, like karaoke: "light up the title word by word in #ffd23f at 2 s, over 3 s." |
+| `pick out` | Makes some of a text's letters a layer of their own, to colour or finish apart: "pick out "FREE" from the title as free." Every time the words appear is picked. They still move with the title. |
 
 ## Engines
 

@@ -35,7 +35,7 @@ const secs = (t) => t == null ? null : (Array.isArray(t) ? t[0] : t)?.t === 'num
 const split = (toks, seps) => { const out = [[]]; for (const t of toks) { if (t.t === ',' || (seps && isWord(t, ...seps))) out.push([]); else out.at(-1).push(t); } return out.filter(c => c.length); };
 
 // the order a thing's looks are painted in, bottom to top
-const PRE = ['shadow', 'glow', 'frosted'], POST = ['adjust'], TOP = ['outline', 'inshadow'], FINISH = ['wear', 'mottle', 'vignette', 'grain', 'speck', 'distress'];
+const PRE = ['shadow', 'longshadow', 'extrude', 'highlight', 'glow', 'frosted'], POST = ['adjust'], TOP = ['outline', 'inshadow'], FINISH = ['wear', 'mottle', 'vignette', 'grain', 'speck', 'distress'];
 const SURFACE = ['bevel', 'brushed', 'sheen', 'film', 'coat'];   // packs/finishes.js: after the colour, which they sit on
 const SLOTS = [...PRE, 'fill', ...SURFACE, ...POST, ...TOP, ...FINISH];
 

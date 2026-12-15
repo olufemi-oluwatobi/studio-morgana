@@ -23,8 +23,11 @@ import finishes from './packs/finishes.js';
 import shots from './packs/shots.js';
 import motion from './packs/motion.js';
 import effects from './packs/effects.js';
+import arrange from './packs/arrange.js';
+import textfx from './packs/textfx.js';
+import animate from './packs/animate.js';
 
-export const PACKS = [materials, card, ops, text, art, forms, shapes, styles, room, elements, english, layout, sound, events, textures, finishes, shots, motion, effects];   // english, then layout, then sound: they build on the others
+export const PACKS = [materials, card, ops, text, art, forms, shapes, styles, room, elements, english, layout, sound, events, textures, finishes, shots, motion, effects, arrange, textfx, animate];   // english, then layout, then sound: they build on the others
 
 export function createRegistry(packs = PACKS) {
   const reg = new Registry();

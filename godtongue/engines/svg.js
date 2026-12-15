@@ -36,7 +36,7 @@ export function toSvg(doc, { side = 'front' } = {}) {
     const paints = ['enamel', 'plate', 'foil', 'inlay', 'shadow', 'glow', 'print', 'vignette'].includes(s.op) || (s.op === 'spray' && s.kind === 'candy');
     if (!paints) { skipped.add(s.op === 'spray' ? `spray ${s.kind}` : s.op); return; }
     // the step's mask, with its ids made unique to this step
-    let m = maskSvg(doc, s.area).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
+    let m = maskSvg(doc, s.area, { asText: true }).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
     m = m.replace(/<style>([\s\S]*?)<\/style>/, (_, css) => { for (const f of css.match(/@font-face\{[^}]*\}/g) || []) fonts.add(f); return ''; });
     m = m.replace(/<rect width="\d+" height="\d+" fill="#fff" mask="url\(#m\)"\/>$/, '');
     defs.push(m.replace(/^<defs>|<\/defs>$/g, '').replace(/id="/g, `id="${ns}`).replace(/url\(#/g, `url(#${ns}`).replace(/href="#/g, `href="#${ns}`));

@@ -142,9 +142,9 @@
     const [w, h] = e.size, seed = key === 'front' ? hashStr(e.name) : hashStr(e.name + ':' + key), rnd = rng(seed);
     const P = { e, steps, shape: outline(e, rnd), masks: await Promise.all(steps.map(s => load(s.mask))), coats: [], photos: {}, boxes: {} };
     for (const [i, s] of steps.entries()) {
-      if (s.params?.gradient || s.op === 'vignette' || s.op === 'distress') {            // the box a gradient runs across: where the mask has ink
+      if (s.params?.gradient || s.op === 'vignette' || s.op === 'distress' || s.op === 'highlight') {            // the box a gradient runs across: where the mask has ink
         const sc = 4, bw = Math.ceil(w / sc), bh = Math.ceil(h / sc), bc = mk(bw, bh), bx = bc.getContext('2d', { willReadFrequently: true });
-        bx.drawImage(P.masks[i], 0, 0, bw, bh); const a = bx.getImageData(0, 0, bw, bh).data;
+        bx.drawImage(P.masks[i], 0, 0, w, h, 0, 0, bw, bh); const a = bx.getImageData(0, 0, bw, bh).data;   // masks are drawn at their own size: crop to the face first
         let x0 = bw, y0 = bh, x1 = -1, y1 = -1;
         for (let y = 0; y < bh; y++) for (let x = 0; x < bw; x++) if (a[(y * bw + x) * 4 + 3] > 8) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
         if (x1 >= 0) P.boxes[i] = [x0 * sc, y0 * sc, (x1 - x0 + 1) * sc, (y1 - y0 + 1) * sc];
@@ -459,8 +459,67 @@
       }
       const n = Math.max(1, units.length); soft = Math.min(.5, 1.6 / n);
       units.forEach(([xa, xb, ya, yb], i) => { for (let y = ya; y < yb; y++) for (let x = xa; x < xb; x++) { const k = y * W2 + x; if (inside(k)) order[k] = i / n; } });
+      return byKey[key] = { order, size: [W2, H2], soft, units: units.map(([xa, xb, ya, yb]) => [xa * q - 1, ya * q - 1, (xb - xa) * q + 2, (yb - ya) * q + 2]) };
     }
     return byKey[key] = { order, size: [W2, H2], soft };
+  }
+  // easings (before the faces are built: text animators use them)
+  const clamp = (x) => Math.max(0, Math.min(1, x)), easeIO = (k) => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+  const easeOutBack = (k) => 1 + 2.2 * Math.pow(k - 1, 3) + 1.2 * Math.pow(k - 1, 2), easeIn = (k) => k * k * k;
+  const EASE = {
+    linear: (k) => k, 'ease-in': easeIn, 'ease-out': (k) => 1 - Math.pow(1 - k, 3), overshoot: easeOutBack,
+    bounce: (k) => { const n = 7.5625, d = 2.75; return k < 1 / d ? n * k * k : k < 2 / d ? n * (k -= 1.5 / d) * k + .75 : k < 2.5 / d ? n * (k -= 2.25 / d) * k + .9375 : n * (k -= 2.625 / d) * k + .984375; },
+    elastic: (k) => k === 0 || k === 1 ? k : Math.pow(2, -10 * k) * Math.sin((k * 10 - .75) * 2.0944) + 1,
+  };
+  // more easings and the springs: Motion Canvas's (web/timing.js); "spring-plop" etc. A spring past 4 s settles smoothly to rest
+  const TM = window.GT_TIMING || { ease: {}, springs: {} };
+  const easeOf = (n) => EASE[n] || TM.ease[n] || (n?.startsWith('spring-') && TM.springs[n.slice(7)] ? ((sp) => (k) => { const f = sp.dur > 4 ? 4 / sp.dur : 1, v = sp.at(k * f); return f < 1 ? v + (1 - v) * Math.pow(Math.max(0, (k - .8) / .2), 2) : v; })(TM.springs[n.slice(7)]) : null) || easeIO;
+  // text units for animators: each letter, word or line of the mask, cut along its glyph outlines (widened by a little),
+  // added up (not laid over) so the cuts share the soft edges between them exactly and put back together without seams;
+  // with its pivot (box centre), box, baseline, glyphs, and place in its line from the middle (for "apart")
+  const CUTS = new WeakMap();
+  function cutUnits(mask, G, by, em, w, h) {
+    let M = CUTS.get(mask); if (!M) CUTS.set(mask, M = {}); if (M[by]) return M[by];
+    const key = by === 'letter' ? (g, i) => i : by === 'word' ? (g) => g.word : (g) => g.line, groups = new Map();
+    G.forEach((g, i) => { const k = key(g, i); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(i); });
+    const pad = Math.max(5, em * .28), taken = mk(w, h), tk = taken.getContext('2d'), reg = mk(w, h), rg = reg.getContext('2d'), units = [];
+    // every letter's own ink is its own; only what lies outside all the letters (an outline, a glow) goes to the nearest
+    // (a letter's own: its outline widened by 1.5 px, so its soft edge is all its own)
+    const core = (k2, p2) => { k2.fill(p2); k2.lineWidth = 3; k2.stroke(p2); };
+    const fills = mk(w, h), fx2 = fills.getContext('2d'); fx2.fillStyle = fx2.strokeStyle = '#fff'; core(fx2, new Path2D(G.map(g => g.d).join('')));
+    tk.globalCompositeOperation = 'lighter';
+    for (const gs of groups.values()) {
+      const path = new Path2D(gs.map(i => G[i].d).join('')), bx = [Math.min(...gs.map(i => G[i].box[0])), Math.min(...gs.map(i => G[i].box[1])), Math.max(...gs.map(i => G[i].box[2])), Math.max(...gs.map(i => G[i].box[3]))];
+      rg.globalCompositeOperation = 'copy'; rg.fillStyle = '#fff'; rg.strokeStyle = '#fff'; rg.lineWidth = pad * 2; rg.lineJoin = 'round'; rg.clearRect(0, 0, w, h); rg.fill(path); rg.globalCompositeOperation = 'source-over'; rg.stroke(path);
+      rg.globalCompositeOperation = 'destination-out'; rg.drawImage(fills, 0, 0);
+      rg.globalCompositeOperation = 'lighter'; core(rg, path);   // added, not laid over, so soft edges sum to one
+      rg.globalCompositeOperation = 'destination-out'; rg.drawImage(taken, 0, 0);
+      tk.drawImage(reg, 0, 0);
+      const x0 = Math.max(0, Math.floor(bx[0] - pad - 2)), y0 = Math.max(0, Math.floor(bx[1] - pad - 2)), x1 = Math.min(w, Math.ceil(bx[2] + pad + 2)), y1 = Math.min(h, Math.ceil(bx[3] + pad + 2));
+      const cw = Math.max(1, x1 - x0), ch = Math.max(1, y1 - y0), cv = mk(cw, ch), cx = cv.getContext('2d');
+      cx.drawImage(mask, x0, y0, cw, ch, 0, 0, cw, ch); cx.globalCompositeOperation = 'destination-in'; cx.drawImage(reg, x0, y0, cw, ch, 0, 0, cw, ch);
+      units.push({ g: gs, cv, x: x0, y: y0, box: bx, p: [(bx[0] + bx[2]) / 2, (bx[1] + bx[3]) / 2], base: G[gs[0]].o[1], line: G[gs[0]].line });
+    }
+    // place in the line, from its middle: -2 -1 0 1 2
+    const lines = new Map(); units.forEach(u => { if (!lines.has(u.line)) lines.set(u.line, []); lines.get(u.line).push(u); });
+    for (const us of lines.values()) us.forEach((u, k) => u.tc = by === 'line' ? 0 : k - (us.length - 1) / 2);
+    const rest = mk(w, h), rx = rest.getContext('2d'); rx.drawImage(mask, 0, 0); rx.globalCompositeOperation = 'destination-out'; rx.drawImage(taken, 0, 0);
+    return M[by] = { units, rest };
+  }
+  // the order units take turns in: reading order, backwards, from the middle, from the edges, or shuffled (the same each time)
+  function rankOf(a, n) {
+    const c = (n - 1) / 2, r = [...Array(n).keys()];
+    if (a.order === 'backward') return r.map(i => n - 1 - i);
+    if (a.order === 'middle') return r.map(i => Math.abs(i - c));
+    if (a.order === 'edges') return r.map(i => c - Math.abs(i - c));
+    if (a.order === 'random') { const R = rng(1234 + n * 7 + (a.seed || 0)), p = r.slice(); for (let i = n - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; } const out = []; p.forEach((u, k) => out[u] = k); return out; }
+    return r;
+  }
+  const rnd01 = (a, b) => { let x = (a * 374761393 + b * 668265263) | 0; x = (x ^ (x >>> 13)) * 1274126177; return ((x ^ (x >>> 16)) >>> 0) / 4294967296; };
+  // a colour that a finished animator left on the words ("light up … in gold" after it is done): the whole mask in that colour
+  function paintsAtRest(mask, A, t) {
+    const out = []; for (const a of A) if (a.props.color && a.dir === 'out' && t >= a.end) out.push({ color: a.props.color, cv: mask });
+    return out.length ? out : null;
   }
   function compose(P, t) {
     const e = P.e, [w, h] = e.size, B = e.body, rnd = rng(hashStr(e.name) + 99);
@@ -483,7 +542,22 @@
     // a layer being revealed: its mask wiped in from a side (as if drawn or written) or faded in
     const revealed = (mask, r) => {
       if (!r || !S.video) return mask;
-      const pr = Math.max(0, Math.min(1, (t - r.t0) / r.dur)); if (pr >= 1) return mask; if (pr <= 0) return null;
+      const pr = Math.max(0, Math.min(1, (t - r.t0) / r.dur));
+      if (r.style && r.by !== 'path') {   // letters (or words) that move: each drawn from the shape on its own, then moved
+        if (r.style !== 'wave' && pr >= 1) return mask; if (r.style !== 'wave' && pr <= 0) return null;
+        const O = orderOf(mask, { ...r, by: r.by || 'letter' }, w, h), U = O.units || [], n = Math.max(1, U.length), soft = Math.min(.6, 2.4 / n);
+        const out = mk(w, h), ox = out.getContext('2d'), eo = (k) => 1 - Math.pow(1 - k, 3), back = (k) => 1 + 2.4 * Math.pow(k - 1, 3) + 1.4 * Math.pow(k - 1, 2);
+        U.forEach(([x, y, uw, uh], i) => {
+          let k = r.style === 'wave' ? 1 : Math.max(0, Math.min(1, (pr * (1 + soft) - i / n) / soft)); if (k <= 0) return;
+          let dx = 0, dy = 0, sc = 1, al = Math.min(1, k * 2.5);
+          if (r.style === 'rise') dy = (1 - eo(k)) * uh * .9; else if (r.style === 'drop') dy = -(1 - eo(k)) * uh * .9;
+          else if (r.style === 'slide') dx = (1 - eo(k)) * uh * .8; else if (r.style === 'pop') { sc = Math.max(.01, back(k)); al = Math.min(1, k * 4); }
+          else if (r.style === 'wave') { dy = Math.sin((t - r.t0) * 6.2832 * (r.speed ?? .8) - i * .55) * (r.amp ?? uh * .12); al = 1; }
+          ox.globalAlpha = al; ox.drawImage(mask, x, y, uw, uh, x + dx + uw * (1 - sc) / 2, y + dy + uh * (1 - sc) / 2, uw * sc, uh * sc);
+        });
+        return out;
+      }
+      if (pr >= 1) return mask; if (pr <= 0) return null;
       if (r.by) {   // in the shape's own order: letters, words, or along the line
         const O = orderOf(mask, r, w, h), [W2, H2] = O.size, oc = mk(W2, H2), ox2 = oc.getContext('2d'), im = ox2.createImageData(W2, H2), d2 = im.data, soft = O.soft;
         for (let k = 0; k < W2 * H2; k++) { const o2 = O.order[k]; if (o2 < 0) continue; d2[k * 4 + 3] = 255 * Math.max(0, Math.min(1, (pr * (1 + soft) - o2) / soft)); }
@@ -500,6 +574,70 @@
       else { g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(1 - b, 'rgba(255,255,255,0)'); g.addColorStop(1 - a, '#fff'); g.addColorStop(1, '#fff'); }
       ox.fillStyle = g; ox.fillRect(0, 0, w, h); return out;
     };
+    // text animators (packs/animate.js): the mask cut into its letters, words or lines (each glyph's outline, widened a
+    // little so outlines and glows go with it; where widened letters meet, the earlier letter keeps the overlap), then
+    // each unit moved, turned, scaled, faded and blurred by every animator at time t. Colours come back as paints.
+    const animated = (mask, s) => {
+      const A = s.anims, em = s.em || 60, G = s.glyphs;
+      const live = A.some(a => a.dir === 'loop' || (a.dir === 'in' ? t < a.end : t > a.t0));
+      if (!live || !S.video) return { mask: A.some(a => a.dir === 'out' && t >= a.end && (a.props.opacity === 0)) && A.every(a => a.dir !== 'in' || t >= a.end) ? null : mask, paints: S.video ? paintsAtRest(mask, A, t) : null };
+      const out = mk(w, h), ox = out.getContext('2d'), paints = new Map(); ox.globalCompositeOperation = 'lighter';   // cuts add back up (see cutUnits)
+      const byU = {};   // units per kind, cut once per mask
+      const unitsBy = (by) => byU[by] ||= cutUnits(mask, G, by, em, w, h);
+      const base = unitsBy(A[0].by), N = base.units.length;
+      // one state per unit of the first animator's kind; animators of another kind apply through each glyph's unit
+      const st = base.units.map(() => ({ dx: 0, dy: 0, sc: 1, sx: 1, sy: 1, turn: 0, skew: 0, al: 1, blur: 0, flip: 0, swing: 0, alt: -1, colors: [] }));
+      let cursor = null;
+      for (const a of A) {
+        const U = unitsBy(a.by).units, n = U.length, P = a.props, E = a.ease === 'step' ? (k) => k > 0 ? 1 : 0 : a.ease === 'linear' ? (k) => k : easeOf(a.ease);
+        // an animator of picked letters drives only the units with those letters, and they take turns among themselves
+        const sel = a.only ? U.map((u, ui) => u.g.some(g => a.only.includes(g)) ? ui : -1).filter(x => x >= 0) : U.map((u, ui) => ui), rs = rankOf(a, sel.length), rank = [];
+        sel.forEach((ui, k) => rank[ui] = rs[k]);
+        sel.forEach((ui) => { const u = U[ui];
+          const k = a.dir === 'loop' ? 1 : clamp((t - a.t0 - a.gap * rank[ui]) / Math.max(.001, a.unit));
+          let sv, sa;   // how far from rest: for moves (may overshoot), and for fades
+          if (a.dir === 'in') { sv = 1 - E(k); sa = 1 - clamp(P.fadeFast ? k * 4 : E(k)); } else if (a.dir === 'out') { sv = E(k); sa = clamp(sv); } else { sv = 1; sa = 0; }
+          // which states this unit drives: the same unit, or every unit of the base kind inside it
+          const targets = a.by === A[0].by ? [ui] : base.units.map((b, bi) => b.g.some(gi => u.g.includes(gi)) ? bi : -1).filter(x => x >= 0);
+          for (const ti of targets) {
+            const S2 = st[ti], b = base.units[ti];
+            if (a.dir === 'loop') {
+              const ph = ui * 1.7 + (a.seed || 0), w2 = (t - a.t0) * 6.2832 * (a.speed || 1);
+              if (a.wave) { S2.dy += Math.sin(w2 - ui * .55) * (P.y || em * .12); continue; }
+              const nz = (o) => (Math.sin(w2 * 1.0 + ph + o) * .6 + Math.sin(w2 * 1.73 + ph * 2.3 + o) * .4);
+              S2.dx += nz(0) * (P.x || 0); S2.dy += nz(11) * (P.y || 0); S2.turn += nz(23) * (P.turn || 0); if (P.scale) S2.sc *= 1 + nz(37) * (P.scale - 1); continue;
+            }
+            if (P.x) S2.dx += P.x * sv; if (P.y) S2.dy += P.y * sv; if (P.turn) S2.turn += P.turn * sv; if (P.skew) S2.skew += P.skew * sv;
+            if (P.track) S2.dx += P.track * sv * b.tc;
+            if (P.scale != null) S2.sc *= 1 + (P.scale - 1) * sv; if (P.sx != null) S2.sx *= 1 + (P.sx - 1) * sv; if (P.sy != null) S2.sy *= 1 + (P.sy - 1) * sv;
+            if (P.flip) S2.flip += P.flip * sv; if (P.swing) S2.swing += P.swing * sv;
+            if (P.blur) S2.blur += P.blur * clamp(Math.abs(sv));
+            if (P.opacity != null) S2.al *= 1 - (1 - P.opacity) * sa;
+            if (P.color) S2.colors.push([P.color, clamp(a.dir === 'in' ? sa : sv)]);
+            if (P.flicker && a.dir !== 'loop') { const on = rnd01(Math.floor(t * 22), ti) < (a.dir === 'in' ? 1 - sa : 1 - sa); S2.al *= k <= 0 && a.dir === 'in' ? 0 : on ? 1 : .12; }
+            if (P.scramble && a.dir !== 'loop') { if (a.dir === 'in' && k <= 0) S2.al = 0; else if (k > 0 && k < 1) S2.alt = Math.floor(t * 18 + ti * 7); }
+          }
+          if (P.cursor && a.dir === 'in' && k > 0) { const r = rank[ui]; if (!cursor || r > cursor.r) cursor = { r, u, done: t >= a.end, end: a.end }; }
+        });
+      }
+      ox.drawImage(base.rest, 0, 0);
+      base.units.forEach((u, ui) => {
+        const S2 = st[ui]; if (S2.al <= .003) return;
+        const sx = S2.sc * S2.sx * Math.cos(S2.swing * Math.PI / 180), sy = S2.sc * S2.sy * Math.cos(S2.flip * Math.PI / 180); if (Math.abs(sx) < .002 || Math.abs(sy) < .002) return;
+        const draw = (k2, img) => { k2.save(); k2.globalAlpha = Math.min(1, S2.al); if (S2.blur > .3) k2.filter = `blur(${S2.blur.toFixed(1)}px)`;
+          k2.translate(u.p[0] + S2.dx, u.p[1] + S2.dy); if (S2.turn) k2.rotate(S2.turn * Math.PI / 180); if (S2.skew) k2.transform(1, 0, Math.tan(S2.skew * Math.PI / 180), 1, 0, 0); k2.scale(sx, sy); k2.translate(-u.p[0], -u.p[1]);
+          img(k2); k2.restore(); };
+        const alts = S2.alt >= 0 && u.g.length === 1 && G[u.g[0]].alt?.length ? G[u.g[0]].alt : null;
+        const img = alts ? (k2) => { k2.fillStyle = '#fff'; k2.fill(new Path2D(alts[S2.alt % alts.length])); } : (k2) => k2.drawImage(u.cv, u.x, u.y);
+        draw(ox, img);
+        for (const [col, str] of S2.colors) if (str > .003) { const pc = paints.get(col) || paints.set(col, mk(w, h)).get(col), px = pc.getContext('2d'); px.globalCompositeOperation = 'lighter'; const a0 = S2.al; S2.al = a0 * str; draw(px, img); S2.al = a0; }
+      });
+      // the typing cursor: after the last letter typed, blinking for a moment once the line is done
+      if (cursor && (!cursor.done || (t < cursor.end + 1.6 && Math.floor((t - cursor.end) * 2.4) % 2 === 0))) {
+        const b = cursor.u.box; ox.fillStyle = '#fff'; ox.fillRect(b[2] + em * .06, cursor.u.base - em * .74, Math.max(2, em * .07), em * .86);
+      }
+      return { mask: out, paints: [...paints].map(([color, cv]) => ({ color, cv })) };
+    };
     const tint = (mask, fill) => { tx.globalCompositeOperation = 'copy'; tx.drawImage(mask, 0, 0); tx.globalCompositeOperation = 'source-in'; if (typeof fill === 'string') { tx.fillStyle = fill; tx.fillRect(0, 0, w, h); } else fill(tx); return tmp; };
     const put = (k, mask, fill, op = 'source-over', blur = 0, alpha = 1, dx = 0, dy = 0) => { const tt = tint(mask, fill); k.globalCompositeOperation = op; k.globalAlpha = alpha; k.filter = blur ? `blur(${blur}px)` : 'none'; k.drawImage(tt, dx, dy); k.filter = 'none'; k.globalAlpha = 1; k.globalCompositeOperation = 'source-over'; };
     // a gradient across the area's own box: linear at an angle (0 = left to right, 90 = top to bottom) or radial from its centre
@@ -514,7 +652,8 @@
     const paper = (B.family === 'paper' || B.family === 'card') && !e.flat;
     const mists = [];
     for (const [i, s] of P.steps.entries()) {
-      const mask = revealed(P.masks[i], s.reveal), p = s.params || {};
+      let mask, paints = null; const p = s.params || {};
+      if (s.anims) ({ mask, paints } = animated(P.masks[i], s)); else mask = revealed(P.masks[i], s.reveal);
       if (!mask) continue;
       switch (s.op) {
         case 'enamel': {
@@ -579,6 +718,22 @@
           else if (p.kind === 'brushed') { put(l, mask, rgb(0, 0, k * 255), 'lighter'); put(f, mask, rgb(0, 0, p.dir === 'round' ? 255 : Math.round(((((p.angle ?? 0) % 180) + 180) % 180) / 180 * 240)), 'lighter'); }
           break;
         }
+        case 'extrude': {   // block letters (and long shadows): the shape repeated back along an angle, darker as it goes; drawn under the thing
+          const n = Math.max(1, Math.round(p.depth ?? 12)), an = (p.angle ?? 45) * Math.PI / 180, ux = Math.cos(an), uy = Math.sin(an), col = nzHex(p.color || '#3a2a20');
+          // built on its own canvas and cut out where the thing itself is, so ink on paper does not multiply into it
+          const xc = mk(w, h), xx = xc.getContext('2d');
+          for (let k = n; k >= 1; k--) { const f = p.fade ? (1 - k / (n + 1)) * (p.opacity ?? .55) : 1, dk = p.fade ? 1 : 1 - .35 * k / n;
+            put(xx, mask, rgb(col[0] * dk, col[1] * dk, col[2] * dk), 'source-over', 0, f, ux * k, uy * k); }
+          xx.globalCompositeOperation = 'destination-out'; xx.drawImage(mask, 0, 0);
+          c.drawImage(xc, 0, 0); break;
+        }
+        case 'highlight': {   // a marker stroke behind the words: a little uneven, a little tilted
+          const [bx0, by0, bw, bh] = P.boxes[i] || [0, 0, w, h], pad = bh * (p.pad ?? .18), rr = rng(hashStr(e.name) + i * 17), y0 = by0 + bh * (p.from ?? .38), y1 = by0 + bh + pad * .3;
+          c.save(); c.globalAlpha = p.opacity ?? .85; c.globalCompositeOperation = paper ? 'multiply' : 'source-over'; c.fillStyle = p.color || '#ffe066'; c.beginPath();
+          const steps = 18; for (let k = 0; k <= steps; k++) { const x = bx0 - pad + (bw + 2 * pad) * k / steps; c.lineTo(x, y0 + (rr() - .5) * pad * .5 - k / steps * pad * .25); }
+          for (let k = steps; k >= 0; k--) { const x = bx0 - pad + (bw + 2 * pad) * k / steps; c.lineTo(x, y1 + (rr() - .5) * pad * .5 - k / steps * pad * .25); }
+          c.closePath(); c.fill(); c.restore(); break;
+        }
         case 'emboss': put(u, mask, grey(p.height_mm ?? .1), 'lighter', 1 + (p.soft ?? .5) * 4); break;
         case 'bevel': { u.globalCompositeOperation = 'lighter'; u.drawImage(P.tex[i], 0, 0); u.globalCompositeOperation = 'source-over';
           c.globalCompositeOperation = 'multiply'; c.globalAlpha = p.contact ?? .45; c.drawImage(tint(P.ao[i], '#000'), 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; break; }
@@ -628,6 +783,7 @@
           break;
         }
       }
+      if (paints) for (const pp of paints) put(c, pp.cv, pp.color);   // colours from text animators, over the step's own
     }
     // the mist where the gun is spraying right now
     for (const ms of mists) { const g = c.createRadialGradient(ms.gun[0], ms.gun[1], 0, ms.gun[0], ms.gun[1], ms.r);
@@ -824,22 +980,12 @@ void main(){
   const bg = [1, 3, 5].map(i => parseInt(S.bench.slice(i, i + 2), 16) / 255);
   const lin = (h) => [1, 3, 5].map(i => Math.pow(parseInt(h.slice(i, i + 2), 16) / 255, 2.2));
   const norm2 = (x, y) => { const l = Math.hypot(x, y); return [x / l, y / l]; }, norm3 = (x, y, z) => { const l = Math.hypot(x, y, z); return [x / l, y / l, z / l]; };
-  const clamp = (x) => Math.max(0, Math.min(1, x)), easeIO = (k) => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
-  const easeOutBack = (k) => 1 + 2.2 * Math.pow(k - 1, 3) + 1.2 * Math.pow(k - 1, 2), easeIn = (k) => k * k * k;
-  const EASE = {
-    linear: (k) => k, 'ease-in': easeIn, 'ease-out': (k) => 1 - Math.pow(1 - k, 3), overshoot: easeOutBack,
-    bounce: (k) => { const n = 7.5625, d = 2.75; return k < 1 / d ? n * k * k : k < 2 / d ? n * (k -= 1.5 / d) * k + .75 : k < 2.5 / d ? n * (k -= 2.25 / d) * k + .9375 : n * (k -= 2.625 / d) * k + .984375; },
-    elastic: (k) => k === 0 || k === 1 ? k : Math.pow(2, -10 * k) * Math.sin((k * 10 - .75) * 2.0944) + 1,
-  };
-  // more easings and the springs: Motion Canvas's (web/timing.js); "spring-plop" etc. A spring past 4 s settles smoothly to rest
-  const TM = window.GT_TIMING || { ease: {}, springs: {} };
-  const easeOf = (n) => EASE[n] || TM.ease[n] || (n?.startsWith('spring-') && TM.springs[n.slice(7)] ? ((sp) => (k) => { const f = sp.dur > 4 ? 4 / sp.dur : 1, v = sp.at(k * f); return f < 1 ? v + (1 - v) * Math.pow(Math.max(0, (k - .8) / .2), 2) : v; })(TM.springs[n.slice(7)]) : null) || easeIO;
   for (const e of S.elements) for (const mv of e.moves || []) if (mv.dur == null) mv.dur = mv.ease?.startsWith('spring-') && TM.springs[mv.ease.slice(7)] ? Math.min(4, TM.springs[mv.ease.slice(7)].dur) : .6;
   for (const k of S.timeline?.camera || []) if (k.dur == null) k.dur = k.ease?.startsWith('spring-') && TM.springs[k.ease.slice(7)] ? Math.min(4, TM.springs[k.ease.slice(7)].dur) : .6;
   const FLIP_MS = 760;
   // the moments maps must be rebuilt: coats, drips and reveals
   const allSteps = S.elements.flatMap(e => Object.values(e.faces).flat());
-  const winOf = (steps) => steps.flatMap(s => [s.params?.t0 != null ? [s.params.t0, s.params.t0 + (s.params.dur || 1) + (s.params.drips ? 2.6 : 0)] : null, s.reveal ? [s.reveal.t0, s.reveal.t0 + s.reveal.dur] : null].filter(Boolean));
+  const winOf = (steps) => steps.flatMap(s => [s.params?.t0 != null ? [s.params.t0, s.params.t0 + (s.params.dur || 1) + (s.params.drips ? 2.6 : 0)] : null, s.reveal ? [s.reveal.t0, s.reveal.t0 + s.reveal.dur] : null, ...(s.anims || []).map(a => [a.dir === 'loop' ? 0 : a.t0, a.end + (a.props.cursor ? 1.7 : 0)])].filter(Boolean));
   const inWin = (ws, t) => ws.some(([a, b]) => t >= a - .05 && t <= b + .05);
   let windows = winOf(allSteps);
   const busy = (t) => inWin(windows, t);

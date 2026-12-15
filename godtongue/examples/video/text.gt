@@ -1,0 +1,24 @@
+-- Text animators (docs/text.md): presets, a word picked out, scrambled code, karaoke, typing with a cursor, letters going out.
+Let there be a video called ae, 1280 by 720, on #e9e2d6, 5 s long.
+make a card called board from cardstock, 1240 by 690, at the perfect centre.
+enamel the board in #f6f1e7.
+write "AVATAR WAVES" called title in Lilita One, size 130, at 640 170.
+enamel the title in #e94f37.
+extrude the title 10 deep, in #8a2b1a.
+write "Get it FREE today" called sub in Jost 600, size 56, at 640 320.
+enamel the sub in #2a2622.
+pick out "FREE" from the sub as free.
+enamel the free in #e94f37.
+write "DECODING SIGNAL 2026" called code in Martian Mono, size 46, at 640 430.
+enamel the code in #1f7a55.
+write "every word in turn, like karaoke" called kara in Jost 500, size 46, at 640 530.
+enamel the kara in #9a958c.
+write "Ọjọ́ Ẹtì: Crème brûlée" called yo in Jost 400 italic, size 44, at 640 620.
+enamel the yo in #2a2622.
+animate the title in letter by letter, from the middle, popping, blurring, at 0.2 s, over 1 s.
+animate the sub in word by word from 60 lower, invisible, turned 8, at 0.8 s, over 0.8 s, springy.
+animate the code in letter by letter, scrambled, at 1.2 s, over 1.6 s.
+light up the kara word by word in #16233f at 2 s, over 2 s.
+animate the yo in letter by letter, typed, at 1.5 s, over 1.5 s.
+make the free wiggle, 3 far, turning 4.
+animate the title out letter by letter, backwards, rising, at 4.2 s, over 0.6 s.

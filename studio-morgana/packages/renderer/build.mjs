@@ -63,7 +63,9 @@ for (const fontsDir of [path.join(GT, 'fonts'), path.resolve(GT, '..', 'fancard-
     const d = path.join(fontsDir, fam, 'files');
     if (!fs.existsSync(d)) continue;
     dirs[path.join(fontsDir, fam)] = ['files'];
-    for (const f of listDir(d, (f) => f.endsWith('.woff2') && f.includes('-latin-') && !f.includes('-latin-ext-'))) add(path.join(d, f));
+    // the fallback families (core/glyphs.js) come whole: accents, other scripts, ₦, arrows and maths
+    const whole = ['noto-sans', 'noto-sans-math'].includes(fam);
+    for (const f of listDir(d, (f) => f.endsWith('.woff2') && (whole || (f.includes('-latin-') && !f.includes('-latin-ext-'))))) add(path.join(d, f));
   }
 }
 fs.writeFileSync(path.join(OUT, 'vfs-base.json'), JSON.stringify({ root: GT, files, dirs }));

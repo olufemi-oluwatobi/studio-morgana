@@ -17,6 +17,11 @@ State at 12 Nov 2026, branch `morgana-p0`. Read this with `docs/morgana-executio
   shots and 480 transitions from gl-transitions (docs/shots.md); Motion Canvas's easings and springs, staggers, and
   reveals letter by letter and drawn on (docs/motion.md); pixi-filters' effects on objects or everything (docs/effects.md).
   Every library is bundled by a `tools/vendor-*.mjs` script with its licence; nothing is installed at run time.
+- **Text (15 Dec, docs/text.md):** type set by fontkit from the font's files (kerning, OpenType features, variable
+  weights, CSS weight matching, fallback to Noto Sans and Noto Sans Math, your own font files, `tools/add-font.mjs`
+  for any Fontsource family); After Effects style animators (units by letter, word or line, orders, presets, in and
+  out, wiggle, light up, scramble, typing), picked-out letters, extrusion and highlights. Groups, stacks, rows,
+  grids and wrapping rows on Yoga (docs/arrange.md).
 
 ## Not done, in order
 

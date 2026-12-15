@@ -1,0 +1,28 @@
+-- Text animator presets side by side (docs/text.md).
+Let there be a video called p, 1280 by 720, on #e9e2d6, 3 s long.
+make a card called board from cardstock, 1240 by 690, at the perfect centre.
+enamel the board in #f6f1e7.
+write "FLIPPING" called wa in Lilita One, size 70, at 340 110.
+write "SPINNING" called wb in Lilita One, size 70, at 940 110.
+write "GATHERING" called wc in Lilita One, size 70, at 340 260.
+write "ZOOMING" called wd in Lilita One, size 70, at 940 260.
+write "STRETCHING" called we in Lilita One, size 70, at 340 410.
+write "SKIDDING" called wf in Lilita One, size 70, at 940 410.
+write "flickering neon" called wg in Jost 600, size 60, at 340 560.
+write "typed, with a cursor" called wh in Martian Mono, size 40, at 940 560.
+enamel the wa in #16233f.
+enamel the wb in #16233f.
+enamel the wc in #16233f.
+enamel the wd in #16233f.
+enamel the we in #16233f.
+enamel the wf in #16233f.
+enamel the wg in #e94f37.
+enamel the wh in #1c1b1a.
+animate the wa in letter by letter, flipping, at 0.2 s, over 1.2 s.
+animate the wb in letter by letter, spinning, at 0.2 s, over 1.2 s.
+animate the wc in letter by letter, gathering, at 0.2 s, over 1.2 s.
+animate the wd in letter by letter, zooming, from the edges, at 0.2 s, over 1.2 s.
+animate the we in letter by letter, stretching, from the middle, at 0.2 s, over 1.2 s.
+animate the wf in letter by letter, skidding, at 0.2 s, over 1.2 s.
+animate the wg in letter by letter, flickering, in random order, at 0.2 s, over 1.4 s.
+animate the wh in letter by letter, typed, at 0.2 s, over 1.6 s.

@@ -55,13 +55,15 @@ export default function motion(reg) {
   const rv = reg.verbs.get('reveal'), rorig = rv.run.bind(rv);
   rv.run = (ctx, toks, s, ...more) => {
     const ws = toks.filter(x => x.t === 'word').map(x => x.v);
-    const by = ws.includes('letter') ? 'letter' : ws.includes('word') && ws.filter(w => w === 'word').length >= 2 ? 'word' : ws.includes('drawn') || (ws.includes('on') && ws.includes('draw')) ? 'path' : null;
+    const by0 = ws.includes('letter') ? 'letter' : ws.includes('word') && ws.filter(w => w === 'word').length >= 2 ? 'word' : ws.includes('drawn') || (ws.includes('on') && ws.includes('draw')) ? 'path' : null;
+    const by = by0 || (['rising', 'dropping', 'falling', 'sliding', 'popping'].some(w => ws.includes(w)) ? 'letter' : null);
     if (!by) return rorig(ctx, toks, s, ...more);
-    const drop = new Set(['letter', 'word', 'by', 'drawn', 'on']);
+    const STY = { rising: 'rise', rise: 'rise', dropping: 'drop', falling: 'drop', sliding: 'slide', popping: 'pop', pop: 'pop' }, style = ws.map(w => STY[w]).find(Boolean);
+    const drop = new Set(['letter', 'word', 'by', 'drawn', 'on', ...Object.keys(STY)]);
     const before = JSON.stringify(ctx.doc.timeline?.reveals || {});
     rorig(ctx, toks.filter(x => !(x.t === 'word' && drop.has(x.v))), s, ...more);
     const R = ctx.doc.timeline.reveals, old = JSON.parse(before);
-    for (const [n, r] of Object.entries(R)) if (JSON.stringify(r) !== JSON.stringify(old[n])) { r.by = by; if (by === 'path' && !ws.some(w => ['left', 'right', 'top', 'bottom'].includes(w))) r.from = 'start'; }
+    for (const [n, r] of Object.entries(R)) if (JSON.stringify(r) !== JSON.stringify(old[n])) { r.by = by; if (style) r.style = style; if (by === 'path' && !ws.some(w => ['left', 'right', 'top', 'bottom'].includes(w))) r.from = 'start'; }
   };
   // "draw the outline on at 2 s, over 1.5 s" = reveal it drawn on
   const dv = reg.verbs.get('draw'), dorig = dv.run.bind(dv);
