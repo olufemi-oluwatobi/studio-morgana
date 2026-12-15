@@ -1,0 +1,17 @@
+-- Shapes on top (docs/materials.md): a round enamel heart, a pillowed gold spade, a domed chrome club, each sitting on its card.
+Let there be a video called bevels, 1500 by 700, on #2a2c31, 4 s long, drawn at 10 fps.
+make a card called hearts from cardstock, 300 by 400, at the centre left, 110 in.
+enamel the hearts in #f1ece3.
+draw a heart called hearts-pip, 80 big, at the centre of the hearts.
+enamel the hearts-pip in #b3122e.
+bevel the hearts-pip round, 0.3 mm high, 18 wide.
+make a card called spades from cardstock, 300 by 400, at the perfect centre.
+enamel the spades in #16233f.
+draw a spade called spades-pip, 90 big, at the centre of the spades.
+plate the spades-pip with gold.
+give the spades-pip a pillow bevel, 0.35 mm high, 26 wide.
+make a card called clubs from cardstock, 300 by 400, at the centre right, 110 in.
+enamel the clubs in #e9e4da.
+draw a club called clubs-pip, 90 big, at the centre of the clubs.
+plate the clubs-pip with chrome.
+make the clubs-pip domed, 0.4 mm high.

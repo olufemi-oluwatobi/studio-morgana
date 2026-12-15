@@ -1,0 +1,12 @@
+-- Effects (docs/effects.md): pixi-filters' shaders on one object or over everything, always or for a while.
+Let there be a video called effects, 1280 by 720, on #0d0e12, 4 s long.
+Let there be a card called sun, of cardstock, 220 by 220, round, at 640 330.
+Make the sun gold.
+Let there be a card called ball, of cardstock, 120 by 120, round, at 160 600.
+Make the ball #e94f37.
+Move the ball to 1120 600 at 0.5 s, over 0.8 s, sharply.
+Make the ball blurred by its motion.
+Give everything a bloom, 60%.
+Send a shockwave out from the sun at 1.6 s.
+Give everything a zoom blur at 2.6 s, for 0.5 s, from the sun.
+Give everything an RGB split, 8, at 3.2 s, for 0.4 s.

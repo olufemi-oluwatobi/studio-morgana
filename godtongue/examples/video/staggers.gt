@@ -1,0 +1,8 @@
+-- Staggers (docs/motion.md): one sentence, each member a little after the last.
+Let there be a video called staggers, 1280 by 720, on #efe9df, 4 s long.
+Let there be a card called alpha, of cardstock, 120 by 120, round, at 300 360.
+Let there be a card called bravo, of cardstock, 120 by 120, round, at 640 360.
+Let there be a card called charlie, of cardstock, 120 by 120, round, at 980 360.
+Make the alpha, the bravo and the charlie #b3122e.
+Bring in the alpha, the bravo and the charlie at 0.5 s, popping, each 0.15 s after the last.
+Move the alpha, the bravo and the charlie up 120 at 2 s, springy, each 0.1 s after the last.

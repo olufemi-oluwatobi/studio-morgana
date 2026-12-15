@@ -16,8 +16,15 @@ import elements from './packs/elements.js';
 import english from './packs/english.js';
 import layout from './packs/layout.js';
 import sound from './packs/sound.js';
+import forms from './packs/forms.js';
+import events from './packs/events.js';
+import textures from './packs/textures.js';
+import finishes from './packs/finishes.js';
+import shots from './packs/shots.js';
+import motion from './packs/motion.js';
+import effects from './packs/effects.js';
 
-export const PACKS = [materials, card, ops, text, art, shapes, styles, room, elements, english, layout, sound];   // english, then layout, then sound: they build on the others
+export const PACKS = [materials, card, ops, text, art, forms, shapes, styles, room, elements, english, layout, sound, events, textures, finishes, shots, motion, effects];   // english, then layout, then sound: they build on the others
 
 export function createRegistry(packs = PACKS) {
   const reg = new Registry();

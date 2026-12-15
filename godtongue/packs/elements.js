@@ -2,6 +2,7 @@
 // An element is an object on a stage: outline + body + surface + content. Paper, card stock and metal are
 // body presets, not different kinds of thing. Paints are mixed from pigments with Kubelka-Munk, so blue and
 // yellow make green, and sprayed with a gun that has real settings.
+import { easeFrom } from './motion.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { compile } from '../core/compile.js';
@@ -136,6 +137,21 @@ export default function elements(reg) {
     run(ctx, toks, s) { const w = (s?.text || '').trim().split(/\s+/)[0].toLowerCase(), kind = { bob: 'float', breathe: 'pulse', rock: 'sway' }[w] || w; if (!loopElement(ctx, toks, kind)) ctx.err('which element should move?', `elements: ${Object.keys(ctx.doc.elements || {}).join(', ') || 'none'}`); },
   });
   // move the chart to 540 700 at 9 s, over 0.6 s · move the camera to 700 600, zoom 1.2, at 9 s, over 0.5 s
+  // a field's colours move out by one: "send a wave out from the card at 2 s" (also a rule's response)
+  reg.verb({
+    words: ['send'],
+    help: '"send a wave out from the card at 2 s, over 0.6 s": the card\'s field moves out by one colour. Otherwise "send … to the back" or "send … behind …" changes stacking.',
+    examples: ['send a wave out from the card at 2 s.', 'send the seal to the back.'],
+    run(ctx, toks, s) {
+      const t = dropArticles(toks);
+      const n0 = t[0]?.t === 'num' ? 1 : 0;
+      if (!isWord(t[n0], 'ring', 'rings', 'pulse', 'pulses', 'wave', 'waves')) return ctx.reg.verbs.get('bring').run(ctx, toks, s);
+      const fi = t.findIndex(x => isWord(x, 'from', 'through', 'round', 'around')); if (fi < 0) ctx.err('send a ring out from what?', 'e.g. "send a ring out from the card at 2 s."');
+      const n = element(ctx, t.slice(fi + 1), []), { t0, dur } = timing(t.slice(t.findIndex(x => isWord(x, 'at'))));
+      const count = t[0].t === 'num' ? t[0].v : 1;
+      for (let k = 0; k < count; k++) (ctx.doc.elements[n].rings ||= []).push({ t0: (t0 ?? ctx.when ?? 0) + k * (dur ?? .6), dur: dur ?? .6 });
+    },
+  });
   reg.verb({
     words: ['glide'],
     help: 'Move an element (or the camera) to a new place over time: "glide the chart to 540 700, turned 3, at 9 s, over 0.6 s." "glide the camera to 700 600, zoom 1.2, at 9 s, over 0.5 s." The motion eases in and out unless you add: linear, ease-in, ease-out, overshoot, bounce or elastic.',
@@ -145,8 +161,8 @@ export default function elements(reg) {
       const n = cam ? null : element(ctx, t, []);
       const ti = t.findIndex(x => isWord(x, 'to')), m = readMods(t.slice(ti));
       const to = [].concat(m.to || []).map(num).filter(v => v != null);
-      const ease = EASES.find(e => m._flags?.has(e) || m.easing === e || m.ease === e);
-      const key = { t0: secs(m.at) ?? 0, dur: secs(m.over) ?? .6, ...(ease ? { ease } : {}), ...(to.length === 2 ? { to } : {}), ...(m.zoom != null ? { zoom: num(m.zoom) } : {}), ...(m.turned != null ? { turn: num(m.turned) } : {}), ...(m.scale != null ? { scale: num(m.scale) } : {}) };
+      const ease = EASES.find(e => m._flags?.has(e) || m.easing === e || m.ease === e) || easeFrom(t.filter(x => x.t === 'word').map(x => x.v));
+      const key = { t0: secs(m.at) ?? 0, dur: secs(m.over) ?? (ease?.startsWith('spring-') ? null : .6), ...(ease ? { ease } : {}), ...(to.length === 2 ? { to } : {}), ...(m.zoom != null ? { zoom: num(m.zoom) } : {}), ...(m.turned != null ? { turn: num(m.turned) } : {}), ...(m.scale != null ? { scale: num(m.scale) } : {}) };
       if (cam) ((ctx.doc.timeline ||= { reveals: {} }).camera ||= []).push(key); else (ctx.doc.elements[n].moves ||= []).push(key);
     },
   });
@@ -192,7 +208,7 @@ export default function elements(reg) {
 
   // layering: bring the memo to the front · send the seal to the back · send the seal behind the memo
   reg.verb({
-    words: ['bring', 'send'],
+    words: ['bring'],
     help: 'Change stacking: "bring the memo to the front", "send the seal to the back", "send the seal behind the memo". In a video, "bring in the memo at 1 s, from the left" makes an entrance; instead of a side it can arrive popping, rising, zooming or fading.',
     examples: ['bring the memo to the front.', 'send the seal behind the memo.', 'bring in the badge at 1.2 s, popping.'],
     run(ctx, toks) {

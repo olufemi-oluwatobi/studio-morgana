@@ -1,0 +1,15 @@
+-- Shots and transitions (docs/shots.md): three shots joined by an ink bleed and a cube; times inside a shot count from its start.
+Let there be a video called shots, 1280 by 720, on #101114, 9 s long.
+Let there be a shot called intro, 3 s long.
+make a card called alpha from cardstock, 300 by 400, at the perfect centre.
+plate the alpha with gold.
+finish the alpha brushed across.
+Cut to the next shot with an ink bleed, 1.2 s.
+Let there be a shot called middle, 3 s long.
+make a card called bravo from cardstock, 300 by 400, at the perfect centre.
+plate the bravo with holo.
+bring in the bravo at 0.4 s, popping.
+Cut to the next shot with a cube, 1 s.
+Let there be a shot called last, 3 s long.
+make a card called delta from cardstock, 300 by 400, at the perfect centre.
+enamel the delta in #b3122e.

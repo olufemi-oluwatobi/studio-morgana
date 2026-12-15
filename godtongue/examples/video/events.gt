@@ -1,0 +1,48 @@
+-- Cause and effect: a ball rolls across five tiles; everything else happens because of it. No other times are written.
+Let there be a flat video called events, 1920 by 1080, on #f4f1ea, 9 s long, fps 30.
+set the tempo to 100 bpm.
+make an instrument called bed from a soft pad, reverb 0.5, volume 0.4.
+play "A2+E3+C#4 ~ ~ ~ F#2+C#3+A3 ~ ~ ~ D2+A2+F#3 ~ ~ ~" on the bed at bar 1, each 1 beat.
+
+-- the tiles and the ball
+make a sticker called tile-1 from ink, 150 by 150, at 560 640.
+draw a rectangle called tile-1-r, 140 by 140, at 75 75.
+enamel the tile-1-r in #d9d4ca.
+make a sticker called tile-2 from ink, 150 by 150, at 760 640.
+draw a rectangle called tile-2-r, 140 by 140, at 75 75.
+enamel the tile-2-r in #d9d4ca.
+make a sticker called tile-3 from ink, 150 by 150, at 960 640.
+draw a rectangle called tile-3-r, 140 by 140, at 75 75.
+enamel the tile-3-r in #d9d4ca.
+make a sticker called tile-4 from ink, 150 by 150, at 1160 640.
+draw a rectangle called tile-4-r, 140 by 140, at 75 75.
+enamel the tile-4-r in #d9d4ca.
+make a sticker called tile-5 from ink, 150 by 150, at 1360 640.
+draw a rectangle called tile-5-r, 140 by 140, at 75 75.
+enamel the tile-5-r in #d9d4ca.
+make a sticker called echo from ink, 40 by 40, at 160 800.
+draw a circle called echo-c, 14 big, at 20 20.
+enamel the echo-c in #e94f37.
+make a sticker called ball from ink, 90 by 90, at 160 480.
+draw a circle called ball-c, 42 big, at 45 45.
+enamel the ball-c in #1c1b1a.
+move the ball to 1880 480, at 0.6 s, over 6 s, linear.
+
+-- words that wait for the ball
+make a sticker called title from ink, 1200 by 160, at 960 300.
+write "Cause and effect." called title-t in Newsreader, at 600 100, size 72.
+enamel the title-t in #1c1b1a.
+make a sticker called note from ink, 900 by 120, at 960 880.
+write "Three in a row." called note-t in Newsreader italic, at 450 80, size 44.
+enamel the note-t in #e94f37.
+
+-- the rules
+the echo follows the ball, 0.4 s behind.
+whenever the ball is over any tile, change the other to #e94f37 over 0.15 s.
+whenever the ball is over any tile, change the other to 112% size for 0.12 s, then back.
+whenever the ball is over any tile, play the tick.
+when the ball crosses the middle, fade in the title over 0.5 s.
+the third time the ball is over a tile, bring in the note, popping.
+when the ball touches the edge, change the ball to #e94f37 over 0.3 s.
+when the ball is #e94f37, play the impact.
+when the ball has been still for 0.8 s, fade out the title over 0.6 s.

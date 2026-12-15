@@ -1,0 +1,718 @@
+-- A deck flicking through its suits. One pulse of colour comes out of each pip and travels to the edge,
+-- while the ranks flick past. The picture is drawn at 10 frames a second, like the printed loop it copies.
+Let there be a flat video called suits, 960 by 1280, on #ffffff, 5.25 s long, fps 30, drawn at 10 fps.
+
+-- clubs: 1.25 s, one pulse, the ranks flicking past
+make a card called clubs-card from cardstock, 840 by 1200, corners 30, at the perfect centre.
+draw a club called clubs-pip, 330 big, at the centre of the clubs-card, 40 up.
+fill the clubs-card with a glow of the clubs-pip, blurred 30, in #163f8c, #163f8c, #163f8c, #163f8c, #163f8c, #163f8c, #2397ad, #45bf86, #92de4a, #92de4a, #45bf86, #2397ad, #163f8c, #163f8c, #163f8c, #163f8c, #163f8c, #163f8c, reach 12, 24 steps, grainy 0.8, depth 0, curve 1.8, 1.5 behind, softened 10, flowing out every 1.25 s.
+grain the clubs-card, 0.5.
+fade out the clubs-card at 1.25 s, over 0 s.
+make a sticker called clubs-tl-0 from ink, 110 by 180, at the top left of the clubs-card, 34 in.
+write "A" called clubs-tl-0-r in Jost 600, at 55 74, size 80.
+draw a club called clubs-tl-0-p, 28 big, at 55 136.
+enamel the clubs-tl-0-r and the clubs-tl-0-p in #2f8fe0.
+fade out the clubs-tl-0 at 0.104167 s, over 0 s.
+make a sticker called clubs-br-0 from ink, 110 by 180, at the bottom right of the clubs-card, 34 in.
+write "A" called clubs-br-0-r in Jost 600, at 55 106, size 80, turned 180.
+draw a club called clubs-br-0-p, 28 big, at 55 44.
+turn the clubs-br-0-p 180, in place.
+enamel the clubs-br-0-r and the clubs-br-0-p in #2f8fe0.
+fade out the clubs-br-0 at 0.104167 s, over 0 s.
+make a sticker called clubs-tl-1 from ink, 110 by 180, at the top left of the clubs-card, 34 in.
+write "2" called clubs-tl-1-r in Jost 600, at 55 74, size 80.
+draw a club called clubs-tl-1-p, 28 big, at 55 136.
+enamel the clubs-tl-1-r and the clubs-tl-1-p in #2f8fe0.
+fade in the clubs-tl-1 at 0.104167 s, over 0 s.
+fade out the clubs-tl-1 at 0.208333 s, over 0 s.
+make a sticker called clubs-br-1 from ink, 110 by 180, at the bottom right of the clubs-card, 34 in.
+write "2" called clubs-br-1-r in Jost 600, at 55 106, size 80, turned 180.
+draw a club called clubs-br-1-p, 28 big, at 55 44.
+turn the clubs-br-1-p 180, in place.
+enamel the clubs-br-1-r and the clubs-br-1-p in #2f8fe0.
+fade in the clubs-br-1 at 0.104167 s, over 0 s.
+fade out the clubs-br-1 at 0.208333 s, over 0 s.
+make a sticker called clubs-tl-2 from ink, 110 by 180, at the top left of the clubs-card, 34 in.
+write "3" called clubs-tl-2-r in Jost 600, at 55 74, size 80.
+draw a club called clubs-tl-2-p, 28 big, at 55 136.
+enamel the clubs-tl-2-r and the clubs-tl-2-p in #2f8fe0.
+fade in the clubs-tl-2 at 0.208333 s, over 0 s.
+fade out the clubs-tl-2 at 0.3125 s, over 0 s.
+make a sticker called clubs-br-2 from ink, 110 by 180, at the bottom right of the clubs-card, 34 in.
+write "3" called clubs-br-2-r in Jost 600, at 55 106, size 80, turned 180.
+draw a club called clubs-br-2-p, 28 big, at 55 44.
+turn the clubs-br-2-p 180, in place.
+enamel the clubs-br-2-r and the clubs-br-2-p in #2f8fe0.
+fade in the clubs-br-2 at 0.208333 s, over 0 s.
+fade out the clubs-br-2 at 0.3125 s, over 0 s.
+make a sticker called clubs-tl-3 from ink, 110 by 180, at the top left of the clubs-card, 34 in.
+write "4" called clubs-tl-3-r in Jost 600, at 55 74, size 80.
+draw a club called clubs-tl-3-p, 28 big, at 55 136.
+enamel the clubs-tl-3-r and the clubs-tl-3-p in #2f8fe0.
+fade in the clubs-tl-3 at 0.3125 s, over 0 s.
+fade out the clubs-tl-3 at 0.416667 s, over 0 s.
+make a sticker called clubs-br-3 from ink, 110 by 180, at the bottom right of the clubs-card, 34 in.
+write "4" called clubs-br-3-r in Jost 600, at 55 106, size 80, turned 180.
+draw a club called clubs-br-3-p, 28 big, at 55 44.
+turn the clubs-br-3-p 180, in place.
+enamel the clubs-br-3-r and the clubs-br-3-p in #2f8fe0.
+fade in the clubs-br-3 at 0.3125 s, over 0 s.
+fade out the clubs-br-3 at 0.416667 s, over 0 s.
+make a sticker called clubs-tl-4 from ink, 110 by 180, at the top left of the clubs-card, 34 in.
+write "5" called clubs-tl-4-r in Jost 600, at 55 74, size 80.
+draw a club called clubs-tl-4-p, 28 big, at 55 136.
+enamel the clubs-tl-4-r and the clubs-tl-4-p in #2f8fe0.
+fade in the clubs-tl-4 at 0.416667 s, over 0 s.
+fade out the clubs-tl-4 at 0.520833 s, over 0 s.
+make a sticker called clubs-br-4 from ink, 110 by 180, at the bottom right of the clubs-card, 34 in.
+write "5" called clubs-br-4-r in Jost 600, at 55 106, size 80, turned 180.
+draw a club called clubs-br-4-p, 28 big, at 55 44.
+turn the clubs-br-4-p 180, in place.
+enamel the clubs-br-4-r and the clubs-br-4-p in #2f8fe0.
+fade in the clubs-br-4 at 0.416667 s, over 0 s.
+fade out the clubs-br-4 at 0.520833 s, over 0 s.
+make a sticker called clubs-tl-5 from ink, 110 by 180, at the top left of the clubs-card, 34 in.
+write "6" called clubs-tl-5-r in Jost 600, at 55 74, size 80.
+draw a club called clubs-tl-5-p, 28 big, at 55 136.
+enamel the clubs-tl-5-r and the clubs-tl-5-p in #2f8fe0.
+fade in the clubs-tl-5 at 0.520833 s, over 0 s.
+fade out the clubs-tl-5 at 0.625 s, over 0 s.
+make a sticker called clubs-br-5 from ink, 110 by 180, at the bottom right of the clubs-card, 34 in.
+write "6" called clubs-br-5-r in Jost 600, at 55 106, size 80, turned 180.
+draw a club called clubs-br-5-p, 28 big, at 55 44.
+turn the clubs-br-5-p 180, in place.
+enamel the clubs-br-5-r and the clubs-br-5-p in #2f8fe0.
+fade in the clubs-br-5 at 0.520833 s, over 0 s.
+fade out the clubs-br-5 at 0.625 s, over 0 s.
+make a sticker called clubs-tl-6 from ink, 110 by 180, at the top left of the clubs-card, 34 in.
+write "7" called clubs-tl-6-r in Jost 600, at 55 74, size 80.
+draw a club called clubs-tl-6-p, 28 big, at 55 136.
+enamel the clubs-tl-6-r and the clubs-tl-6-p in #2f8fe0.
+fade in the clubs-tl-6 at 0.625 s, over 0 s.
+fade out the clubs-tl-6 at 0.729167 s, over 0 s.
+make a sticker called clubs-br-6 from ink, 110 by 180, at the bottom right of the clubs-card, 34 in.
+write "7" called clubs-br-6-r in Jost 600, at 55 106, size 80, turned 180.
+draw a club called clubs-br-6-p, 28 big, at 55 44.
+turn the clubs-br-6-p 180, in place.
+enamel the clubs-br-6-r and the clubs-br-6-p in #2f8fe0.
+fade in the clubs-br-6 at 0.625 s, over 0 s.
+fade out the clubs-br-6 at 0.729167 s, over 0 s.
+make a sticker called clubs-tl-7 from ink, 110 by 180, at the top left of the clubs-card, 34 in.
+write "8" called clubs-tl-7-r in Jost 600, at 55 74, size 80.
+draw a club called clubs-tl-7-p, 28 big, at 55 136.
+enamel the clubs-tl-7-r and the clubs-tl-7-p in #2f8fe0.
+fade in the clubs-tl-7 at 0.729167 s, over 0 s.
+fade out the clubs-tl-7 at 0.833333 s, over 0 s.
+make a sticker called clubs-br-7 from ink, 110 by 180, at the bottom right of the clubs-card, 34 in.
+write "8" called clubs-br-7-r in Jost 600, at 55 106, size 80, turned 180.
+draw a club called clubs-br-7-p, 28 big, at 55 44.
+turn the clubs-br-7-p 180, in place.
+enamel the clubs-br-7-r and the clubs-br-7-p in #2f8fe0.
+fade in the clubs-br-7 at 0.729167 s, over 0 s.
+fade out the clubs-br-7 at 0.833333 s, over 0 s.
+make a sticker called clubs-tl-8 from ink, 110 by 180, at the top left of the clubs-card, 34 in.
+write "9" called clubs-tl-8-r in Jost 600, at 55 74, size 80.
+draw a club called clubs-tl-8-p, 28 big, at 55 136.
+enamel the clubs-tl-8-r and the clubs-tl-8-p in #2f8fe0.
+fade in the clubs-tl-8 at 0.833333 s, over 0 s.
+fade out the clubs-tl-8 at 0.9375 s, over 0 s.
+make a sticker called clubs-br-8 from ink, 110 by 180, at the bottom right of the clubs-card, 34 in.
+write "9" called clubs-br-8-r in Jost 600, at 55 106, size 80, turned 180.
+draw a club called clubs-br-8-p, 28 big, at 55 44.
+turn the clubs-br-8-p 180, in place.
+enamel the clubs-br-8-r and the clubs-br-8-p in #2f8fe0.
+fade in the clubs-br-8 at 0.833333 s, over 0 s.
+fade out the clubs-br-8 at 0.9375 s, over 0 s.
+make a sticker called clubs-tl-9 from ink, 110 by 180, at the top left of the clubs-card, 34 in.
+write "10" called clubs-tl-9-r in Jost 600, at 55 74, size 80.
+draw a club called clubs-tl-9-p, 28 big, at 55 136.
+enamel the clubs-tl-9-r and the clubs-tl-9-p in #2f8fe0.
+fade in the clubs-tl-9 at 0.9375 s, over 0 s.
+fade out the clubs-tl-9 at 1.04167 s, over 0 s.
+make a sticker called clubs-br-9 from ink, 110 by 180, at the bottom right of the clubs-card, 34 in.
+write "10" called clubs-br-9-r in Jost 600, at 55 106, size 80, turned 180.
+draw a club called clubs-br-9-p, 28 big, at 55 44.
+turn the clubs-br-9-p 180, in place.
+enamel the clubs-br-9-r and the clubs-br-9-p in #2f8fe0.
+fade in the clubs-br-9 at 0.9375 s, over 0 s.
+fade out the clubs-br-9 at 1.04167 s, over 0 s.
+make a sticker called clubs-tl-10 from ink, 110 by 180, at the top left of the clubs-card, 34 in.
+write "J" called clubs-tl-10-r in Jost 600, at 55 74, size 80.
+draw a club called clubs-tl-10-p, 28 big, at 55 136.
+enamel the clubs-tl-10-r and the clubs-tl-10-p in #2f8fe0.
+fade in the clubs-tl-10 at 1.04167 s, over 0 s.
+fade out the clubs-tl-10 at 1.14583 s, over 0 s.
+make a sticker called clubs-br-10 from ink, 110 by 180, at the bottom right of the clubs-card, 34 in.
+write "J" called clubs-br-10-r in Jost 600, at 55 106, size 80, turned 180.
+draw a club called clubs-br-10-p, 28 big, at 55 44.
+turn the clubs-br-10-p 180, in place.
+enamel the clubs-br-10-r and the clubs-br-10-p in #2f8fe0.
+fade in the clubs-br-10 at 1.04167 s, over 0 s.
+fade out the clubs-br-10 at 1.14583 s, over 0 s.
+make a sticker called clubs-tl-11 from ink, 110 by 180, at the top left of the clubs-card, 34 in.
+write "Q" called clubs-tl-11-r in Jost 600, at 55 74, size 80.
+draw a club called clubs-tl-11-p, 28 big, at 55 136.
+enamel the clubs-tl-11-r and the clubs-tl-11-p in #2f8fe0.
+fade in the clubs-tl-11 at 1.14583 s, over 0 s.
+fade out the clubs-tl-11 at 1.25 s, over 0 s.
+make a sticker called clubs-br-11 from ink, 110 by 180, at the bottom right of the clubs-card, 34 in.
+write "Q" called clubs-br-11-r in Jost 600, at 55 106, size 80, turned 180.
+draw a club called clubs-br-11-p, 28 big, at 55 44.
+turn the clubs-br-11-p 180, in place.
+enamel the clubs-br-11-r and the clubs-br-11-p in #2f8fe0.
+fade in the clubs-br-11 at 1.14583 s, over 0 s.
+fade out the clubs-br-11 at 1.25 s, over 0 s.
+
+-- diamonds: 1.5 s, one pulse, the ranks flicking past
+make a card called diamonds-card from cardstock, 840 by 1200, corners 30, at the perfect centre.
+draw a diamond called diamonds-pip, 430 by 620, at the centre of the diamonds-card, 40 up.
+fill the diamonds-card with echoes of the diamonds-pip, in #d8322a, #f08220, #f5c51c, #f08220, #d8322a, #c23178, #7c3b9c, #c23178, reach 4, 8 steps, grainy 0.8, depth 0, curve 1.2, 0.6 behind, softened 10, flowing out every 1.5 s.
+grain the diamonds-card, 0.5.
+fade in the diamonds-card at 1.25 s, over 0 s.
+fade out the diamonds-card at 2.75 s, over 0 s.
+make a sticker called diamonds-tl-0 from ink, 110 by 180, at the top left of the diamonds-card, 34 in.
+write "A" called diamonds-tl-0-r in Jost 600, at 55 74, size 80.
+draw a diamond called diamonds-tl-0-p, 28 big, at 55 136.
+enamel the diamonds-tl-0-r and the diamonds-tl-0-p in #f5c51c.
+fade in the diamonds-tl-0 at 1.25 s, over 0 s.
+fade out the diamonds-tl-0 at 1.35 s, over 0 s.
+make a sticker called diamonds-br-0 from ink, 110 by 180, at the bottom right of the diamonds-card, 34 in.
+write "A" called diamonds-br-0-r in Jost 600, at 55 106, size 80, turned 180.
+draw a diamond called diamonds-br-0-p, 28 big, at 55 44.
+turn the diamonds-br-0-p 180, in place.
+enamel the diamonds-br-0-r and the diamonds-br-0-p in #f5c51c.
+fade in the diamonds-br-0 at 1.25 s, over 0 s.
+fade out the diamonds-br-0 at 1.35 s, over 0 s.
+make a sticker called diamonds-tl-1 from ink, 110 by 180, at the top left of the diamonds-card, 34 in.
+write "2" called diamonds-tl-1-r in Jost 600, at 55 74, size 80.
+draw a diamond called diamonds-tl-1-p, 28 big, at 55 136.
+enamel the diamonds-tl-1-r and the diamonds-tl-1-p in #f5c51c.
+fade in the diamonds-tl-1 at 1.35 s, over 0 s.
+fade out the diamonds-tl-1 at 1.45 s, over 0 s.
+make a sticker called diamonds-br-1 from ink, 110 by 180, at the bottom right of the diamonds-card, 34 in.
+write "2" called diamonds-br-1-r in Jost 600, at 55 106, size 80, turned 180.
+draw a diamond called diamonds-br-1-p, 28 big, at 55 44.
+turn the diamonds-br-1-p 180, in place.
+enamel the diamonds-br-1-r and the diamonds-br-1-p in #f5c51c.
+fade in the diamonds-br-1 at 1.35 s, over 0 s.
+fade out the diamonds-br-1 at 1.45 s, over 0 s.
+make a sticker called diamonds-tl-2 from ink, 110 by 180, at the top left of the diamonds-card, 34 in.
+write "3" called diamonds-tl-2-r in Jost 600, at 55 74, size 80.
+draw a diamond called diamonds-tl-2-p, 28 big, at 55 136.
+enamel the diamonds-tl-2-r and the diamonds-tl-2-p in #f5c51c.
+fade in the diamonds-tl-2 at 1.45 s, over 0 s.
+fade out the diamonds-tl-2 at 1.55 s, over 0 s.
+make a sticker called diamonds-br-2 from ink, 110 by 180, at the bottom right of the diamonds-card, 34 in.
+write "3" called diamonds-br-2-r in Jost 600, at 55 106, size 80, turned 180.
+draw a diamond called diamonds-br-2-p, 28 big, at 55 44.
+turn the diamonds-br-2-p 180, in place.
+enamel the diamonds-br-2-r and the diamonds-br-2-p in #f5c51c.
+fade in the diamonds-br-2 at 1.45 s, over 0 s.
+fade out the diamonds-br-2 at 1.55 s, over 0 s.
+make a sticker called diamonds-tl-3 from ink, 110 by 180, at the top left of the diamonds-card, 34 in.
+write "4" called diamonds-tl-3-r in Jost 600, at 55 74, size 80.
+draw a diamond called diamonds-tl-3-p, 28 big, at 55 136.
+enamel the diamonds-tl-3-r and the diamonds-tl-3-p in #f5c51c.
+fade in the diamonds-tl-3 at 1.55 s, over 0 s.
+fade out the diamonds-tl-3 at 1.65 s, over 0 s.
+make a sticker called diamonds-br-3 from ink, 110 by 180, at the bottom right of the diamonds-card, 34 in.
+write "4" called diamonds-br-3-r in Jost 600, at 55 106, size 80, turned 180.
+draw a diamond called diamonds-br-3-p, 28 big, at 55 44.
+turn the diamonds-br-3-p 180, in place.
+enamel the diamonds-br-3-r and the diamonds-br-3-p in #f5c51c.
+fade in the diamonds-br-3 at 1.55 s, over 0 s.
+fade out the diamonds-br-3 at 1.65 s, over 0 s.
+make a sticker called diamonds-tl-4 from ink, 110 by 180, at the top left of the diamonds-card, 34 in.
+write "5" called diamonds-tl-4-r in Jost 600, at 55 74, size 80.
+draw a diamond called diamonds-tl-4-p, 28 big, at 55 136.
+enamel the diamonds-tl-4-r and the diamonds-tl-4-p in #f5c51c.
+fade in the diamonds-tl-4 at 1.65 s, over 0 s.
+fade out the diamonds-tl-4 at 1.75 s, over 0 s.
+make a sticker called diamonds-br-4 from ink, 110 by 180, at the bottom right of the diamonds-card, 34 in.
+write "5" called diamonds-br-4-r in Jost 600, at 55 106, size 80, turned 180.
+draw a diamond called diamonds-br-4-p, 28 big, at 55 44.
+turn the diamonds-br-4-p 180, in place.
+enamel the diamonds-br-4-r and the diamonds-br-4-p in #f5c51c.
+fade in the diamonds-br-4 at 1.65 s, over 0 s.
+fade out the diamonds-br-4 at 1.75 s, over 0 s.
+make a sticker called diamonds-tl-5 from ink, 110 by 180, at the top left of the diamonds-card, 34 in.
+write "6" called diamonds-tl-5-r in Jost 600, at 55 74, size 80.
+draw a diamond called diamonds-tl-5-p, 28 big, at 55 136.
+enamel the diamonds-tl-5-r and the diamonds-tl-5-p in #f5c51c.
+fade in the diamonds-tl-5 at 1.75 s, over 0 s.
+fade out the diamonds-tl-5 at 1.85 s, over 0 s.
+make a sticker called diamonds-br-5 from ink, 110 by 180, at the bottom right of the diamonds-card, 34 in.
+write "6" called diamonds-br-5-r in Jost 600, at 55 106, size 80, turned 180.
+draw a diamond called diamonds-br-5-p, 28 big, at 55 44.
+turn the diamonds-br-5-p 180, in place.
+enamel the diamonds-br-5-r and the diamonds-br-5-p in #f5c51c.
+fade in the diamonds-br-5 at 1.75 s, over 0 s.
+fade out the diamonds-br-5 at 1.85 s, over 0 s.
+make a sticker called diamonds-tl-6 from ink, 110 by 180, at the top left of the diamonds-card, 34 in.
+write "7" called diamonds-tl-6-r in Jost 600, at 55 74, size 80.
+draw a diamond called diamonds-tl-6-p, 28 big, at 55 136.
+enamel the diamonds-tl-6-r and the diamonds-tl-6-p in #f5c51c.
+fade in the diamonds-tl-6 at 1.85 s, over 0 s.
+fade out the diamonds-tl-6 at 1.95 s, over 0 s.
+make a sticker called diamonds-br-6 from ink, 110 by 180, at the bottom right of the diamonds-card, 34 in.
+write "7" called diamonds-br-6-r in Jost 600, at 55 106, size 80, turned 180.
+draw a diamond called diamonds-br-6-p, 28 big, at 55 44.
+turn the diamonds-br-6-p 180, in place.
+enamel the diamonds-br-6-r and the diamonds-br-6-p in #f5c51c.
+fade in the diamonds-br-6 at 1.85 s, over 0 s.
+fade out the diamonds-br-6 at 1.95 s, over 0 s.
+make a sticker called diamonds-tl-7 from ink, 110 by 180, at the top left of the diamonds-card, 34 in.
+write "8" called diamonds-tl-7-r in Jost 600, at 55 74, size 80.
+draw a diamond called diamonds-tl-7-p, 28 big, at 55 136.
+enamel the diamonds-tl-7-r and the diamonds-tl-7-p in #f5c51c.
+fade in the diamonds-tl-7 at 1.95 s, over 0 s.
+fade out the diamonds-tl-7 at 2.05 s, over 0 s.
+make a sticker called diamonds-br-7 from ink, 110 by 180, at the bottom right of the diamonds-card, 34 in.
+write "8" called diamonds-br-7-r in Jost 600, at 55 106, size 80, turned 180.
+draw a diamond called diamonds-br-7-p, 28 big, at 55 44.
+turn the diamonds-br-7-p 180, in place.
+enamel the diamonds-br-7-r and the diamonds-br-7-p in #f5c51c.
+fade in the diamonds-br-7 at 1.95 s, over 0 s.
+fade out the diamonds-br-7 at 2.05 s, over 0 s.
+make a sticker called diamonds-tl-8 from ink, 110 by 180, at the top left of the diamonds-card, 34 in.
+write "9" called diamonds-tl-8-r in Jost 600, at 55 74, size 80.
+draw a diamond called diamonds-tl-8-p, 28 big, at 55 136.
+enamel the diamonds-tl-8-r and the diamonds-tl-8-p in #f5c51c.
+fade in the diamonds-tl-8 at 2.05 s, over 0 s.
+fade out the diamonds-tl-8 at 2.15 s, over 0 s.
+make a sticker called diamonds-br-8 from ink, 110 by 180, at the bottom right of the diamonds-card, 34 in.
+write "9" called diamonds-br-8-r in Jost 600, at 55 106, size 80, turned 180.
+draw a diamond called diamonds-br-8-p, 28 big, at 55 44.
+turn the diamonds-br-8-p 180, in place.
+enamel the diamonds-br-8-r and the diamonds-br-8-p in #f5c51c.
+fade in the diamonds-br-8 at 2.05 s, over 0 s.
+fade out the diamonds-br-8 at 2.15 s, over 0 s.
+make a sticker called diamonds-tl-9 from ink, 110 by 180, at the top left of the diamonds-card, 34 in.
+write "10" called diamonds-tl-9-r in Jost 600, at 55 74, size 80.
+draw a diamond called diamonds-tl-9-p, 28 big, at 55 136.
+enamel the diamonds-tl-9-r and the diamonds-tl-9-p in #f5c51c.
+fade in the diamonds-tl-9 at 2.15 s, over 0 s.
+fade out the diamonds-tl-9 at 2.25 s, over 0 s.
+make a sticker called diamonds-br-9 from ink, 110 by 180, at the bottom right of the diamonds-card, 34 in.
+write "10" called diamonds-br-9-r in Jost 600, at 55 106, size 80, turned 180.
+draw a diamond called diamonds-br-9-p, 28 big, at 55 44.
+turn the diamonds-br-9-p 180, in place.
+enamel the diamonds-br-9-r and the diamonds-br-9-p in #f5c51c.
+fade in the diamonds-br-9 at 2.15 s, over 0 s.
+fade out the diamonds-br-9 at 2.25 s, over 0 s.
+make a sticker called diamonds-tl-10 from ink, 110 by 180, at the top left of the diamonds-card, 34 in.
+write "J" called diamonds-tl-10-r in Jost 600, at 55 74, size 80.
+draw a diamond called diamonds-tl-10-p, 28 big, at 55 136.
+enamel the diamonds-tl-10-r and the diamonds-tl-10-p in #f5c51c.
+fade in the diamonds-tl-10 at 2.25 s, over 0 s.
+fade out the diamonds-tl-10 at 2.35 s, over 0 s.
+make a sticker called diamonds-br-10 from ink, 110 by 180, at the bottom right of the diamonds-card, 34 in.
+write "J" called diamonds-br-10-r in Jost 600, at 55 106, size 80, turned 180.
+draw a diamond called diamonds-br-10-p, 28 big, at 55 44.
+turn the diamonds-br-10-p 180, in place.
+enamel the diamonds-br-10-r and the diamonds-br-10-p in #f5c51c.
+fade in the diamonds-br-10 at 2.25 s, over 0 s.
+fade out the diamonds-br-10 at 2.35 s, over 0 s.
+make a sticker called diamonds-tl-11 from ink, 110 by 180, at the top left of the diamonds-card, 34 in.
+write "Q" called diamonds-tl-11-r in Jost 600, at 55 74, size 80.
+draw a diamond called diamonds-tl-11-p, 28 big, at 55 136.
+enamel the diamonds-tl-11-r and the diamonds-tl-11-p in #f5c51c.
+fade in the diamonds-tl-11 at 2.35 s, over 0 s.
+fade out the diamonds-tl-11 at 2.45 s, over 0 s.
+make a sticker called diamonds-br-11 from ink, 110 by 180, at the bottom right of the diamonds-card, 34 in.
+write "Q" called diamonds-br-11-r in Jost 600, at 55 106, size 80, turned 180.
+draw a diamond called diamonds-br-11-p, 28 big, at 55 44.
+turn the diamonds-br-11-p 180, in place.
+enamel the diamonds-br-11-r and the diamonds-br-11-p in #f5c51c.
+fade in the diamonds-br-11 at 2.35 s, over 0 s.
+fade out the diamonds-br-11 at 2.45 s, over 0 s.
+make a sticker called diamonds-tl-12 from ink, 110 by 180, at the top left of the diamonds-card, 34 in.
+write "K" called diamonds-tl-12-r in Jost 600, at 55 74, size 80.
+draw a diamond called diamonds-tl-12-p, 28 big, at 55 136.
+enamel the diamonds-tl-12-r and the diamonds-tl-12-p in #f5c51c.
+fade in the diamonds-tl-12 at 2.45 s, over 0 s.
+fade out the diamonds-tl-12 at 2.55 s, over 0 s.
+make a sticker called diamonds-br-12 from ink, 110 by 180, at the bottom right of the diamonds-card, 34 in.
+write "K" called diamonds-br-12-r in Jost 600, at 55 106, size 80, turned 180.
+draw a diamond called diamonds-br-12-p, 28 big, at 55 44.
+turn the diamonds-br-12-p 180, in place.
+enamel the diamonds-br-12-r and the diamonds-br-12-p in #f5c51c.
+fade in the diamonds-br-12 at 2.45 s, over 0 s.
+fade out the diamonds-br-12 at 2.55 s, over 0 s.
+make a sticker called diamonds-tl-13 from ink, 110 by 180, at the top left of the diamonds-card, 34 in.
+write "A" called diamonds-tl-13-r in Jost 600, at 55 74, size 80.
+draw a diamond called diamonds-tl-13-p, 28 big, at 55 136.
+enamel the diamonds-tl-13-r and the diamonds-tl-13-p in #f5c51c.
+fade in the diamonds-tl-13 at 2.55 s, over 0 s.
+fade out the diamonds-tl-13 at 2.65 s, over 0 s.
+make a sticker called diamonds-br-13 from ink, 110 by 180, at the bottom right of the diamonds-card, 34 in.
+write "A" called diamonds-br-13-r in Jost 600, at 55 106, size 80, turned 180.
+draw a diamond called diamonds-br-13-p, 28 big, at 55 44.
+turn the diamonds-br-13-p 180, in place.
+enamel the diamonds-br-13-r and the diamonds-br-13-p in #f5c51c.
+fade in the diamonds-br-13 at 2.55 s, over 0 s.
+fade out the diamonds-br-13 at 2.65 s, over 0 s.
+make a sticker called diamonds-tl-14 from ink, 110 by 180, at the top left of the diamonds-card, 34 in.
+write "2" called diamonds-tl-14-r in Jost 600, at 55 74, size 80.
+draw a diamond called diamonds-tl-14-p, 28 big, at 55 136.
+enamel the diamonds-tl-14-r and the diamonds-tl-14-p in #f5c51c.
+fade in the diamonds-tl-14 at 2.65 s, over 0 s.
+fade out the diamonds-tl-14 at 2.75 s, over 0 s.
+make a sticker called diamonds-br-14 from ink, 110 by 180, at the bottom right of the diamonds-card, 34 in.
+write "2" called diamonds-br-14-r in Jost 600, at 55 106, size 80, turned 180.
+draw a diamond called diamonds-br-14-p, 28 big, at 55 44.
+turn the diamonds-br-14-p 180, in place.
+enamel the diamonds-br-14-r and the diamonds-br-14-p in #f5c51c.
+fade in the diamonds-br-14 at 2.65 s, over 0 s.
+fade out the diamonds-br-14 at 2.75 s, over 0 s.
+
+-- spades: 0.75 s, one pulse, the ranks flicking past
+make a card called spades-card from cardstock, 840 by 1200, corners 30, at the perfect centre.
+draw a spade called spades-pip, 250 big, at the centre of the spades-card, 40 up.
+fill the spades-card with echoes of the spades-pip, in #1d8a4e, #3db59c, #e8a6a0, #e84f80, #9aa83c, #2d9b5a, reach 3, 6 steps, grainy 0.8, depth 0, curve 1.2, 0.6 behind, softened 10, flowing out every 0.75 s.
+grain the spades-card, 0.5.
+fade in the spades-card at 2.75 s, over 0 s.
+fade out the spades-card at 3.5 s, over 0 s.
+make a sticker called spades-tl-0 from ink, 110 by 180, at the top left of the spades-card, 34 in.
+write "A" called spades-tl-0-r in Jost 600, at 55 74, size 80.
+draw a spade called spades-tl-0-p, 28 big, at 55 136.
+enamel the spades-tl-0-r and the spades-tl-0-p in #e84f80.
+fade in the spades-tl-0 at 2.75 s, over 0 s.
+fade out the spades-tl-0 at 2.84375 s, over 0 s.
+make a sticker called spades-br-0 from ink, 110 by 180, at the bottom right of the spades-card, 34 in.
+write "A" called spades-br-0-r in Jost 600, at 55 106, size 80, turned 180.
+draw a spade called spades-br-0-p, 28 big, at 55 44.
+turn the spades-br-0-p 180, in place.
+enamel the spades-br-0-r and the spades-br-0-p in #e84f80.
+fade in the spades-br-0 at 2.75 s, over 0 s.
+fade out the spades-br-0 at 2.84375 s, over 0 s.
+make a sticker called spades-tl-1 from ink, 110 by 180, at the top left of the spades-card, 34 in.
+write "2" called spades-tl-1-r in Jost 600, at 55 74, size 80.
+draw a spade called spades-tl-1-p, 28 big, at 55 136.
+enamel the spades-tl-1-r and the spades-tl-1-p in #e84f80.
+fade in the spades-tl-1 at 2.84375 s, over 0 s.
+fade out the spades-tl-1 at 2.9375 s, over 0 s.
+make a sticker called spades-br-1 from ink, 110 by 180, at the bottom right of the spades-card, 34 in.
+write "2" called spades-br-1-r in Jost 600, at 55 106, size 80, turned 180.
+draw a spade called spades-br-1-p, 28 big, at 55 44.
+turn the spades-br-1-p 180, in place.
+enamel the spades-br-1-r and the spades-br-1-p in #e84f80.
+fade in the spades-br-1 at 2.84375 s, over 0 s.
+fade out the spades-br-1 at 2.9375 s, over 0 s.
+make a sticker called spades-tl-2 from ink, 110 by 180, at the top left of the spades-card, 34 in.
+write "3" called spades-tl-2-r in Jost 600, at 55 74, size 80.
+draw a spade called spades-tl-2-p, 28 big, at 55 136.
+enamel the spades-tl-2-r and the spades-tl-2-p in #e84f80.
+fade in the spades-tl-2 at 2.9375 s, over 0 s.
+fade out the spades-tl-2 at 3.03125 s, over 0 s.
+make a sticker called spades-br-2 from ink, 110 by 180, at the bottom right of the spades-card, 34 in.
+write "3" called spades-br-2-r in Jost 600, at 55 106, size 80, turned 180.
+draw a spade called spades-br-2-p, 28 big, at 55 44.
+turn the spades-br-2-p 180, in place.
+enamel the spades-br-2-r and the spades-br-2-p in #e84f80.
+fade in the spades-br-2 at 2.9375 s, over 0 s.
+fade out the spades-br-2 at 3.03125 s, over 0 s.
+make a sticker called spades-tl-3 from ink, 110 by 180, at the top left of the spades-card, 34 in.
+write "4" called spades-tl-3-r in Jost 600, at 55 74, size 80.
+draw a spade called spades-tl-3-p, 28 big, at 55 136.
+enamel the spades-tl-3-r and the spades-tl-3-p in #e84f80.
+fade in the spades-tl-3 at 3.03125 s, over 0 s.
+fade out the spades-tl-3 at 3.125 s, over 0 s.
+make a sticker called spades-br-3 from ink, 110 by 180, at the bottom right of the spades-card, 34 in.
+write "4" called spades-br-3-r in Jost 600, at 55 106, size 80, turned 180.
+draw a spade called spades-br-3-p, 28 big, at 55 44.
+turn the spades-br-3-p 180, in place.
+enamel the spades-br-3-r and the spades-br-3-p in #e84f80.
+fade in the spades-br-3 at 3.03125 s, over 0 s.
+fade out the spades-br-3 at 3.125 s, over 0 s.
+make a sticker called spades-tl-4 from ink, 110 by 180, at the top left of the spades-card, 34 in.
+write "5" called spades-tl-4-r in Jost 600, at 55 74, size 80.
+draw a spade called spades-tl-4-p, 28 big, at 55 136.
+enamel the spades-tl-4-r and the spades-tl-4-p in #e84f80.
+fade in the spades-tl-4 at 3.125 s, over 0 s.
+fade out the spades-tl-4 at 3.21875 s, over 0 s.
+make a sticker called spades-br-4 from ink, 110 by 180, at the bottom right of the spades-card, 34 in.
+write "5" called spades-br-4-r in Jost 600, at 55 106, size 80, turned 180.
+draw a spade called spades-br-4-p, 28 big, at 55 44.
+turn the spades-br-4-p 180, in place.
+enamel the spades-br-4-r and the spades-br-4-p in #e84f80.
+fade in the spades-br-4 at 3.125 s, over 0 s.
+fade out the spades-br-4 at 3.21875 s, over 0 s.
+make a sticker called spades-tl-5 from ink, 110 by 180, at the top left of the spades-card, 34 in.
+write "6" called spades-tl-5-r in Jost 600, at 55 74, size 80.
+draw a spade called spades-tl-5-p, 28 big, at 55 136.
+enamel the spades-tl-5-r and the spades-tl-5-p in #e84f80.
+fade in the spades-tl-5 at 3.21875 s, over 0 s.
+fade out the spades-tl-5 at 3.3125 s, over 0 s.
+make a sticker called spades-br-5 from ink, 110 by 180, at the bottom right of the spades-card, 34 in.
+write "6" called spades-br-5-r in Jost 600, at 55 106, size 80, turned 180.
+draw a spade called spades-br-5-p, 28 big, at 55 44.
+turn the spades-br-5-p 180, in place.
+enamel the spades-br-5-r and the spades-br-5-p in #e84f80.
+fade in the spades-br-5 at 3.21875 s, over 0 s.
+fade out the spades-br-5 at 3.3125 s, over 0 s.
+make a sticker called spades-tl-6 from ink, 110 by 180, at the top left of the spades-card, 34 in.
+write "7" called spades-tl-6-r in Jost 600, at 55 74, size 80.
+draw a spade called spades-tl-6-p, 28 big, at 55 136.
+enamel the spades-tl-6-r and the spades-tl-6-p in #e84f80.
+fade in the spades-tl-6 at 3.3125 s, over 0 s.
+fade out the spades-tl-6 at 3.40625 s, over 0 s.
+make a sticker called spades-br-6 from ink, 110 by 180, at the bottom right of the spades-card, 34 in.
+write "7" called spades-br-6-r in Jost 600, at 55 106, size 80, turned 180.
+draw a spade called spades-br-6-p, 28 big, at 55 44.
+turn the spades-br-6-p 180, in place.
+enamel the spades-br-6-r and the spades-br-6-p in #e84f80.
+fade in the spades-br-6 at 3.3125 s, over 0 s.
+fade out the spades-br-6 at 3.40625 s, over 0 s.
+make a sticker called spades-tl-7 from ink, 110 by 180, at the top left of the spades-card, 34 in.
+write "8" called spades-tl-7-r in Jost 600, at 55 74, size 80.
+draw a spade called spades-tl-7-p, 28 big, at 55 136.
+enamel the spades-tl-7-r and the spades-tl-7-p in #e84f80.
+fade in the spades-tl-7 at 3.40625 s, over 0 s.
+fade out the spades-tl-7 at 3.5 s, over 0 s.
+make a sticker called spades-br-7 from ink, 110 by 180, at the bottom right of the spades-card, 34 in.
+write "8" called spades-br-7-r in Jost 600, at 55 106, size 80, turned 180.
+draw a spade called spades-br-7-p, 28 big, at 55 44.
+turn the spades-br-7-p 180, in place.
+enamel the spades-br-7-r and the spades-br-7-p in #e84f80.
+fade in the spades-br-7 at 3.40625 s, over 0 s.
+fade out the spades-br-7 at 3.5 s, over 0 s.
+
+-- hearts: 1.75 s, one pulse, the ranks flicking past
+make a card called hearts-card from cardstock, 840 by 1200, corners 30, at the perfect centre.
+draw a heart called hearts-pip, 250 big, at the centre of the hearts-card, 40 up.
+fill the hearts-card with echoes of the hearts-pip, in #8e1b2d, #3a0a12, #8e1b2d, #e8506a, #f6c0a8, #f08a3c, #f6b49a, #f6b49a, #ef6f8e, reach 4, 8 steps, grainy 0.8, depth 0, curve 1.2, 0.6 behind, softened 10, flowing out every 1.75 s.
+grain the hearts-card, 0.5.
+fade in the hearts-card at 3.5 s, over 0 s.
+make a sticker called hearts-tl-0 from ink, 110 by 180, at the top left of the hearts-card, 34 in.
+write "A" called hearts-tl-0-r in Jost 600, at 55 74, size 80.
+draw a heart called hearts-tl-0-p, 28 big, at 55 136.
+enamel the hearts-tl-0-r and the hearts-tl-0-p in #8e1b2d.
+fade in the hearts-tl-0 at 3.5 s, over 0 s.
+fade out the hearts-tl-0 at 3.59722 s, over 0 s.
+make a sticker called hearts-br-0 from ink, 110 by 180, at the bottom right of the hearts-card, 34 in.
+write "A" called hearts-br-0-r in Jost 600, at 55 106, size 80, turned 180.
+draw a heart called hearts-br-0-p, 28 big, at 55 44.
+turn the hearts-br-0-p 180, in place.
+enamel the hearts-br-0-r and the hearts-br-0-p in #8e1b2d.
+fade in the hearts-br-0 at 3.5 s, over 0 s.
+fade out the hearts-br-0 at 3.59722 s, over 0 s.
+make a sticker called hearts-tl-1 from ink, 110 by 180, at the top left of the hearts-card, 34 in.
+write "2" called hearts-tl-1-r in Jost 600, at 55 74, size 80.
+draw a heart called hearts-tl-1-p, 28 big, at 55 136.
+enamel the hearts-tl-1-r and the hearts-tl-1-p in #8e1b2d.
+fade in the hearts-tl-1 at 3.59722 s, over 0 s.
+fade out the hearts-tl-1 at 3.69444 s, over 0 s.
+make a sticker called hearts-br-1 from ink, 110 by 180, at the bottom right of the hearts-card, 34 in.
+write "2" called hearts-br-1-r in Jost 600, at 55 106, size 80, turned 180.
+draw a heart called hearts-br-1-p, 28 big, at 55 44.
+turn the hearts-br-1-p 180, in place.
+enamel the hearts-br-1-r and the hearts-br-1-p in #8e1b2d.
+fade in the hearts-br-1 at 3.59722 s, over 0 s.
+fade out the hearts-br-1 at 3.69444 s, over 0 s.
+make a sticker called hearts-tl-2 from ink, 110 by 180, at the top left of the hearts-card, 34 in.
+write "3" called hearts-tl-2-r in Jost 600, at 55 74, size 80.
+draw a heart called hearts-tl-2-p, 28 big, at 55 136.
+enamel the hearts-tl-2-r and the hearts-tl-2-p in #8e1b2d.
+fade in the hearts-tl-2 at 3.69444 s, over 0 s.
+fade out the hearts-tl-2 at 3.79167 s, over 0 s.
+make a sticker called hearts-br-2 from ink, 110 by 180, at the bottom right of the hearts-card, 34 in.
+write "3" called hearts-br-2-r in Jost 600, at 55 106, size 80, turned 180.
+draw a heart called hearts-br-2-p, 28 big, at 55 44.
+turn the hearts-br-2-p 180, in place.
+enamel the hearts-br-2-r and the hearts-br-2-p in #8e1b2d.
+fade in the hearts-br-2 at 3.69444 s, over 0 s.
+fade out the hearts-br-2 at 3.79167 s, over 0 s.
+make a sticker called hearts-tl-3 from ink, 110 by 180, at the top left of the hearts-card, 34 in.
+write "4" called hearts-tl-3-r in Jost 600, at 55 74, size 80.
+draw a heart called hearts-tl-3-p, 28 big, at 55 136.
+enamel the hearts-tl-3-r and the hearts-tl-3-p in #8e1b2d.
+fade in the hearts-tl-3 at 3.79167 s, over 0 s.
+fade out the hearts-tl-3 at 3.88889 s, over 0 s.
+make a sticker called hearts-br-3 from ink, 110 by 180, at the bottom right of the hearts-card, 34 in.
+write "4" called hearts-br-3-r in Jost 600, at 55 106, size 80, turned 180.
+draw a heart called hearts-br-3-p, 28 big, at 55 44.
+turn the hearts-br-3-p 180, in place.
+enamel the hearts-br-3-r and the hearts-br-3-p in #8e1b2d.
+fade in the hearts-br-3 at 3.79167 s, over 0 s.
+fade out the hearts-br-3 at 3.88889 s, over 0 s.
+make a sticker called hearts-tl-4 from ink, 110 by 180, at the top left of the hearts-card, 34 in.
+write "5" called hearts-tl-4-r in Jost 600, at 55 74, size 80.
+draw a heart called hearts-tl-4-p, 28 big, at 55 136.
+enamel the hearts-tl-4-r and the hearts-tl-4-p in #8e1b2d.
+fade in the hearts-tl-4 at 3.88889 s, over 0 s.
+fade out the hearts-tl-4 at 3.98611 s, over 0 s.
+make a sticker called hearts-br-4 from ink, 110 by 180, at the bottom right of the hearts-card, 34 in.
+write "5" called hearts-br-4-r in Jost 600, at 55 106, size 80, turned 180.
+draw a heart called hearts-br-4-p, 28 big, at 55 44.
+turn the hearts-br-4-p 180, in place.
+enamel the hearts-br-4-r and the hearts-br-4-p in #8e1b2d.
+fade in the hearts-br-4 at 3.88889 s, over 0 s.
+fade out the hearts-br-4 at 3.98611 s, over 0 s.
+make a sticker called hearts-tl-5 from ink, 110 by 180, at the top left of the hearts-card, 34 in.
+write "6" called hearts-tl-5-r in Jost 600, at 55 74, size 80.
+draw a heart called hearts-tl-5-p, 28 big, at 55 136.
+enamel the hearts-tl-5-r and the hearts-tl-5-p in #8e1b2d.
+fade in the hearts-tl-5 at 3.98611 s, over 0 s.
+fade out the hearts-tl-5 at 4.08333 s, over 0 s.
+make a sticker called hearts-br-5 from ink, 110 by 180, at the bottom right of the hearts-card, 34 in.
+write "6" called hearts-br-5-r in Jost 600, at 55 106, size 80, turned 180.
+draw a heart called hearts-br-5-p, 28 big, at 55 44.
+turn the hearts-br-5-p 180, in place.
+enamel the hearts-br-5-r and the hearts-br-5-p in #8e1b2d.
+fade in the hearts-br-5 at 3.98611 s, over 0 s.
+fade out the hearts-br-5 at 4.08333 s, over 0 s.
+make a sticker called hearts-tl-6 from ink, 110 by 180, at the top left of the hearts-card, 34 in.
+write "7" called hearts-tl-6-r in Jost 600, at 55 74, size 80.
+draw a heart called hearts-tl-6-p, 28 big, at 55 136.
+enamel the hearts-tl-6-r and the hearts-tl-6-p in #8e1b2d.
+fade in the hearts-tl-6 at 4.08333 s, over 0 s.
+fade out the hearts-tl-6 at 4.18056 s, over 0 s.
+make a sticker called hearts-br-6 from ink, 110 by 180, at the bottom right of the hearts-card, 34 in.
+write "7" called hearts-br-6-r in Jost 600, at 55 106, size 80, turned 180.
+draw a heart called hearts-br-6-p, 28 big, at 55 44.
+turn the hearts-br-6-p 180, in place.
+enamel the hearts-br-6-r and the hearts-br-6-p in #8e1b2d.
+fade in the hearts-br-6 at 4.08333 s, over 0 s.
+fade out the hearts-br-6 at 4.18056 s, over 0 s.
+make a sticker called hearts-tl-7 from ink, 110 by 180, at the top left of the hearts-card, 34 in.
+write "8" called hearts-tl-7-r in Jost 600, at 55 74, size 80.
+draw a heart called hearts-tl-7-p, 28 big, at 55 136.
+enamel the hearts-tl-7-r and the hearts-tl-7-p in #8e1b2d.
+fade in the hearts-tl-7 at 4.18056 s, over 0 s.
+fade out the hearts-tl-7 at 4.27778 s, over 0 s.
+make a sticker called hearts-br-7 from ink, 110 by 180, at the bottom right of the hearts-card, 34 in.
+write "8" called hearts-br-7-r in Jost 600, at 55 106, size 80, turned 180.
+draw a heart called hearts-br-7-p, 28 big, at 55 44.
+turn the hearts-br-7-p 180, in place.
+enamel the hearts-br-7-r and the hearts-br-7-p in #8e1b2d.
+fade in the hearts-br-7 at 4.18056 s, over 0 s.
+fade out the hearts-br-7 at 4.27778 s, over 0 s.
+make a sticker called hearts-tl-8 from ink, 110 by 180, at the top left of the hearts-card, 34 in.
+write "9" called hearts-tl-8-r in Jost 600, at 55 74, size 80.
+draw a heart called hearts-tl-8-p, 28 big, at 55 136.
+enamel the hearts-tl-8-r and the hearts-tl-8-p in #8e1b2d.
+fade in the hearts-tl-8 at 4.27778 s, over 0 s.
+fade out the hearts-tl-8 at 4.375 s, over 0 s.
+make a sticker called hearts-br-8 from ink, 110 by 180, at the bottom right of the hearts-card, 34 in.
+write "9" called hearts-br-8-r in Jost 600, at 55 106, size 80, turned 180.
+draw a heart called hearts-br-8-p, 28 big, at 55 44.
+turn the hearts-br-8-p 180, in place.
+enamel the hearts-br-8-r and the hearts-br-8-p in #8e1b2d.
+fade in the hearts-br-8 at 4.27778 s, over 0 s.
+fade out the hearts-br-8 at 4.375 s, over 0 s.
+make a sticker called hearts-tl-9 from ink, 110 by 180, at the top left of the hearts-card, 34 in.
+write "10" called hearts-tl-9-r in Jost 600, at 55 74, size 80.
+draw a heart called hearts-tl-9-p, 28 big, at 55 136.
+enamel the hearts-tl-9-r and the hearts-tl-9-p in #8e1b2d.
+fade in the hearts-tl-9 at 4.375 s, over 0 s.
+fade out the hearts-tl-9 at 4.47222 s, over 0 s.
+make a sticker called hearts-br-9 from ink, 110 by 180, at the bottom right of the hearts-card, 34 in.
+write "10" called hearts-br-9-r in Jost 600, at 55 106, size 80, turned 180.
+draw a heart called hearts-br-9-p, 28 big, at 55 44.
+turn the hearts-br-9-p 180, in place.
+enamel the hearts-br-9-r and the hearts-br-9-p in #8e1b2d.
+fade in the hearts-br-9 at 4.375 s, over 0 s.
+fade out the hearts-br-9 at 4.47222 s, over 0 s.
+make a sticker called hearts-tl-10 from ink, 110 by 180, at the top left of the hearts-card, 34 in.
+write "J" called hearts-tl-10-r in Jost 600, at 55 74, size 80.
+draw a heart called hearts-tl-10-p, 28 big, at 55 136.
+enamel the hearts-tl-10-r and the hearts-tl-10-p in #8e1b2d.
+fade in the hearts-tl-10 at 4.47222 s, over 0 s.
+fade out the hearts-tl-10 at 4.56944 s, over 0 s.
+make a sticker called hearts-br-10 from ink, 110 by 180, at the bottom right of the hearts-card, 34 in.
+write "J" called hearts-br-10-r in Jost 600, at 55 106, size 80, turned 180.
+draw a heart called hearts-br-10-p, 28 big, at 55 44.
+turn the hearts-br-10-p 180, in place.
+enamel the hearts-br-10-r and the hearts-br-10-p in #8e1b2d.
+fade in the hearts-br-10 at 4.47222 s, over 0 s.
+fade out the hearts-br-10 at 4.56944 s, over 0 s.
+make a sticker called hearts-tl-11 from ink, 110 by 180, at the top left of the hearts-card, 34 in.
+write "Q" called hearts-tl-11-r in Jost 600, at 55 74, size 80.
+draw a heart called hearts-tl-11-p, 28 big, at 55 136.
+enamel the hearts-tl-11-r and the hearts-tl-11-p in #8e1b2d.
+fade in the hearts-tl-11 at 4.56944 s, over 0 s.
+fade out the hearts-tl-11 at 4.66667 s, over 0 s.
+make a sticker called hearts-br-11 from ink, 110 by 180, at the bottom right of the hearts-card, 34 in.
+write "Q" called hearts-br-11-r in Jost 600, at 55 106, size 80, turned 180.
+draw a heart called hearts-br-11-p, 28 big, at 55 44.
+turn the hearts-br-11-p 180, in place.
+enamel the hearts-br-11-r and the hearts-br-11-p in #8e1b2d.
+fade in the hearts-br-11 at 4.56944 s, over 0 s.
+fade out the hearts-br-11 at 4.66667 s, over 0 s.
+make a sticker called hearts-tl-12 from ink, 110 by 180, at the top left of the hearts-card, 34 in.
+write "K" called hearts-tl-12-r in Jost 600, at 55 74, size 80.
+draw a heart called hearts-tl-12-p, 28 big, at 55 136.
+enamel the hearts-tl-12-r and the hearts-tl-12-p in #8e1b2d.
+fade in the hearts-tl-12 at 4.66667 s, over 0 s.
+fade out the hearts-tl-12 at 4.76389 s, over 0 s.
+make a sticker called hearts-br-12 from ink, 110 by 180, at the bottom right of the hearts-card, 34 in.
+write "K" called hearts-br-12-r in Jost 600, at 55 106, size 80, turned 180.
+draw a heart called hearts-br-12-p, 28 big, at 55 44.
+turn the hearts-br-12-p 180, in place.
+enamel the hearts-br-12-r and the hearts-br-12-p in #8e1b2d.
+fade in the hearts-br-12 at 4.66667 s, over 0 s.
+fade out the hearts-br-12 at 4.76389 s, over 0 s.
+make a sticker called hearts-tl-13 from ink, 110 by 180, at the top left of the hearts-card, 34 in.
+write "A" called hearts-tl-13-r in Jost 600, at 55 74, size 80.
+draw a heart called hearts-tl-13-p, 28 big, at 55 136.
+enamel the hearts-tl-13-r and the hearts-tl-13-p in #8e1b2d.
+fade in the hearts-tl-13 at 4.76389 s, over 0 s.
+fade out the hearts-tl-13 at 4.86111 s, over 0 s.
+make a sticker called hearts-br-13 from ink, 110 by 180, at the bottom right of the hearts-card, 34 in.
+write "A" called hearts-br-13-r in Jost 600, at 55 106, size 80, turned 180.
+draw a heart called hearts-br-13-p, 28 big, at 55 44.
+turn the hearts-br-13-p 180, in place.
+enamel the hearts-br-13-r and the hearts-br-13-p in #8e1b2d.
+fade in the hearts-br-13 at 4.76389 s, over 0 s.
+fade out the hearts-br-13 at 4.86111 s, over 0 s.
+make a sticker called hearts-tl-14 from ink, 110 by 180, at the top left of the hearts-card, 34 in.
+write "2" called hearts-tl-14-r in Jost 600, at 55 74, size 80.
+draw a heart called hearts-tl-14-p, 28 big, at 55 136.
+enamel the hearts-tl-14-r and the hearts-tl-14-p in #8e1b2d.
+fade in the hearts-tl-14 at 4.86111 s, over 0 s.
+fade out the hearts-tl-14 at 4.95833 s, over 0 s.
+make a sticker called hearts-br-14 from ink, 110 by 180, at the bottom right of the hearts-card, 34 in.
+write "2" called hearts-br-14-r in Jost 600, at 55 106, size 80, turned 180.
+draw a heart called hearts-br-14-p, 28 big, at 55 44.
+turn the hearts-br-14-p 180, in place.
+enamel the hearts-br-14-r and the hearts-br-14-p in #8e1b2d.
+fade in the hearts-br-14 at 4.86111 s, over 0 s.
+fade out the hearts-br-14 at 4.95833 s, over 0 s.
+make a sticker called hearts-tl-15 from ink, 110 by 180, at the top left of the hearts-card, 34 in.
+write "3" called hearts-tl-15-r in Jost 600, at 55 74, size 80.
+draw a heart called hearts-tl-15-p, 28 big, at 55 136.
+enamel the hearts-tl-15-r and the hearts-tl-15-p in #8e1b2d.
+fade in the hearts-tl-15 at 4.95833 s, over 0 s.
+fade out the hearts-tl-15 at 5.05556 s, over 0 s.
+make a sticker called hearts-br-15 from ink, 110 by 180, at the bottom right of the hearts-card, 34 in.
+write "3" called hearts-br-15-r in Jost 600, at 55 106, size 80, turned 180.
+draw a heart called hearts-br-15-p, 28 big, at 55 44.
+turn the hearts-br-15-p 180, in place.
+enamel the hearts-br-15-r and the hearts-br-15-p in #8e1b2d.
+fade in the hearts-br-15 at 4.95833 s, over 0 s.
+fade out the hearts-br-15 at 5.05556 s, over 0 s.
+make a sticker called hearts-tl-16 from ink, 110 by 180, at the top left of the hearts-card, 34 in.
+write "4" called hearts-tl-16-r in Jost 600, at 55 74, size 80.
+draw a heart called hearts-tl-16-p, 28 big, at 55 136.
+enamel the hearts-tl-16-r and the hearts-tl-16-p in #8e1b2d.
+fade in the hearts-tl-16 at 5.05556 s, over 0 s.
+fade out the hearts-tl-16 at 5.15278 s, over 0 s.
+make a sticker called hearts-br-16 from ink, 110 by 180, at the bottom right of the hearts-card, 34 in.
+write "4" called hearts-br-16-r in Jost 600, at 55 106, size 80, turned 180.
+draw a heart called hearts-br-16-p, 28 big, at 55 44.
+turn the hearts-br-16-p 180, in place.
+enamel the hearts-br-16-r and the hearts-br-16-p in #8e1b2d.
+fade in the hearts-br-16 at 5.05556 s, over 0 s.
+fade out the hearts-br-16 at 5.15278 s, over 0 s.
+make a sticker called hearts-tl-17 from ink, 110 by 180, at the top left of the hearts-card, 34 in.
+write "5" called hearts-tl-17-r in Jost 600, at 55 74, size 80.
+draw a heart called hearts-tl-17-p, 28 big, at 55 136.
+enamel the hearts-tl-17-r and the hearts-tl-17-p in #8e1b2d.
+fade in the hearts-tl-17 at 5.15278 s, over 0 s.
+make a sticker called hearts-br-17 from ink, 110 by 180, at the bottom right of the hearts-card, 34 in.
+write "5" called hearts-br-17-r in Jost 600, at 55 106, size 80, turned 180.
+draw a heart called hearts-br-17-p, 28 big, at 55 44.
+turn the hearts-br-17-p 180, in place.
+enamel the hearts-br-17-r and the hearts-br-17-p in #8e1b2d.
+fade in the hearts-br-17 at 5.15278 s, over 0 s.

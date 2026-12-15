@@ -1,0 +1,10 @@
+-- Reveals that follow the shape (docs/motion.md): a title letter by letter, a ring drawn on along itself.
+Let there be a video called reveals, 1280 by 720, on #efe9df, 4 s long.
+make a card called board from cardstock, 1100 by 600, at the perfect centre.
+enamel the board in #f7f3ec.
+write "LATE SUMMER" called title in Jost 600, size 110, at 500 170.
+enamel the title in #1c1b1a.
+draw a circle called ring, 120 big, at 960 170.
+enamel the outline of the ring in #16233f.
+reveal the title letter by letter at 0.3 s, over 1.4 s.
+reveal the ring drawn on at 0.5 s, over 1.5 s.

@@ -29,6 +29,7 @@ export async function audit() {
     for (const k of keys(d.video)) need(`stage.video.${k}`, w);
     for (const k of keys(d.timeline)) need(`timeline.${k}`, w);
     for (const k of keys(d.sound)) need(`sound.${k}`, w);
+    for (const r of d.rules || []) for (const k of keys(r)) need(`events.rules.${k}`, w);
     for (const [list, xs] of [['notes', d.sound?.notes], ['clips', d.sound?.clips], ['fades', d.sound?.fades], ['duck', d.sound?.duck]]) for (const x of xs || []) for (const k of keys(x)) need(`sound.${list}.${k}`, w);
     for (const z of Object.values(d.zones)) for (const k of keys(z)) need(`zone.${k}`, w);
     for (const L of Object.values(d.layers)) {
@@ -38,7 +39,8 @@ export async function audit() {
     }
     for (const m of Object.values(d.materials)) for (const k of keys(m)) need(`material.${k}`, w);
     for (const e of Object.values(d.elements || {})) {
-      for (const k of keys(e)) if (!['moves', 'fades', 'loops', 'enter', 'exit', 'flips'].includes(k)) need(`object.${k}`, w); else need(`motion.${k}`, w);
+      for (const k of keys(e)) if (k === 'links' || k === 'colors' || k === 'rings') need(`events.${k}`, w); else if (k === 'blend' || k === 'alpha') need(`events.${k}`, w); else if (!['moves', 'fades', 'loops', 'enter', 'exit', 'flips'].includes(k)) need(`object.${k}`, w); else need(`motion.${k}`, w);
+      for (const l of e.links || []) for (const k of keys(l)) if (k !== 'line') need(`events.links`, w);
       for (const [list, xs] of [['moves', e.moves], ['fades', e.fades], ['loops', e.loops]]) for (const x of xs || []) for (const k of keys(x)) need(`motion.${list}.${k}`, w);
     }
     for (const S of Object.values(d.sides)) for (const s of S.steps) {

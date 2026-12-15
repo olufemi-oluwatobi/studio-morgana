@@ -1,0 +1,48 @@
+-- TORUS KNOT · closed braid. A plate from the Surface Atlas series, 1640 by 2050.
+Let there be a flat canvas called knot, 1640 by 2050.
+Let ink be #141414.
+Make the card #ffffff.
+
+-- the header: a mark, the series, a grey scale, the plate number
+draw a path called badge, "M245 269 L273 297 L245 325 L217 297 Z".
+Let there be a line called badge-cut, from 217 297 to 273 297, then from 245 269 to 245 325, 3 wide.
+write "SURFACE ATLAS" called head in IBM Plex Mono 600, at 297 313, size 40, aligned left.
+Let there be 7 rectangles called tone, 21 by 30, in a row, 24.5 apart, from 822 297.
+write "PL. 04 / A" called ref in IBM Plex Mono 600, at 1420 313, size 40, aligned right.
+Let there be a rectangle called head-bar, 82 by 13, at 257 345.
+Let there be a line called head-rule, from 313 345 to 1420 345, 3 wide.
+
+-- registration marks in the corners, and a ruler down each side
+Let there be a circle called reg-1, 17 big, at 237 408, hollow, 4 wide.
+Let there be a circle called reg-2, 17 big, at 1401 408, hollow, 4 wide.
+Let there be a circle called reg-3, 17 big, at 237 1545, hollow, 4 wide.
+Let there be a circle called reg-4, 17 big, at 1401 1545, hollow, 4 wide.
+Let there be a line called reg-cross, from 215 408 to 259 408, then from 237 386 to 237 430, then from 1379 408 to 1423 408, then from 1401 386 to 1401 430, then from 215 1545 to 259 1545, then from 237 1523 to 237 1567, then from 1379 1545 to 1423 1545, then from 1401 1523 to 1401 1567, 3 wide.
+draw a halftone called ruler-l, 1 by 9, 16 apart, at 244 976, sized "14 + 12*step(4, row)*step(row, 4)", 3 high.
+draw a halftone called ruler-r, 1 by 9, 16 apart, at 1394 976, sized "14 + 12*step(4, row)*step(row, 4)", 3 high.
+
+-- the knot: a tube wound twice round one way and three times the other, in wire, hidden lines removed
+draw a torus knot called braid, 2 by 3, 540 big, tube 104, at 818 975, turned 28 -14 12, 260 rings, 34 lines, a rib every 9, 2.2 wide, ribs 3.
+
+-- the title block
+Let there be a rectangle called foot-bar, 82 by 13, at 257 1600.
+Let there be a line called foot-rule, from 313 1600 to 1420 1600, 3 wide.
+write "TORUS KNOT" called title in IBM Plex Mono 600, at 216 1700, size 100, aligned left.
+Let there be a line called divider, from 1012 1636 to 1012 1702, 4 wide.
+write "Nº 518" called number in IBM Plex Mono 600, at 1420 1690, size 50, aligned right.
+write "CLOSED BRAID" called sub in IBM Plex Mono 600, at 216 1762, size 40, aligned left.
+draw a halftone called leader, 43 by 1, 15 apart, at 871 1748, sized 4.
+write "AXIS 45°" called axis in IBM Plex Mono 600, at 1420 1762, size 40, aligned right.
+
+Make the badge and the head and the ref and the head-bar and the head-rule ink.
+Make the badge-cut #ffffff.
+Make the reg-1 and the reg-2 and the reg-3 and the reg-4 and the reg-cross and the ruler-l and the ruler-r ink.
+Make the braid ink.
+Make the foot-bar and the foot-rule and the title and the divider and the number and the sub and the leader and the axis ink.
+Make the tone-1 #e3e3e3.
+Make the tone-2 #c9c9c9.
+Make the tone-3 #ababab.
+Make the tone-4 #8c8c8c.
+Make the tone-5 #6b6b6b.
+Make the tone-6 #454545.
+Make the tone-7 #141414.

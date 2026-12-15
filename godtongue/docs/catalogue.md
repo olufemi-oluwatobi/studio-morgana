@@ -15,12 +15,12 @@ Everything the platform can make, every property each part has, what the rendere
 
 | Status | Meaning | Properties |
 | --- | --- | --- |
-| yes | rendered, and the plain-English words reach it | 171 |
+| yes | rendered, and the plain-English words reach it | 223 |
 | older words | rendered, but only verbs the plain-English layer replaces reach it (create, draw, set, glide, bring in, …) | 20 |
 | partly | some values reachable, some not | 16 |
 | **no word** | rendered, but nothing in the language reaches it | 4 |
 | not drawn | in the language, but the web renderer does not draw it | 2 |
-| compiler | set by the compiler, never written by hand | 25 |
+| compiler | set by the compiler, never written by hand | 34 |
 
 The craft operations (emboss, engrave, deboss, etch, plate, foil, inlay, spray, print, illustrate, mix, sign, reveal, caption, place) keep their own first word by design, so they count as "yes".
 
@@ -83,6 +83,9 @@ The craft operations (emboss, engrave, deboss, etch, plate, foil, inlay, spray, 
 
 | Property | Type | Default | What it does | How to say it | Status |
 | --- | --- | --- | --- | --- | --- |
+| `effects` | list |  | Effects on objects or over everything: bloom, motion blur, zoom blur, shockwave, RGB split, old film, CRT, colour grade, pixelate, bulge (docs/effects.md). | Give everything a bloom, 40% · Make the ball blurred by its motion | yes |
+| `shots` | list |  | A video as a run of shots, each with a length and how it comes in (docs/shots.md). | Let there be a shot called intro, 4 s long · Cut to the next shot with a clock wipe | yes |
+| `light` | studio \| window \| golden hour \| night \| overcast | `studio` | The light every surface sees (docs/materials.md). | Let the light be golden hour | yes |
 | `kind` | card \| canvas \| stage \| room | `card` | What the piece is. A card is a physical card with two faces; a canvas is one surface of any size; a stage holds several objects (a scene); a stage with a video is animated; a room is an interior (its own renderer). _(a room only through "create a room …", and the web renderer does not draw rooms)_ | Let there be a card / canvas / stage / video called … | yes |
 | `name` | text | `untitled` | The piece's name; also its file and its id. | … called poster | yes |
 | `id` | text | `godtongue/<name>` | Stable id for engines and caches. | (from the name) | compiler |
@@ -93,6 +96,8 @@ The craft operations (emboss, engrave, deboss, etch, plate, foil, inlay, spray, 
 | `canvas` | object |  | Present for a canvas (see Canvas). | Let there be a canvas … | yes |
 | `stage` | object |  | Present for a stage or video (see Stage and video). | Let there be a stage / video … | yes |
 | `video` | object |  | Present for a video (see Stage and video). | Let there be a video …, 5 s long | yes |
+| `rules` | [rule] |  | Events: what happens when something becomes true (see Events). | when the ball touches the wall, play the tick | yes |
+| `ruleSpan` | seconds | `1000` | How far apart rule responses are kept until the director places them. |  | compiler |
 | `sound` | object |  | A video's soundtrack: tempo, instruments, notes, clips, fades (see Sound). | set the tempo to 96 bpm · play … | yes |
 | `assets` | map | `{}` | Files the piece uses (photos, drawings, placed cards), by key, with their hash. | @photo.jpg anywhere a file is named | yes |
 | `materials` | map | `{}` | Every material the steps use, defined once (see Materials). | (from make, plate, enamel, mix …) | compiler |
@@ -141,6 +146,7 @@ The craft operations (emboss, engrave, deboss, etch, plate, foil, inlay, spray, 
 | `stage.background` | colour |  | The colour behind the objects. | …, on #14121a | yes |
 | `video.seconds` | seconds |  | Length of the video. | …, 5 s long | yes |
 | `video.fps` | number | `30` | Frames per second when exported. | …, fps 24 | yes |
+| `video.hold` | fps |  | Draws the picture at a lower rate, like stop-motion; sound stays smooth. | Let there be a video …, 30 fps, drawn at 10 fps | yes |
 
 ### Zones
 
@@ -273,6 +279,7 @@ The craft operations (emboss, engrave, deboss, etch, plate, foil, inlay, spray, 
 
 | Property | Type | Default | What it does | How to say it | Status |
 | --- | --- | --- | --- | --- | --- |
+| `shot` | number |  | Which shot the object belongs to (things made before the first shot belong to all). | Let there be a shot called intro, … | yes |
 | `kind` | paper \| card \| piece \| plate \| sheet \| sticker |  | What it is. | Let there be a card called ball … | yes |
 | `body` | stock |  | What it is made of: colour, metalness, roughness, thickness, paper fibres (see Stocks). "in #colour" tints the stock. | …, of cardstock · …, of kraft, in #c9a27a | yes |
 | `stock` | stock name |  | The stock's name. | …, of cardstock | yes |
@@ -304,7 +311,8 @@ The craft operations (emboss, engrave, deboss, etch, plate, foil, inlay, spray, 
 | `moves[].to` | [x, y] px |  | Travels to a place. | Move the ball to 880 300 over 1.4 s · When …, move … | yes |
 | `moves[].scale` | number |  | Grows or shrinks to a scale. | Change the ball to 130% size for 0.3 s, then back | yes |
 | `moves[].turn` | degrees |  | Turns to an angle. | Change the tag to turned 20 over 1 s | yes |
-| `moves[].ease` | linear \| ease-in \| ease-out \| overshoot \| bounce \| elastic | `ease in and out` | How the move speeds up and slows down. | …, bouncing · elastic · overshooting · linear | yes |
+| `moves[].ease` | linear \| ease-in \| ease-out \| overshoot \| bounce \| elastic \| any of Motion Canvas's 31 easings \| spring-… | `ease in and out` | How the move speeds up and slows down; springs take the time they need (docs/motion.md). | …, sharply · gently · springy · wobbly · eased out expo | yes |
+| `moves[].by` | [dx, dy] px |  | Travels a distance from wherever it is when the move starts (moves inside rules). | when …, move it 200 px right | yes |
 | `moves[].t0 / dur` | seconds |  | When it starts, how long it takes. | …, at 0.5 s, over 1.4 s · When the ball arrives, … | yes |
 | `fades[].to` | 0 \| 1 |  | Fades out or in. | Change the banner to visible over 0.4 s · Make the title fade in | yes |
 | `fades[].t0 / dur` | seconds |  | When the fade starts, how long it takes. | …, at 1 s, over 0.5 s · When the ball arrives, … | yes |
@@ -343,6 +351,23 @@ The craft operations (emboss, engrave, deboss, etch, plate, foil, inlay, spray, 
 | `fades[].target / t / d / to / from / line` | { target, t, d, to, from } |  | A level moving over time, on the music, the voice, everything, or one instrument or clip. | fade the music out at 35 s, over 2 s · fade the music down to 0.3 at 4 s | yes |
 | `duck[].bus / under / amount / line` | { bus, under, amount } |  | One sound dips while another plays. | duck the music under the voice, by 0.7 | yes |
 | `levels.<name>` | 0–1 | `1` | A standing level for the music, the voice, everything, or one instrument or clip. | set the volume of the music to 0.8 | yes |
+
+### Events
+
+`doc.rules[] · doc.elements.<name>.links / colors` · Cause and effect over a video (docs/when.md). Each rule is a condition and a response; the response is compiled at a slot after the end of the video and the director (web/engine.js) copies it to every moment the condition becomes true. Bonds tie one object's property to another's, frame by frame.
+
+| Property | Type | Default | What it does | How to say it | Status |
+| --- | --- | --- | --- | --- | --- |
+| `rules[].mode` | once \| every \| while \| until | `once` | When fires once; whenever (every time) each time; while holds the response while true; until keeps it going until true. | when … · whenever … · while … · until … | yes |
+| `rules[].cond` | condition |  | A subject and a fact (touches, near, inside, sides, middle, reaches, passes, colour, visible, moves, turns, grows, stops, appears, leaves, lived), joined by and / or / not; or the video's time, or an instrument playing. | when the ball touches the wall · the ball's x passes 960 · any dot is near the logo | yes |
+| `rules[].binds` | [{ it, other, slot }] |  | One binding per member of a group in the condition: who "it" and "the other" are, and where the response waits. | whenever any dot touches the edge, change it … | compiler |
+| `rules[].count` | number |  | Fires only the Nth time. | the third time … | yes |
+| `rules[].hold` | seconds |  | The fact must have held this long. | when the ball has been still for 1 s, … | yes |
+| `rules[].line / text` |  |  | Where the rule was written, for the event log. |  | compiler |
+| `links[]` | { src, from, to, k, b, lag } |  | A bond: this object's property follows another's change, times k, plus b, lag seconds behind. | when the x moves 2 px up, move the y 2 px down · the moon follows the planet, 0.5 s behind | yes |
+| `blend / alpha` | blend mode · 0–1 |  | A texture layer across objects: how it mixes into what is under it, and how strongly. | lay riso over everything, multiply, 60% | yes |
+| `rings[]` | { t0, dur } |  | A field moving out by one colour. | send a wave out from the card at 2 s · whenever the kick plays, send a wave out from the card | yes |
+| `colors[]` | { t0, dur, to } |  | The object's colour changing over time; rules can watch it. | change the ball to #e94f37 over 0.4 s · when the ball is black, … | yes |
 
 ### Materials
 
@@ -485,6 +510,73 @@ An inner shadow: the area looks cut in. **Say:** Give the panel an inner shadow,
 | `color` | colour | `#000000` | Colour. | …, in #000000 | yes |
 | `opacity` | 0–1 | `0.45` | Strength. | …, 45% opacity | yes |
 
+### texture
+
+A texture laid over or under something: grain, paper, riso, halftone, scanlines, dust or a picture (docs/textures.md). **Say:** lay paper over the card, 40% · lay grain under the pip · lay riso over everything, multiply, moving · **Status:** yes
+
+| Setting | Type | Default | What it does | How to say it | Status |
+| --- | --- | --- | --- | --- | --- |
+| `kind` | grain \| paper \| riso \| halftone \| scanlines \| dust \| image |  | Which texture. | lay paper … · lay @scan.jpg … | yes |
+| `amount` | 0–1 |  | How strongly it shows (each texture has its own default). | …, 40% | yes |
+| `blend` | blend mode |  | How it mixes with what is under it (each texture has its own default). | …, multiply · …, soft light | yes |
+| `scale` | number | `1` | How big the texture is. | …, coarse · …, fine · …, 3 big | yes |
+| `angle` | degrees |  | For halftone and lines. | …, angled 45 | yes |
+| `tint` | colour |  | Tints the texture. | …, in #1d3557 | yes |
+| `alive` | flag | `false` | The texture boils: a new one each frame (four, in turn). | …, moving | yes |
+| `asset / src` | picture |  | A picture used as the texture, tiled. | lay @scan.jpg under everything | yes |
+| `seed` | number |  | Keeps each texture different and the same every time. |  | compiler |
+| `solid` | flag | `false` | A texture layer across objects paints itself whole; the layer does the blending. |  | compiler |
+| `t0 / dur` | s |  | Keeps a moving texture redrawn. |  | compiler |
+
+### bevel
+
+Raises a shape: its height follows the distance from its edge, through a profile; it casts a soft contact shadow where it sits. **Say:** bevel the pip round, 0.3 mm high, 16 wide · give the badge a dome bevel · **Status:** yes
+
+| Setting | Type | Default | What it does | How to say it | Status |
+| --- | --- | --- | --- | --- | --- |
+| `profile` | round \| flat \| pillow \| chisel \| dome | `round` | The shape of the slope. | bevel the pip pillow | yes |
+| `height_mm` | mm | `0.25` | How high it rises. | …, 0.3 mm high | yes |
+| `width_px` | px | `14` | How far in from the edge the slope runs (a dome rises across the whole shape). | …, 16 wide | yes |
+| `contact` | 0–1 | `0.45` | The contact shadow round it. | …, no contact | yes |
+
+### finish
+
+How a surface answers light, on top of its colour (docs/materials.md): brushed, velvet, pearl, oil-slick, holo, gloss or satin coat. **Say:** finish the card brushed across · finish the title velvet · finish the logo with a gloss coat · **Status:** yes
+
+| Setting | Type | Default | What it does | How to say it | Status |
+| --- | --- | --- | --- | --- | --- |
+| `kind` | brushed \| sheen \| pearl \| oil \| holo \| coat |  | Which finish. | finish the card pearl | yes |
+| `amount` | 0–1 | `1` | How strong it is (a satin coat is 0.45). | …, 60% | yes |
+| `angle` | degrees | `0` | Which way the brushing runs: across 0, down 90. | finish the card brushed down · …, angled 30 | yes |
+| `dir` | round |  | Brushed round the middle (spun). | finish the dial brushed round | yes |
+
+### field
+
+Colour that follows a shape across the whole piece: a value made from the shape (blurred, distance, radial, linear), painted through a colour ramp, moving over time (docs/fields.md). **Say:** fill the card with a glow of the pip, blurred 140, in #1e4fa0, #2fb8b0, #7ee04a, 8 steps, grainy 0.4, a wave out every 1 s · **Status:** yes
+
+| Setting | Type | Default | What it does | How to say it | Status |
+| --- | --- | --- | --- | --- | --- |
+| `kind` | blurred \| scaled \| distance \| radial \| linear | `blurred` | How the value is made: a glow (the shape blurred), echoes (the shape scaled up), bands (keeping the outline), rings, stripes. | with a glow of … · with echoes of … · with bands round … · with rings from … · with stripes across …, angled 45 | yes |
+| `colors` | colours |  | The ramp, from the shape outward, repeating. | … in #1e4fa0, #2fb8b0, #7ee04a | yes |
+| `blur` | px | `120` | How far a glow spreads. | …, blurred 140 | yes |
+| `curve` | number | `0.8` | How the colours spread: above 1 they stay close to the shape, then rush outward. | …, curve 1.8 | yes |
+| `reach` | colours | `2.5` | How many colours from the shape to the far edge. | …, reach 3 | yes |
+| `reach_px` | px |  | For bands: how far out the bands go. | …, 40 apart | yes |
+| `angle` | degrees | `90` | For stripes. | …, angled 45 | yes |
+| `steps` | number | `0` | Cuts the ramp into flat bands (0 is smooth). | …, 8 steps | yes |
+| `grain` | 0–1 | `0` | Breaks band edges up, like print. | …, grainy 0.4 | yes |
+| `inside` | colour |  | The shape keeps one colour. | …, inside #ffd166 | yes |
+| `soft` | px | `0` | Softens the colour edges (and the shape's). | …, softened 12 | yes |
+| `lag` | colours | `0` | The glow follows the shape this many colours behind, so the shape keeps its edge. | …, 1.5 behind | yes |
+| `depth` | number | `0.35` | How far the ramp reaches into the shape. |  | compiler |
+| `every / motion` | s · wave \| flow |  | Moves the colours outward: a wave (push, then rest) or a steady flow. | …, a wave out every 1 s · flowing out every 2 s | yes |
+| `push` | 0–1 | `1` | Part of each round spent moving; the rest is a pause. | …, push 0.5 | yes |
+| `by` | rounds | `1` | How many times the colours go round each period. |  | compiler |
+| `inward` | flag | `false` | Moves inward. | …, inward | yes |
+| `t0 / dur` | s |  | Keeps a moving field redrawn. |  | compiler |
+| `opacity` | 0–1 | `1` | How solid. | …, 80% opacity | yes |
+| `blend` | blend mode | `source-over` | How it mixes. | …, multiply | yes |
+
 ### glow
 
 Light round an area. **Say:** Make the sun glow in #ffd98a, 90 wide · **Status:** yes
@@ -585,6 +677,13 @@ Things that can be let or drawn: `Let there be a <name> called …`.
 | `crosshatch` (`hatch`, `hatching`, `cross hatch`) | Fine diagonal crosshatch, clipped inside a band, zone or the card. |
 | `damask` (`filigree`, `brocade`) | A mirror-symmetric scroll-and-leaf damask tiled on a half-drop grid, clipped inside an area. |
 | `rays` (`sunburst`, `ray`, `sunrays`) | Rays from the centre of a zone (or "from x y"), alternating thick and thin. |
+| `halftone` (`dot grid`, `halftone grid`, `dot field`) | A grid of dots (or squares) whose size follows a rule: "23 by 19, 47.7 apart, at X Y (the centre), sized "min(42, 18 + 2.8*col)"". In a formula: col, row, cols, rows, u and v (0 to 1 across and down), x, y. Add "square" for squares, or "3 high" for bars that size sets the width of (ticks on a ruler). |
+| `dot sphere` (`sphere of dots`, `dotted sphere`, `dot globe`) | A sphere of dots in rings round its pole, the back half hidden; dots shrink toward the pole and away from the light: "475 big (the radius), at X Y, 15 rings, pole at 160 (its direction on the page, in degrees), leaning 44 (how far it tips toward you), dots 3 to 24". A rule for the dot size can use lit (0 to 1, facing the light), z (facing you), lat (0 at the pole, 1 at the far pole) and ring. |
+| `wire knot` (`torus knot`, `knot in wire`) | A surface drawn in wire, its hidden lines removed: a torus knot ("2 by 3" winds 2 times one way and 3 the other), a trefoil knot, a torus or a sphere. "520 big, tube 82, at X Y, turned 40 -25 (tilt and turn, degrees), 240 rings, 36 lines, a rib every 6, lines 1.6 wide, ribs 2.6 wide". |
+| `wire trefoil` (`trefoil knot`, `trefoil in wire`, `pretzel`) | A surface drawn in wire, its hidden lines removed: a torus knot ("2 by 3" winds 2 times one way and 3 the other), a trefoil knot, a torus or a sphere. "520 big, tube 82, at X Y, turned 40 -25 (tilt and turn, degrees), 240 rings, 36 lines, a rib every 6, lines 1.6 wide, ribs 2.6 wide". |
+| `wire torus` (`torus in wire`) | A surface drawn in wire, its hidden lines removed: a torus knot ("2 by 3" winds 2 times one way and 3 the other), a trefoil knot, a torus or a sphere. "520 big, tube 82, at X Y, turned 40 -25 (tilt and turn, degrees), 240 rings, 36 lines, a rib every 6, lines 1.6 wide, ribs 2.6 wide". |
+| `wire sphere` (`sphere in wire`) | A surface drawn in wire, its hidden lines removed: a torus knot ("2 by 3" winds 2 times one way and 3 the other), a trefoil knot, a torus or a sphere. "520 big, tube 82, at X Y, turned 40 -25 (tilt and turn, degrees), 240 rings, 36 lines, a rib every 6, lines 1.6 wide, ribs 2.6 wide". |
+| `burst` (`star burst`, `asterisk`, `spark`) | A small burst of rays, like ✺: "22 big (the radius), at X Y, 20 rays, a ring 6 big in the middle". |
 | `circle` (`circles`, `dot`, `disc`) | A circle. "40 big" is its radius. |
 | `ellipse` (`ellipses`, `oval`) | An ellipse, "W by H". |
 | `rectangle` (`rect`, `square`, `box`, `rectangles`) | A rectangle, "W by H", or a square, "60 big" (its side); optional "corners 10". |
@@ -595,6 +694,8 @@ Things that can be let or drawn: `Let there be a <name> called …`.
 | `hexagon` (`hexagons`) | A hexagon: "60 big". "corners 8" rounds it. |
 | `octagon` (`octagons`) | An octagon: "60 big". |
 | `heart` (`hearts`) | A heart: "60 big". |
+| `spade` (`spades`) | A spade, the card suit: "60 big". |
+| `club` (`clubs`) | A club, the card suit: "60 big". |
 | `arrow` (`arrows`) | A block arrow pointing right, "W by H" (turn it to point elsewhere): "draw an arrow called go, 240 by 90, at 540 800." |
 | `bubble` (`speech bubble`, `bubbles`, `callout`) | A speech bubble, "W by H", with its tail at the bottom left: "draw a bubble called quote, 500 by 260, corners 40, at 540 400." |
 | `spiral` (`spirals`, `curl`, `swirl`) | A spiral: "20 big, 1.5 turns". Drawn as a line. |
@@ -688,6 +789,11 @@ The dictionary. A new effect, state, transform or motion is one entry (`docs/eng
 | `distressed`, `grungy`, `grunge` | effect | Grunge eating in from the edges: in a colour, an amount, "60 deep". | Make the card distressed in #0d1b22, 60 deep. |
 | `chalky`, `worn`, `weathered` | effect | The thing’s own paint breaks up: 0.1 a few specks (a printed title), 0.4 dry chalk. | Make the grid chalky, 0.4. |
 | `vignette`, `vignetted` | effect | Darkens the edges of the thing: an amount from 0 to 1, and a colour. | Give the card a vignette of 0.35, in #1f3a5f. |
+| `bevel`, `bevelled`, `beveled`, `domed`, `pillowed`, `chamfered`, `round bevel`, `flat bevel`, `pillow bevel`, `chisel bevel`, `dome bevel`, `rounded bevel` | effect | Raises the thing with a bevel: round (default), flat, pillow, chisel or dome; 0.3 mm high, 16 wide. | Give the pip a round bevel, 0.3 mm high. |
+| `brushed`, `spun` | effect | Brushed metal or foil: the grain runs one way and the shine stretches across it. across, down, round (spun), angled 30. | Make the card gold, brushed across. |
+| `velvet`, `velvety`, `flocked`, `suede`, `soft-touch` | effect | A soft sheen caught at the edges, like velvet or soft-touch laminate: an amount, "60%". | Make the title velvet. |
+| `pearl`, `pearly`, `pearlescent`, `oil-slick`, `iridescent`, `holographic` | effect | A thin film that shifts colour with the angle: pearl (soft), oil-slick (strong), holographic (rainbow). | Make the card pearl. |
+| `gloss coat`, `satin coat`, `spot uv`, `lacquered`, `varnished`, `glossy` | effect | A clear coat on top: gloss (default) or satin. Spot UV is a gloss coat on part of a thing. | Give the logo a gloss coat. |
 | `colour`, `color` | colour | The thing's colour: any hex colour, colour name or material. | Give the card the colour #10131f. |
 | `gradient`, `radial gradient`, `linear gradient` | colour | A blend of colours across the thing: from … to … (to …), "angled 45"; "radial gradient" spreads from the middle. | Make the card a gradient from #1b1145 to #ffb347, angled 80. |
 | `see-through`, `transparent`, `translucent`, `faint` | colour | How much shows through the thing's colour: "40% see-through". Without a number, half. | Make the panel 85% see-through. |
@@ -752,6 +858,7 @@ Every first word a sentence can start with.
 | `stroke` | A flat outline round an area, outside its edge: "stroke the title in #ffffff, 6 wide." (Without a colour, "stroke the petal, 3 wide" draws a shape as a line, like "hollow".) |
 | `shadow` | A soft drop shadow under an area. Write it before the steps that colour the area, so the area sits on its shadow. Defaults: 10 down, blur 18, black, 45% opacity. Add "inside" for an inner shadow (written after the colour), which makes the area look cut in. |
 | `glow` | A glow of light round an area (outer glow). Write it before the steps that colour the area. Defaults: white, 30 wide, strength 1. |
+| `fill`, `flood` | Fill an area with enamel colour (sits in the last engraving). A gradient: "in a gradient from #a to #b, angled 45" or "in a radial gradient from …". Add "60% opacity" or a blend mode (multiply, screen, overlay…). "fill … with crosshatch" draws a pattern instead. Also: Fills a piece with colour that follows a shape (a field): "fill the card with a glow of the pip, blurred 140, in #1e4fa0, #2fb8b0, #7ee04a, 8 steps, grainy 0.4, a wave out every 1 s". The field: a glow (the shape blurred: soft, round far away), bands (they keep the outline's shape), rings (circles from its middle) or stripes ("angled 45"). The colours repeat in order, from the shape's middle outward; "reach 2.5" is how many colours from the shape to the far edge; "8 steps" cuts them into flat bands; "grainy 0.4" breaks the band edges up like print. Time: "a wave out every 1 s" (a push, then a rest), "flowing out every 2 s" (steady), "inward"; or still, and moved by rules: "whenever the kick plays, send a wave out from the card". "inside #ffd166" keeps the shape one colour. |
 | `inlay` | Engrave and fill with enamel in one go. |
 | `outline` | Engrave a ring around an area and fill it (default niello, 6 wide). |
 | `emboss`, `raise` | Raise an area. Height in mm (default 0.12); "soft 0.7" rounds it. |
@@ -788,22 +895,31 @@ Every first word a sentence can start with.
 | `slam` | Slam an element down onto the stage at a time, like a rubber stamp: "slam the sell-stamp in at 7 s." |
 | `remove` | Take an element off the stage at a time: "remove the title at 4 s, to the left." Or in place: shrinking, fading or sinking. |
 | `float`, `pulse`, `sway`, `bob`, `breathe`, `rock` | Motion that keeps going for the whole video: "float the badge, 14 high, every 3 s." "pulse the button, by 0.06, every 1.2 s." "sway the tag, 5 degrees, every 2 s." A wheel that keeps turning: "turn the wheel, every 4 s." |
+| `send` | "send a wave out from the card at 2 s, over 0.6 s": the card's field moves out by one colour. Otherwise "send … to the back" or "send … behind …" changes stacking. |
 | `glide` | Move an element (or the camera) to a new place over time: "glide the chart to 540 700, turned 3, at 9 s, over 0.6 s." "glide the camera to 700 600, zoom 1.2, at 9 s, over 0.5 s." The motion eases in and out unless you add: linear, ease-in, ease-out, overshoot, bounce or elastic. |
 | `caption`, `say` | A caption that appears word by word: caption "TEXT" at T s, for D s, "keyword" in #colour. |
 | `style` | Caption style: "style the captions in Jost, size 62, #1d1b18, at 1560." |
 | `reveal`, `show` | Reveal a layer over time, as if drawn or written: "reveal the price at 5 s, over 3 s, from the left." |
-| `bring`, `send` | Change stacking: "bring the memo to the front", "send the seal to the back", "send the seal behind the memo". In a video, "bring in the memo at 1 s, from the left" makes an entrance; instead of a side it can arrive popping, rising, zooming or fading. |
+| `bring` | Change stacking: "bring the memo to the front", "send the seal to the back", "send the seal behind the memo". In a video, "bring in the memo at 1 s, from the left" makes an entrance; instead of a side it can arrive popping, rising, zooming or fading. |
 | `mix` | Mix a paint from pigments (Kubelka-Munk, like real paint): parts, "a touch of", "a little"; then a finish. |
 | `let` | Brings a thing into being: "Let there be a flat canvas called poster, 1080 by 1350." "Let there be a circle called sun, 330 big, at 800 330." Several at once, instead of a loop: "Let there be 9 circles called orbit, at 540 560, the first 70 big, each 70 bigger than the last.", "… in a row, 46 apart", "… in a grid 8 by 5, 46 apart, from 70 70", "… in a ring around 540 560, 450 out", "each turned 30 more". Afterwards "the orbits" means all of them, and "the third orbit", "the last orbit" or "every other orbit" picks some. Also names a value: "Let gold be #ffb347." Layout: "Let the margin be 120.", "Let text be in Jost, size 26, aligned left.", "Let a heading be Martian Mono, size 26, tracking 6, brass." Things can be placed when they are made ("…, under the heading, 40 apart", "…, pointing right, in the play"). A table: "Let there be a table called playlist, 1436 by 448, at 800 650, 8 rows, columns at 28, 78, 818 and 1398 right, in Jost, size 24." |
 | `give` | Gives a thing something it has: "give the title a shadow, 10 down, blur 14", "give the card the colour #10131f", "give the card a vignette of 0.35". Also sets one value: "give the title a size of 170", "give the glow a width of 90" (width, blur, strength, colour, opacity). |
 | `move` | Puts a thing somewhere else: "move the badge to 540 300", "move the badge 40 right, 20 down". With a time it travels there (an object in a video): "move the ball to 880 300 over 1.4 s, bouncing" (bouncing, elastic, overshooting, linear, ease-in, ease-out). Or by words: "move the badge under the title, 20 apart", "move the badge in the panel, at the top right, 16 in". |
-| `change` | A change over time, for an object in a video: "change the title to invisible over 0.5 s", "change the badge to 120% size for 0.5 s, then back", "change the tag to turned 20 over 1 s". States: visible, invisible, N% size, N times bigger, turned N. "for N s" holds it and returns; "then back" returns after a moment. Use "move" for place. |
-| `when`, `once`, `after` | An event in a video: the rest of the sentence happens at that moment. Moments: "the video starts", "the video reaches 2 s" (or "after 2 s"), "the video ends", and what an object does: "the ball arrives" (its move ends), "the title appears", "the title leaves". Chain them, so nobody adds up seconds. |
+| `change` | A change over time, for an object in a video: "change the title to invisible over 0.5 s", "change the ball to #e94f37 over 0.4 s", "change the badge to 120% size for 0.5 s, then back", "change the tag to turned 20 over 1 s". States: visible, invisible, N% size, N times bigger, turned N. "for N s" holds it and returns; "then back" returns after a moment. Use "move" for place. |
 | `set` | Set a room setting: exposure, daylight, bulb, bounces, size (pixels). For sound: "set the tempo to 96 bpm." (then times can be beats and bars) and "set the volume of the music to 0.8." |
 | `make` | Applies a known word to a thing. A colour or material: "make the card #10131f", "make the title gold". An effect: glow, shadowed, outlined, frosted, grainy, vignetted. A state: grayscale, blurred 6, 40% see-through, uppercase. A transform: bigger, 780 wide, turned -24, flipped, line up on the left. A motion (video): float, pulse, sway, spin, fade in. Details follow as commas, and several words can share a sentence: "make the title gold, shadowed and uppercase." (Also shapes a zone: "make the window 756 by 1345.") An instrument: "make an instrument called keys from a soft piano, volume 0.8, reverb 0.3." Synths: piano, keys, pad, strings, pluck, bass, sub, lead, bell, marimba, organ, sine, triangle, square, sawtooth. Drums and effects: kick, snare, hat, open-hat, clap, rim, tom, shaker, tick, pop, impact, whoosh, riser. Options: volume, pan (-1 to 1), reverb (0 to 1), octave, brightness, attack, release; soft, bright, dark, short, long. |
 | `play` | Play notes, a drum pattern, one hit or a recorded clip. Notes: play "C4 E4 G4 B4" on the keys at bar 1, each 0.5 beat (chords join with +: "C3+E3+G3"; - is a rest, ~ holds the last note). A pattern: play "x...x...x..x.x.." on the kick from bar 1 to bar 9 (x a hit, X a hard hit, o a soft one; 16 steps fill a bar). One hit: play the impact at 2 s. A clip: play @voice.mp3 as the voice at 0.5 s, volume 0.9. |
 | `fade` | Fade an element in or out over time: "fade in the title at 1 s, over 0.5 s." "fade out the title at 4 s, over 0.4 s." Sound too: "fade the music out at 35 s, over 2 s." "fade in the music at 0 s, over 1 s." "fade the music down to 0.3 at 4 s." |
 | `duck` | Lower one sound while another plays: "duck the music under the voice, by 0.7." (0.7 takes it down to 30%). |
+| `when`, `once`, `after` | A rule: when something becomes true, something happens (docs/when.md). "when" fires once; "whenever" (or "every time") each time; "while" holds the response only while it is true; "until" keeps it going until then; "the third time …" counts. Facts: touches, is near (within N), is inside, is left of / above / below, is in the middle, reaches X Y, passes 960, is black, is visible, moves (up), turns, grows, shrinks, fades, stops, appears, leaves, has lived 2 s, has been … for 2 s, the ball's x is more than 900; joined with and / or / not. Subjects: an object, a group (any dot, every dot, none of the dots), it, the other, the video, an instrument ("the kick plays"). Bonds: "when the x moves 2 px up, move the y 2 px down", "the y follows the x, 0.2 s behind". |
+| `whenever` | A rule: when something becomes true, something happens (docs/when.md). "when" fires once; "whenever" (or "every time") each time; "while" holds the response only while it is true; "until" keeps it going until then; "the third time …" counts. Facts: touches, is near (within N), is inside, is left of / above / below, is in the middle, reaches X Y, passes 960, is black, is visible, moves (up), turns, grows, shrinks, fades, stops, appears, leaves, has lived 2 s, has been … for 2 s, the ball's x is more than 900; joined with and / or / not. Subjects: an object, a group (any dot, every dot, none of the dots), it, the other, the video, an instrument ("the kick plays"). Bonds: "when the x moves 2 px up, move the y 2 px down", "the y follows the x, 0.2 s behind". |
+| `every` | "every time …": see "whenever". |
+| `while` | A rule: when something becomes true, something happens (docs/when.md). "when" fires once; "whenever" (or "every time") each time; "while" holds the response only while it is true; "until" keeps it going until then; "the third time …" counts. Facts: touches, is near (within N), is inside, is left of / above / below, is in the middle, reaches X Y, passes 960, is black, is visible, moves (up), turns, grows, shrinks, fades, stops, appears, leaves, has lived 2 s, has been … for 2 s, the ball's x is more than 900; joined with and / or / not. Subjects: an object, a group (any dot, every dot, none of the dots), it, the other, the video, an instrument ("the kick plays"). Bonds: "when the x moves 2 px up, move the y 2 px down", "the y follows the x, 0.2 s behind". |
+| `until` | A rule: when something becomes true, something happens (docs/when.md). "when" fires once; "whenever" (or "every time") each time; "while" holds the response only while it is true; "until" keeps it going until then; "the third time …" counts. Facts: touches, is near (within N), is inside, is left of / above / below, is in the middle, reaches X Y, passes 960, is black, is visible, moves (up), turns, grows, shrinks, fades, stops, appears, leaves, has lived 2 s, has been … for 2 s, the ball's x is more than 900; joined with and / or / not. Subjects: an object, a group (any dot, every dot, none of the dots), it, the other, the video, an instrument ("the kick plays"). Bonds: "when the x moves 2 px up, move the y 2 px down", "the y follows the x, 0.2 s behind". |
+| `the` | "the third time <fact>, <response>" counts; "the y follows the x (0.2 s behind)", "the y mirrors the x", "the shadow's size follows the ball's y" are bonds. |
+| `lay`, `texture` | Place a piece: a sofa, armchair, coffee table, rug, art or pendant. Say where with "against the … wall", "in front of …", "facing …", "over …", "under …" or "at e n". On a stage, a card file goes on as one element: "place a card called ticket from @ticket.gt at 540 900, scale 0.6." Objects: "place a rose at 620 900." Also, a texture: Lays a texture over or under something: "lay paper over the card, 40%." "lay grain under the pip." "lay riso over everything, multiply, moving." "lay @scan.jpg under everything." Textures: grain, paper, riso, halftone (dots), scanlines, dust (scratches), or a picture. Options: an amount (40% or 0.4), a blend (multiply, screen, overlay, soft light), coarse / fine or "3 big" for the scale, "angled 45" for halftone and lines, "in #1d3557" to tint it, and "moving" for grain that boils each frame. Over or under a layer puts it in that object's stack; over or under an object, or everything, makes a texture layer across the frame. |
+| `finish` | How a surface answers light, on top of its colour: brushed (across, down, round, angled 30), velvet (flocked, suede, soft-touch), pearl, oil-slick, holo, and a gloss or satin coat (spot UV). An amount: "velvet, 60%". |
+| `bevel` | Raises a shape with a bevel: its height follows the distance from its edge. Profiles: round (default), flat, pillow, chisel, dome (the whole shape rises to a crown). Details: 0.3 mm high, 16 wide; it casts a soft contact shadow where it sits ("no contact" leaves it off). |
 
 ## Engines
 

@@ -1,0 +1,49 @@
+-- HALFTONE · process proof. A plate from the Surface Atlas series, 1640 by 2050.
+Let there be a flat canvas called halftone, 1640 by 2050.
+Let ink be #141414.
+Make the card #ffffff.
+
+-- the frame and the header
+Let there be a rectangle called frame, 1205 by 1405, at 818 1023, hollow, 3 wide.
+draw a burst called mark, 26 big, at 275 378, 22 rays.
+write "PROCESS PROOF" called head in IBM Plex Mono 600, at 330 393, size 40, aligned left.
+write "REF. 01 / A" called ref in IBM Plex Mono 600, at 1390 393, size 40, aligned right.
+Let there be a line called head-rule, from 247 425 to 1390 425, 3 wide.
+
+-- the proof: white dots on a black panel, growing to the right and fading toward the bottom
+Let there be a rectangle called panel, 1143 by 951, at 818 941.
+draw a halftone called dots, 23 by 19, 47.7 apart, 48 apart, at 818 941, sized "min(42, 18 + 2.8*col) * (1 - 0.072*max(0, row - 10))".
+
+-- twelve steps of grey
+Let there be 12 rectangles called step, 93 by 38, in a row, 95.3 apart, from 294 1459.
+
+-- the title block
+Let there be a line called foot-rule, from 247 1520 to 1390 1520, 5 wide.
+write "HALFTONE" called title in IBM Plex Mono 600, at 247 1622, size 100, aligned left.
+write "P–249" called code in IBM Plex Mono 600, at 1253 1610, size 50, aligned right.
+write "DOT COVERAGE" called sub in IBM Plex Mono 600, at 247 1682, size 40, aligned left.
+draw a halftone called leader, 25 by 1, 15 apart, at 763 1668, sized 4.
+write "ANGLE / 45°" called angle in IBM Plex Mono 600, at 1253 1682, size 40, aligned right.
+
+-- a registration target
+Let there be a circle called target, 36 big, at 1338 1597, hollow, 4 wide.
+Let there be a line called target-cross, from 1294 1597 to 1382 1597, then from 1338 1553 to 1338 1641, 3 wide.
+Let there be a circle called target-dot, 11 big, at 1338 1597.
+
+Make the frame and the mark and the head and the ref and the head-rule ink.
+Make the panel ink.
+Make the dots #ffffff.
+Make the foot-rule and the title and the code and the sub and the leader and the angle ink.
+Make the target and the target-cross and the target-dot ink.
+Make the step-1 #e9e9e9.
+Make the step-2 #d6d6d6.
+Make the step-3 #c4c4c4.
+Make the step-4 #b0b0b0.
+Make the step-5 #9c9c9c.
+Make the step-6 #878787.
+Make the step-7 #727272.
+Make the step-8 #5e5e5e.
+Make the step-9 #4a4a4a.
+Make the step-10 #363636.
+Make the step-11 #242424.
+Make the step-12 #141414.

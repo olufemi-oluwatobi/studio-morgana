@@ -1,0 +1,8 @@
+-- Objects brought in with transitions (docs/shots.md): an ink bleed and a burn through, each in its place in the stack.
+Let there be a video called bring-ins, 1280 by 720, on #e9e4da, 4 s long.
+make a card called alpha from cardstock, 300 by 400, at the centre left, 160 in.
+enamel the alpha in #16233f.
+make a card called bravo from cardstock, 300 by 400, at the centre right, 160 in.
+plate the bravo with gold.
+bring in the alpha at 0.5 s with an ink bleed, 1.5 s.
+bring in the bravo at 1 s with a burn through, 1.5 s.

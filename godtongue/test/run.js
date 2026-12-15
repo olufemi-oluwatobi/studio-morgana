@@ -1,5 +1,6 @@
 // godtongue tests: good cards compile, broken cards fail with a clear message on the right line.
 import fs from 'node:fs';
+import { bbox } from '../packs/shapes.js';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -189,7 +190,7 @@ ok('reports every problem in one run', many.diagnostics.filter(d => d.level === 
       ok('let there be a flat canvas', fr.doc.kind === 'canvas' && fr.doc.canvas.flat === true && fr.doc.name === 'pattern');
       ok('plurals: numbered things and one name for all', !!L['orbit-9'] && !L['orbit-10'] && L.orbit.shapes.length === 9 && L.ray.shapes.length === 12);
       ok('plurals: each bigger than the last', Math.abs(Math.max(...L['orbit-3'].shapes[0].pts.map(q => q[0])) - 750) < .5);
-      ok('plurals: a ring goes round its centre', Math.abs(Math.max(...L['ray-4'].shapes[0].pts.map(q => q[0])) - (540 + 450 + 75)) < 1);
+      ok('plurals: a ring goes round its centre', Math.abs(Math.max(...L['ray-4'].shapes[0].pts.map(q => q[0])) - (540 + 450 + 56.25)) < 1);   // a shape's point is the middle of what is drawn
       ok('let names a value that make understands', st.find(x => x.area.terms[0].ref === 'title').material && fr.doc.materials[st.find(x => x.area.terms[0].ref === 'title').material].hex === '#1f3a5f');
       ok('the order of sentences does not matter: things stack as they were let', refs.join() === 'enamel:card,enamel:orbit,enamel:ray,enamel:ray-3,enamel:core,enamel:title,enamel:sub,vignette:card', refs.join());
       ok('"the third ray" is one of the rays', refs.includes('enamel:ray-3'));
@@ -287,6 +288,73 @@ ok('reports every problem in one run', many.diagnostics.filter(d => d.level === 
       const c0 = cl.doc?.sound?.clips?.[0];
       ok('sound: a voice clip, ducking, levels', cl.ok && c0.name === 'voice' && c0.role === 'voice' && c0.t === .5 && cl.doc.sound.duck[0].amount === .7 && cl.doc.sound.levels.music === .8, JSON.stringify(cl.diagnostics));
       const sc = toScene(cl.doc); ok('sound: clips are packed into the page', /^data:audio\/wav;base64,/.test(sc.sound.clips[0].src)); }
+    // forms: patterns by rule
+    const FC = 'Let there be a flat canvas called x, 600 by 600.\n';
+    const ht = compile(FC + 'draw a halftone called h, 5 by 4, 40 apart, at 300 300, sized "4 + 2*col - row".', { baseDir: ex });
+    const hp = ht.doc?.layers?.h?.points || [];
+    ok('forms: a halftone follows its rule', ht.ok && hp.length === 20 && hp[0][2] === 2 && hp[4][2] === 6 && hp[19][2] === 4.5 && hp[0][0] === 220, JSON.stringify(ht.diagnostics));
+    const bf = compile(FC + 'draw a halftone called h, 3 by 3, sized "2 * colour".', { baseDir: ex });
+    ok('forms: a bad formula names the unknown word', !bf.ok && /colour/.test(bf.diagnostics[0].msg));
+    const ds = compile(FC + 'draw a dot sphere called g, 200 big, at 300 300, 8 rings, pole at 160, leaning 40.', { baseDir: ex });
+    ok('forms: a dot sphere shows only its front', ds.ok && ds.doc.layers.g.points.length > 80 && ds.doc.layers.g.points.every(([x, y]) => Math.hypot(x - 300, y - 300) <= 201));
+    const wk = compile(FC + 'draw a torus knot called k, 2 by 3, 200 big, tube 40, at 300 300, 60 rings, 12 lines.\ndraw a trefoil knot called t, 200 big.', { baseDir: ex });
+    ok('forms: wire knots draw with their hidden lines masked', wk.ok && /mask id="wire-k-m"/.test(wk.doc.layers.k.svg) && (wk.doc.layers.k.svg.match(/fill="#000"/g) || []).length === 720 && !!wk.doc.layers.t);
+    // events (docs/when.md): rules, groups, counts, holds, bonds, colour over time
+    const EV = 'Let there be a flat video called v, 800 by 400, 6 s long.\nset the tempo to 120 bpm.\nplay "x..." on the kick from bar 1 to bar 2.\n' +
+      [1, 2, 3].map(i => `make a sticker called dot-${i} from ink, 40 by 40, at 60 ${i * 100}.\ndraw a circle called dot-${i}-c, 20 big, at 20 20.\nenamel the dot-${i}-c in #111111.`).join('\n') +
+      '\nmake a sticker called wall from ink, 20 by 400, at 790 200.\nmake a sticker called title from ink, 200 by 60, at 400 40.\nmake a sticker called twin from ink, 40 by 40, at 400 360.\n';
+    const ev = compile(EV + 'when the dot-1 touches the wall, change it to #e94f37 over 0.2 s.\nwhenever any dot touches the wall, play the tick.\nthe third time a dot touches the wall, show the title.\nwhile the dot-2 is in the middle, the title pulses.\nwhen the dot-1 has been still for 1 s, hide the title.\nwhen the dot-1 moves 2 px right, move the twin 2 px left.\nthe twin follows the dot-3, 0.2 s behind.\nwhen every dot is right of 600 and the title is visible, change the wall to black over 0.3 s.\nevery time the kick plays, pulse the twin, by 0.05.', { baseDir: ex });
+    const R = ev.doc?.rules || [];
+    ok('events: rules compile with their modes', ev.ok && R.map(r => r.mode).join() === 'once,every,every,while,once,once,every', JSON.stringify(ev.diagnostics));
+    ok('events: a group gives one binding per member; "it" is compiled per member', ev.ok && R[1].binds.length === 3 && R[0].binds[0].it === 'dot-1' && new Set(R[1].binds.map(b => b.slot)).size === 1 && ev.doc.elements['dot-1'].colors?.[0]?.to === '#e94f37');
+    ok('events: counts, holds and joined facts', ev.ok && R[2].count === 3 && R[4].hold === 1 && R[5].cond.all?.length === 2 && R[5].cond.all[0].subj.group.length === 3);
+    ok('events: responses wait at a slot after the video', ev.ok && ev.doc.elements.title.fades.every(f => f.t0 >= 100000) && ev.doc.ruleSpan === 1000);
+    ok('events: bonds from "when … moves" and "follows"', ev.ok && JSON.stringify(ev.doc.elements.twin.links.map(l => [l.src, l.from, l.to, l.k, l.lag || 0])) === JSON.stringify([['dot-1', 'x', 'x', -1, 0], ['dot-3', 'x', 'x', 1, 0.2], ['dot-3', 'y', 'y', 1, 0.2]]));
+    const eo = compile(EV + 'When the video reaches 2 s, fade in the title.', { baseDir: ex });
+    ok('events: a time is still settled before the director', eo.ok && !eo.doc.rules && eo.doc.elements.title.fades[0].t0 === 2);
+    const eb = compile(EV + 'when the dot-1 frobnicates, fade in the title.', { baseDir: ex });
+    ok('events: an unknown fact says which facts exist', !eb.ok && /touches/.test(eb.diagnostics[0].hint || ''));
+    // suits and fields
+    const su = compile('Let there be a flat video called v, 600 by 600, 4 s long.\nmake a card called c from cardstock, 500 by 500, at 300 300.\ndraw a spade called s, 100 big, at 250 250.\ndraw a club called k, 60 big, at 100 100.\nfill the c with a glow of the s, blurred 40, in #111111, #eeeeee, flowing out every 2 s, inside #ff0000.\nwhenever the video reaches 1 s, send a wave out from the c.\nsend 2 waves out from the c at 3 s, over 0.4 s.', { baseDir: ex });
+    const au = su.doc?.sides?.c?.steps?.find(x => x.op === 'field');
+    ok('suits and fields: a spade, a club, a field, waves sent', su.ok && !!su.doc.layers.s && !!su.doc.layers.k && au?.params.blur === 40 && au.params.every === 2 && au.params.motion === 'flow' && au.params.inside === '#ff0000' && su.doc.elements.c.rings.filter(r => r.t0 < 100).length === 2, JSON.stringify(su.diagnostics));
+    // the point system: named points of a frame, nudges, shares of the frame; "at X Y" is the middle of what is drawn
+    const PT = compile('Let there be a flat canvas called p, 1200 by 800.\nLet the margin be 60.\nLet there be a spade called s, 80 big, at the perfect centre.\nLet there be a circle called b, 30 big, at the centre left.\nLet there be a circle called c, 30 big, at the centre right, 10 to the left.\nLet there be a circle called d, 30 big, at the far right.\nLet there be a circle called f, 30 big, at a third from the top.\nLet there be a circle called g, 30 big, at the bottom, 20 up.\nLet there be a club called h, 60 big, at 300 300.', { baseDir: ex });
+    const bx = (n) => bbox(PT.doc.layers[n].shapes).map(v => Math.round(v)), mid = (n) => { const b = bx(n); return [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]; };
+    ok('points: centre, sides, far, thirds, nudges', PT.ok && mid('s').join() === '600,400' && bx('b')[0] === 60 && bx('c')[2] === 1130 && bx('d')[2] === 1200 && mid('f')[1] === 267 && bx('g')[3] === 720, JSON.stringify(PT.diagnostics));
+    ok('points: a shape\'s point is the middle of what is drawn', mid('h').join() === '300,300');
+    const PM = compile('Let there be a flat video called m, 1200 by 800, 4 s long.\nLet the margin be 60.\nmake a sticker called ball from ink, 60 by 60, at the centre left.\nmove the ball to the far right, at 0.5 s, over 2 s.\nwhen the ball reaches the perfect centre, play the tick.', { baseDir: ex });
+    ok('points: objects, timed moves and rules use the same points', PM.ok && PM.doc.elements.ball.at.join() === '90,400' && PM.doc.elements.ball.moves[0].to.join() === '1170,400' && PM.doc.rules[0].cond.other.x === 600, JSON.stringify(PM.diagnostics));
+    const FV = compile('Let there be a flat video called v, 600 by 800, 2 s long, fps 30, drawn at 10 fps.\nmake a card called c from cardstock, 500 by 700, at the centre.\ndraw a heart called h, 120 big, at the centre of the c.\nfill the c with echoes of the h, in #111111, #eeeeee, #ff0000, reach 3, 6 steps, grainy 0.4, curve 1.2, 0.5 behind, softened 8, flowing out every 1 s.', { baseDir: ex });
+    const fp = FV.doc?.sides?.c?.steps?.find(x => x.op === 'field')?.params;
+    ok('fields: kind, ramp, steps, grain, curve, lag, softness, time; held frames', FV.ok && FV.doc.video.hold === 10 && fp?.kind === 'scaled' && fp.steps === 6 && fp.reach === 3 && fp.grain === .4 && fp.curve === 1.2 && fp.lag === .5 && fp.soft === 8 && fp.motion === 'flow' && fp.every === 1, JSON.stringify(FV.diagnostics));
+    // textures: over and under layers, objects and everything
+    const TX = compile('Let there be a flat video called v, 800 by 600, 2 s long.\nmake a card called c from cardstock, 300 by 400, at the perfect centre.\ndraw a heart called c-pip, 80 big, at the centre of the c.\nenamel the c in #f6b49a.\nenamel the c-pip in #c8283c.\nlay halftone under the c-pip, 30%.\nlay scanlines over the c-pip.\nlay paper over the c, 40%.\nlay riso over everything, moving.\nlay grain under the c, screen.\nmake a sticker called late from ink, 50 by 50, at 100 100.', { baseDir: ex });
+    const cs = (TX.doc?.sides?.c?.steps || []).map(x => x.op + ':' + x.area.terms[0].ref + (x.params?.kind ? ':' + x.params.kind : ''));
+    const TE = TX.doc?.elements || {};
+    ok('textures: under and over a layer, over an object, in stack order', TX.ok && cs.join() === 'enamel:c,texture:c:halftone,enamel:c-pip,texture:c-pip:scanlines,texture:c:paper', JSON.stringify([cs, TX.diagnostics]));
+    ok('textures: across objects, a layer above everything and one just beneath an object', TX.ok && TE['texture-1']?.blend === 'multiply' && TE['texture-1'].order > TE.late.order && TE['texture-2']?.blend === 'screen' && TE['texture-2'].order < TE.c.order && TX.doc.sides['texture-1'].steps[0].params.alive);
+    const TR = compile('Let there be a room called r, 400 by 300.', { baseDir: ex });
+    ok('textures: "lay" still lays rugs in a room', !TR.diagnostics.some(d => /texture/.test(d.msg)));
+    // materials, bevels, light (packs/finishes.js)
+    const MF = compile('Let there be a video called v, 800 by 600, 2 s long.\nLet the light be golden hour.\nmake a card called c from cardstock, 300 by 400, at the perfect centre.\ndraw a spade called c-pip, 80 big, at the centre of the c.\nplate the c with gold.\nfinish the c brushed down.\nfinish the c-pip with a satin coat.\nbevel the c-pip pillow, 0.3 mm high, 20 wide.\nmake a card called d from cardstock, 200 by 200, at the top left, 40 in.\nMake the d velvet.\nGive the d a dome bevel, 0.4 mm high.', { baseDir: ex });
+    const mc = (MF.doc?.sides?.c?.steps || []).map(x => x.op + (x.params?.kind ? ':' + x.params.kind : '') + (x.params?.profile ? ':' + x.params.profile : ''));
+    const md = (MF.doc?.sides?.d?.steps || []).map(x => x.op + (x.params?.kind ? ':' + x.params.kind : '') + (x.params?.profile ? ':' + x.params.profile : ''));
+    ok('finishes: brushed, coats and bevels as steps; the light by name', MF.ok && MF.doc.light === 'golden hour' && mc.join() === 'plate,finish:brushed,finish:coat,bevel:pillow' && MF.doc.sides.c.steps[1].params.angle === 90 && MF.doc.sides.c.steps[2].params.amount === .45, JSON.stringify([mc, MF.diagnostics]));
+    ok('finishes: "make … velvet" and "give … a dome bevel" sit on the colour', MF.ok && md.join() === 'bevel:dome,finish:sheen', JSON.stringify(md));
+    // shots and transitions (packs/shots.js)
+    const SH = compile('Let there be a video called v, 800 by 600, 6 s long.\nLet there be a shot called a, 2 s long.\nLet there be a card called x, of cardstock, 100 by 100, at 400 300.\nCut to the next shot with a clock wipe, 0.6 s.\nLet there be a shot called b, 3 s long.\nLet there be a card called y, of cardstock, 100 by 100, at 400 300.\nBring in the y at 0.5 s with an ink bleed, 1 s.', { baseDir: ex });
+    const s2 = SH.doc?.shots?.[1];
+    ok('shots: run in order, own what is made in them, and time from their start', SH.ok && SH.doc.shots.length === 2 && s2.t0 === 2 && s2.in?.name === 'ClockWipe' && s2.in.dur === .6 && SH.doc.elements.x.shot === 0 && SH.doc.elements.y.shot === 1, JSON.stringify(SH.diagnostics));
+    ok('shots: an object brought in with a transition', SH.ok && SH.doc.elements.y.enter?.style === 'transition' && SH.doc.elements.y.enter.name === 'InkBleed' && SH.doc.elements.y.enter.t0 === 2.5 && SH.doc.elements.y.enter.dur === 1);
+    // timing (packs/motion.js)
+    const TM = compile('Let there be a video called v, 800 by 600, 4 s long.\nLet there be a card called ann, of cardstock, 80 by 80, at 100 100.\nLet there be a card called bob, of cardstock, 80 by 80, at 100 300.\nMove the ann to 700 100 at 0.2 s, over 1 s, sharply.\nMove the bob to 700 300 at 0.2 s, springy.\nBring in the ann and the bob at 1 s, popping, each 0.25 s after the last.\nmake a card called board from cardstock, 600 by 300, at the perfect centre.\nwrite "HELLO" called hi in Jost, size 60, at 300 150.\nenamel the hi in #111111.\nreveal the hi letter by letter at 2 s, over 1 s.', { baseDir: ex });
+    ok('timing: easings and springs by feel; a spring takes its own time', TM.ok && TM.doc.elements.ann.moves[0].ease === 'easeInOutExpo' && TM.doc.elements.bob.moves[0].ease === 'spring-swing' && TM.doc.elements.bob.moves[0].dur == null, JSON.stringify(TM.diagnostics));
+    ok('timing: a stagger gives each member its own start; reveals in the shape\'s order', TM.ok && TM.doc.elements.ann.enter.t0 === 1 && TM.doc.elements.bob.enter.t0 === 1.25 && TM.doc.timeline.reveals.hi?.by === 'letter');
+    // effects (packs/effects.js)
+    const FXC = compile('Let there be a video called v, 800 by 600, 4 s long.\nLet there be a card called sun, of cardstock, 100 by 100, at 400 300.\nGive everything a bloom, 40%.\nMake the sun blurred by its motion.\nSend a shockwave out from the sun at 1 s.\nGive everything a colour grade, contrast 1.2, warmer.', { baseDir: ex });
+    const fk = (FXC.doc?.effects || []).map(f => f.kind + (f.target ? ':' + f.target : ''));
+    ok('effects: on everything or an object, timed, from a thing', FXC.ok && fk.join() === 'bloom,motion:sun,shockwave,grade' && FXC.doc.effects[0].amount === .4 && FXC.doc.effects[2].from === 'sun' && FXC.doc.effects[2].t0 === 1 && FXC.doc.effects[3].contrast === 1.2, JSON.stringify([fk, FXC.diagnostics]));
     const ns = compile('Let there be a flat video called v, 400 by 400, 4 s long.\nset the tempo to 96 bpm.', { baseDir: ex });
     ok('sound: a tempo alone adds no soundtrack', ns.ok && !ns.doc.sound); }
   const L = compile(fs.readFileSync(path.join(rx, 'lagos-lounge.gt'), 'utf8'), { baseDir: rx });

@@ -18,6 +18,7 @@
 // A piece that starts with "Let there be …" arranges itself: what a thing was made (its colour, shadow, glow, outline)
 // belongs to the thing, things stack in the order they were let, and the order of the sentences does not matter.
 // A piece that starts with "create …" paints in sentence order, as before.
+import { easeFrom } from './motion.js';
 import { readMods, readName, readMaterial, isWord, dropArticles, num } from '../core/phrases.js';
 import { textBox, textWidth } from './text.js';
 import { element as groupOf } from './shapes.js';
@@ -35,7 +36,8 @@ const split = (toks, seps) => { const out = [[]]; for (const t of toks) { if (t.
 
 // the order a thing's looks are painted in, bottom to top
 const PRE = ['shadow', 'glow', 'frosted'], POST = ['adjust'], TOP = ['outline', 'inshadow'], FINISH = ['wear', 'mottle', 'vignette', 'grain', 'speck', 'distress'];
-const SLOTS = [...PRE, 'fill', ...POST, ...TOP, ...FINISH];
+const SURFACE = ['bevel', 'brushed', 'sheen', 'film', 'coat'];   // packs/finishes.js: after the colour, which they sit on
+const SLOTS = [...PRE, 'fill', ...SURFACE, ...POST, ...TOP, ...FINISH];
 
 // ── things: what a sentence is about ─────────────────────────────────────────────────────────────────────────────
 export function thing(ctx, raw) {
@@ -139,6 +141,7 @@ function arrange(ctx) {
       if (sl.fill) emit(ref, { ...sl.fill, mods: [...(sl.fill.mods || []), ...lk.fillMods] }, out);
       else if (lk.fillMods.length) ctx.warn(`"${ref}" has no colour yet, so its opacity or blend has nothing to act on`, `e.g. "make the ${ref} #ffffff."`);
       out.push(...mine);
+      for (const k of SURFACE) if (sl[k]) emit(ref, sl[k], out);   // bevels and finishes sit on the colour
       for (const k of [...POST, ...TOP]) if (sl[k]) emit(ref, sl[k], out);
       for (const k of FINISH) if (sl[k]) emit(ref, sl[k], ref === 'card' ? tail : out);   // the page's grain and vignette go over everything
     }
@@ -172,6 +175,16 @@ function dictionary(reg) {
   W(['distressed', 'grungy', 'grunge'], 'effect', 'Grunge eating in from the edges: in a colour, an amount, "60 deep".', 'Make the card distressed in #0d1b22, 60 deep.', effect('distress', 'distress'), { slot: 'distress' });
   W(['chalky', 'worn', 'weathered'], 'effect', 'The thing’s own paint breaks up: 0.1 a few specks (a printed title), 0.4 dry chalk.', 'Make the grid chalky, 0.4.', effect('wear', 'wear'), { slot: 'wear' });
   W(['vignette', 'vignetted'], 'effect', 'Darkens the edges of the thing: an amount from 0 to 1, and a colour.', 'Give the card a vignette of 0.35, in #1f3a5f.', effect('vignette', 'vignette'), { slot: 'vignette' });
+
+  // surfaces (packs/finishes.js): how the thing answers light, on top of its colour
+  const finish = (slot, word) => (ctx, a) => a.slot(slot, { verb: 'finish', head: [word || a.word, ...a.rest.map(t => t.v ?? '')].join(' ').trim(), mods: [...a.lead.map(t => t.v), ...a.mods.map(txt)].filter(Boolean) });
+  W(['bevel', 'bevelled', 'beveled', 'domed', 'pillowed', 'chamfered', 'round bevel', 'flat bevel', 'pillow bevel', 'chisel bevel', 'dome bevel', 'rounded bevel'], 'effect', 'Raises the thing with a bevel: round (default), flat, pillow, chisel or dome; 0.3 mm high, 16 wide.', 'Give the pip a round bevel, 0.3 mm high.',
+    (ctx, a) => { const pf = { domed: 'dome', pillowed: 'pillow', chamfered: 'flat' }[a.word] || (a.word.endsWith(' bevel') ? a.word.split(' ')[0].replace('rounded', 'round') : null); let r = a.rest; while (isWord(r[0], 'of', 'a', 'an', 'the')) r = r.slice(1);
+      a.slot('bevel', { verb: 'bevel', head: [pf, ...[...a.lead, ...r].map(t => t.v ?? '')].filter(x => x && x !== 'bevel').join(' '), mods: a.mods.map(txt) }); }, { slot: 'bevel' });
+  W(['brushed', 'spun'], 'effect', 'Brushed metal or foil: the grain runs one way and the shine stretches across it. across, down, round (spun), angled 30.', 'Make the card gold, brushed across.', finish('brushed'), { slot: 'brushed' });
+  W(['velvet', 'velvety', 'flocked', 'suede', 'soft-touch'], 'effect', 'A soft sheen caught at the edges, like velvet or soft-touch laminate: an amount, "60%".', 'Make the title velvet.', finish('sheen'), { slot: 'sheen' });
+  W(['pearl', 'pearly', 'pearlescent', 'oil-slick', 'iridescent', 'holographic'], 'effect', 'A thin film that shifts colour with the angle: pearl (soft), oil-slick (strong), holographic (rainbow).', 'Make the card pearl.', finish('film'), { slot: 'film' });
+  W(['gloss coat', 'satin coat', 'spot uv', 'lacquered', 'varnished', 'glossy'], 'effect', 'A clear coat on top: gloss (default) or satin. Spot UV is a gloss coat on part of a thing.', 'Give the logo a gloss coat.', finish('coat'), { slot: 'coat' });
 
   // colour: flat, gradient, and how it sits
   const fill = (ctx, a, c) => {
@@ -483,7 +496,7 @@ export default function english(reg) {
   });
 
   // move: to a place, or by a distance; with a time it travels
-  const EASE = { bouncing: 'bounce', bounce: 'bounce', bouncy: 'bounce', elastic: 'elastic', springy: 'elastic', overshooting: 'overshoot', overshoot: 'overshoot', linear: 'linear', steadily: 'linear', 'ease-in': 'ease-in', 'ease-out': 'ease-out', 'slowing': 'ease-out', 'speeding': 'ease-in' };
+  const EASE = { bouncing: 'bounce', bounce: 'bounce', bouncy: 'bounce', elastic: 'elastic', overshooting: 'overshoot', overshoot: 'overshoot', linear: 'linear', steadily: 'linear', 'ease-in': 'ease-in', 'ease-out': 'ease-out', 'slowing': 'ease-out', 'speeding': 'ease-in' };
   reg.verb({
     words: ['move'],
     help: 'Puts a thing somewhere else: "move the badge to 540 300", "move the badge 40 right, 20 down". With a time it travels there (an object in a video): "move the ball to 880 300 over 1.4 s, bouncing" (bouncing, elastic, overshooting, linear, ease-in, ease-out).',
@@ -500,12 +513,15 @@ export default function english(reg) {
       }
       if (!rel && after(rest, 'by', 2)) { [dx, dy] = after(rest, 'by', 2).map(ctx.px); rel = true; }
       if (!to && !rel) ctx.err('move it where?', 'e.g. "move the badge to 540 300." or "move the badge 40 right."');
-      const at = after(rest, 'at') ?? ctx.when, over = after(rest, 'over'), timed = at != null || over != null, ease = words.map(w => EASE[w]).find(Boolean);
+      const at = after(rest, 'at') ?? ctx.when, over = after(rest, 'over'), timed = at != null || over != null, ease = words.map(w => EASE[w]).find(Boolean) || easeFrom(words);
       for (const t of th) {
         if (t.el) {
           const cur = [...(t.el.moves || [])].sort((a, b) => a.t0 - b.t0).filter(k => k.to).at(-1)?.to || t.el.at;
           const goal = to || [cur[0] + dx, cur[1] + dy];
-          if (timed) (t.el.moves ||= []).push({ t0: at ?? 0, dur: over ?? .6, ...(ease ? { ease } : {}), to: goal }); else t.el.at = goal;
+          // inside a rule the move is measured from wherever the object is when the rule fires
+          const dur = over ?? (ease?.startsWith('spring-') ? null : .6);   // a spring takes the time it needs (web/timing.js)
+          if (timed && ctx.live && !to) (t.el.moves ||= []).push({ t0: at ?? 0, dur, ...(ease ? { ease } : {}), by: [dx, dy] });
+          else if (timed) (t.el.moves ||= []).push({ t0: at ?? 0, dur, ...(ease ? { ease } : {}), to: goal }); else t.el.at = goal;
         } else if (timed) ctx.err(`only an object on a stage can travel over time`, `"${t.name}" is drawn on a surface; without a time it moves at once`);
         else if (t.L?.kind === 'text' || t.L?.at) { const L = t.L, c = L.box ? [(L.box[0] + L.box[2]) / 2, (L.box[1] + L.box[3]) / 2] : L.at; const ddx = to ? to[0] - c[0] : dx, ddy = to ? to[1] - c[1] : dy; L.at = [r2(L.at[0] + ddx), r2(L.at[1] + ddy)]; if (L.kind === 'text') L.box = textBox(L); }
         else if (t.L?.shapes) say(ctx, t.side, to ? `shift the ${t.name} to ${to[0]} ${to[1]}.` : `shift the ${t.name} by ${dx} ${dy}.`);
@@ -518,7 +534,7 @@ export default function english(reg) {
   // change: something about an object becomes different at a time, and can go back
   reg.verb({
     words: ['change'],
-    help: 'A change over time, for an object in a video: "change the title to invisible over 0.5 s", "change the badge to 120% size for 0.5 s, then back", "change the tag to turned 20 over 1 s". States: visible, invisible, N% size, N times bigger, turned N. "for N s" holds it and returns; "then back" returns after a moment. Use "move" for place.',
+    help: 'A change over time, for an object in a video: "change the title to invisible over 0.5 s", "change the ball to #e94f37 over 0.4 s", "change the badge to 120% size for 0.5 s, then back", "change the tag to turned 20 over 1 s". States: visible, invisible, N% size, N times bigger, turned N. "for N s" holds it and returns; "then back" returns after a moment. Use "move" for place.',
     examples: ['change the title from invisible to visible over 0.5 s.', 'change the badge to 120% size for 0.5 s, then back.'],
     run(ctx, toks) {
       const { things: th, i } = things(ctx, toks, 'change'), rest = toks.slice(i);
@@ -533,17 +549,22 @@ export default function english(reg) {
         if (is('size', 'bigger', 'larger', 'big') && n) return { scale: n.unit === 'pct' ? (is('bigger', 'larger') ? 1 + n.v / 100 : n.v / 100) : n.v };
         if (is('smaller') && n) return { scale: n.unit === 'pct' ? 1 - n.v / 100 : 1 / n.v };
         if (is('normal', 'usual', 'original')) return { scale: 1, turn: 0 };
-        if (c.some(x => x.t === 'color') || is('gradient')) ctx.err('colours cannot change over time yet', 'only whole objects change for now: visible, invisible, N% size, turned N');
+        const col = c.find(x => x.t === 'color')?.v || w.map(x => ctx.reg.colors.get(x)).find(Boolean);
+        if (col) return { color: col };
+        if (is('gradient')) ctx.err('gradients cannot change over time yet', 'change to one colour: "change the ball to #e94f37 over 0.5 s"');
         return null;
       };
       const stop = (c) => { const k = c.findIndex((x, j) => j > 0 && (x.t === ',' || isWord(x, 'over', 'for', 'at', 'then', 'to', 'from'))); return k < 0 ? c : c.slice(0, k); };
       const to = stateOf(stop(rest.slice(ti + 1))), from = fi >= 0 && fi < ti ? stateOf(rest.slice(fi + 1, ti)) : null;
-      if (!to) ctx.err(`I don't know that state: "${txt(stop(rest.slice(ti + 1)))}"`, 'states: visible, invisible, N% size, N times bigger, turned N');
+      if (!to) ctx.err(`I don't know that state: "${txt(stop(rest.slice(ti + 1)))}"`, 'states: visible, invisible, a colour, N% size, N times bigger, turned N');
       const t0 = after(rest, 'at') ?? ctx.when ?? 0, dur = after(rest, 'over') ?? .5, hold = after(rest, 'for'), back = hold != null || has('back');
       for (const t of th) {
         if (!t.el) ctx.err('only an object on a stage can change over time for now', `"${t.name}" is drawn on a surface; objects: ${Object.keys(ctx.doc.elements || {}).join(', ') || 'none'}`);
         const e = t.el;
-        if (to.alpha != null) {
+        if (to.color) {
+          (e.colors ||= []).push({ t0, dur, to: to.color });
+          if (back) e.colors.push({ t0: t0 + dur + (hold ?? .5), dur, to: from?.color || ctx.fillOf?.(e) || '#000000' });
+        } else if (to.alpha != null) {
           if (from && from.alpha === to.alpha) continue;
           (e.fades ||= []).push({ t0, dur, to: to.alpha });
           if (back) e.fades.push({ t0: t0 + dur + (hold ?? .5), dur, to: 1 - to.alpha });

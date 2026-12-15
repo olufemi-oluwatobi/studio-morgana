@@ -12,6 +12,10 @@ const fs = require('fs'), path = require('path'), { execFileSync } = require('ch
   await p.waitForFunction(() => window.__gt || window.__gtError, null, { timeout: 120000 });
   const err = await p.evaluate(() => window.__gtError); if (err) throw new Error(err);
   const video = await p.evaluate(() => __gt.video);
+  // the director's log: what each rule did, and the rules that never happened
+  const { events = [], warnings = [] } = await p.evaluate(() => ({ events: __gt.events, warnings: __gt.warnings }));
+  for (const e of events) process.stdout.write(`${e.t.toFixed(2).padStart(6)} s  ${e.what.padEnd(6)} line ${e.line}${e.it ? ' (' + e.it + (e.other ? ', ' + e.other : '') + ')' : ''}: ${e.text}\n`);
+  for (const w of warnings) process.stdout.write(`warning: ${w}\n`);
   const N = Math.round(video.seconds * video.fps), t0 = Date.now();
   for (let f = 0; f < N; f++) {
     const url = await p.evaluate((t) => __gt.frame(t), f / video.fps);

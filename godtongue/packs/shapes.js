@@ -122,7 +122,12 @@ export default function shapes(reg) {
   // ── elements ────────────────────────────────────────────────────────────────
   const at = (ctx, m) => Array.isArray(m.at) ? m.at.map(ctx.px) : (ctx.inDefinition ? [0, 0] : [ctx.doc.card.rect[0] + ctx.doc.card.rect[2] / 2, ctx.doc.card.rect[1] + ctx.doc.card.rect[3] / 2]);
   const paintOf = (ctx, m) => (flag(m, 'hollow', 'outlined', 'stroked') || m.hollow != null) ? { paint: 'stroke', width: m.wide != null ? ctx.px(m.wide) : (m.hollow?.t === 'num' ? ctx.px(m.hollow) : 3) } : { paint: 'fill' };
-  const el = (name, words, help, params, make) => reg.generator({ name, words, help, params, element: true, run: (ctx, m, nm, rest) => element(make(ctx, m, rest)) });
+  // a shape made round a point ("at X Y") is moved so the middle of what is drawn sits on that point, whatever the
+  // shape's own maths: a spade, a club or a star is centred the same way a circle is
+  const recentre = (ctx, m, shapes) => { const [x, y] = at(ctx, m), b = bbox(shapes), dx = x - (b[0] + b[2]) / 2, dy = y - (b[1] + b[3]) / 2;
+    if (Math.abs(dx) < .01 && Math.abs(dy) < .01) return shapes; return shapes.map(sh => ({ ...sh, pts: sh.pts.map(([px, py]) => [px + dx, py + dy]) })); };
+  const el = (name, words, help, params, make) => reg.generator({ name, words, help, params, element: true,
+    run: (ctx, m, nm, rest) => element('at' in params ? recentre(ctx, m, make(ctx, m, rest)) : make(ctx, m, rest)) });
 
   el('circle', ['circles', 'dot', 'disc'], 'A circle. "40 big" is its radius.', { big: 20, at: '0 0' },
     (ctx, m) => { const [x, y] = at(ctx, m), r = m.big != null ? ctx.px(m.big) : m.wide != null ? ctx.px(m.wide) / 2 : 20; return [{ pts: ellipse(x, y, r, r), closed: true, ...paintOf(ctx, m.wide != null && !flag(m, 'hollow') ? { ...m, wide: undefined } : m) }]; });
@@ -144,6 +149,20 @@ export default function shapes(reg) {
   el('heart', ['hearts'], 'A heart: "60 big".', { big: 40, at: '0 0' },
     (ctx, m) => { const [x, y] = at(ctx, m), R = (m.big != null ? ctx.px(m.big) : 40) / 16;
       return [{ pts: Array.from({ length: 80 }, (_, i) => { const t = i / 80 * TAU; return [x + 16 * Math.sin(t) ** 3 * R, y - (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * R - 2.5 * R]; }), closed: true, ...paintOf(ctx, m) }]; });
+  // the card suits: a spade (an upside-down heart on a flared stem) and a club (three lobes on a stem); "60 big" is the half-height
+  const heartPts = (x, y, R, flip) => Array.from({ length: 96 }, (_, i) => { const t = i / 96 * TAU, hy = (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * R + 2.5 * R; return [x + 16 * Math.sin(t) ** 3 * R, y + (flip ? hy : -hy)]; });
+  const stem = (x, y, R) => { const top = y + 1 * R, foot = y + 17 * R, half = 6 * R, o = [];
+    for (let i = 0; i <= 16; i++) { const k = i / 16; o.push([x - (.9 * R + (half - .9 * R) * k * k * k), top + (foot - top) * k]); }
+    for (let i = 16; i >= 0; i--) { const k = i / 16; o.push([x + (.9 * R + (half - .9 * R) * k * k * k), top + (foot - top) * k]); }
+    return o.map(([px, py], i) => [px, py]); };
+  el('spade', ['spades'], 'A spade, the card suit: "60 big".', { big: 40, at: '0 0' },
+    (ctx, m) => { const [x, y] = at(ctx, m), R = (m.big != null ? ctx.px(m.big) : 40) / 16, cy = y - 3 * R;
+      return [{ pts: heartPts(x, cy, R, true), closed: true, ...paintOf(ctx, m) }, { pts: stem(x, cy + 2 * R, R).map(([a, b], i, A) => [a, b]), closed: true, ...paintOf(ctx, m) }]; });
+  el('club', ['clubs'], 'A club, the card suit: "60 big".', { big: 40, at: '0 0' },
+    (ctx, m) => { const [x, y] = at(ctx, m), R = (m.big != null ? ctx.px(m.big) : 40), r = R * .38, cy = y - R * .12;
+      const lobe = (cx, ly) => ({ pts: ellipse(cx, ly, r, r), closed: true, ...paintOf(ctx, m) });
+      const S = R / 16;
+      return [lobe(x, cy - R * .4), lobe(x - R * .39, cy + R * .2), lobe(x + R * .39, cy + R * .2), { pts: ellipse(x, cy + R * .05, r * .75, r * .75), closed: true, ...paintOf(ctx, m) }, { pts: stem(x, cy + R * .25 - 2 * S, S), closed: true, ...paintOf(ctx, m) }]; });
   el('arrow', ['arrows'], 'A block arrow pointing right, "W by H" (turn it to point elsewhere): "draw an arrow called go, 240 by 90, at 540 800."', { size: '200 by 80', at: '0 0' },
     (ctx, m) => { const [x, y] = at(ctx, m), [w, h] = m.size ? m.size.map(ctx.px) : [200, 80], hd = Math.min(w * .5, h * .9), s = h * .22;
       return [{ pts: [[-w / 2, -s], [w / 2 - hd, -s], [w / 2 - hd, -h / 2], [w / 2, 0], [w / 2 - hd, h / 2], [w / 2 - hd, s], [-w / 2, s]].map(([a, b]) => [x + a, y + b]), closed: true, ...paintOf(ctx, m) }]; });

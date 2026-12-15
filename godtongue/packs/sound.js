@@ -177,6 +177,7 @@ export default function sound(reg) {
       const pattern = isPattern(src);
       const cells = pattern ? src.replace(/[\s|]/g, '').split('') : src.trim().split(/\s+/);
       let step = secs(ctx, each, 'play');
+      if (step == null && cells.length === 1) step = secs(ctx, held, 'play') ?? 1;   // one note or chord: its length
       if (step == null) {
         if (!s.tempo) ctx.err('how long is each step?', `set a tempo ("set the tempo to 96 bpm.") or say "each 0.25 s"`);
         step = pattern ? 60 / s.tempo * s.beatsPerBar / 16 : 60 / s.tempo;

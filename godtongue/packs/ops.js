@@ -211,6 +211,39 @@ export default function ops(reg) {
       step(ctx, 'glow', area, { params: { color: mat?.hex || '#ffffff', blur: mods.wide != null ? ctx.px(mods.wide) : 30, strength: Math.max(1, Math.min(4, Math.round(num(mods.strength, 1)))), ...look(mods) } });
     },
   });
+  // fill … with a field (docs/fields.md): a value made from a shape, across the whole piece, painted through colours
+  const oldFill = reg.verbs.get('fill');
+  reg.verb({
+    words: ['fill', 'flood'],
+    help: (oldFill ? oldFill.help + ' Also: ' : '') + 'Fills a piece with colour that follows a shape (a field): "fill the card with a glow of the pip, blurred 140, in #1e4fa0, #2fb8b0, #7ee04a, 8 steps, grainy 0.4, a wave out every 1 s". The field: a glow (the shape blurred: soft, round far away), bands (they keep the outline\'s shape), rings (circles from its middle) or stripes ("angled 45"). The colours repeat in order, from the shape\'s middle outward; "reach 2.5" is how many colours from the shape to the far edge; "8 steps" cuts them into flat bands; "grainy 0.4" breaks the band edges up like print. Time: "a wave out every 1 s" (a push, then a rest), "flowing out every 2 s" (steady), "inward"; or still, and moved by rules: "whenever the kick plays, send a wave out from the card". "inside #ffd166" keeps the shape one colour.',
+    examples: [...(oldFill?.examples || []), 'fill the card with a glow of the pip, blurred 140, in #1e4fa0, #2fb8b0, #7ee04a, 8 steps, grainy 0.4, a wave out every 1 s.', 'fill the poster with bands round the logo, in #111111, #f4f1ea, 40 apart.'],
+    run(ctx, toks) {
+      const wi = toks.findIndex(t => isWord(t, 'with'));
+      const isField = wi >= 0 && toks.slice(wi + 1).some(t => isWord(t, 'glow', 'field', 'bands', 'rings', 'stripes', 'aura', 'ripples', 'contours', 'echoes', 'echo', 'copies')) && toks.slice(wi + 1).some(t => isWord(t, 'of', 'from', 'round', 'around'));
+      if (!isField && oldFill) return oldFill.run(ctx, toks, ...arguments[2] ? [arguments[2]] : []);
+      if (wi < 0) ctx.err('fill it with what?', 'e.g. "fill the card with a glow of the pip, blurred 140, in #1e4fa0, #7ee04a."');
+      const kw = toks.slice(wi + 1), oi = kw.findIndex(t => isWord(t, 'of', 'from', 'round', 'around')); if (oi < 0) ctx.err('a field of what shape?', 'e.g. "with a glow of the pip"');
+      const what = kw.slice(0, oi).filter(t => t.t === 'word').map(t => t.v);
+      const kind = what.some(w => ['echoes', 'echo', 'copies', 'repeats'].includes(w)) ? 'scaled' : what.some(w => ['bands', 'band', 'outline', 'contours', 'contour', 'aura'].includes(w)) ? 'distance' : what.some(w => ['rings', 'ring', 'circles', 'ripples'].includes(w)) ? 'radial' : what.some(w => ['stripes', 'stripe', 'gradient'].includes(w)) ? 'linear' : 'blurred';
+      const { area, mods } = head(ctx, kw.slice(oi + 1));
+      const colors = kw.map(t => t.t === 'color' ? t.v : t.t === 'word' && !isWord(t, 'in') ? ctx.reg.colors.get(t.v) : null).filter(Boolean);
+      const cv = (() => { const k = kw.findIndex(t => isWord(t, 'curve', 'curved', 'falloff')); return k >= 0 && kw[k + 1]?.t === 'num' ? kw[k + 1].v : null; })();
+      const ii = kw.findIndex(t => isWord(t, 'inside')), inside = ii >= 0 ? (kw[ii + 1]?.t === 'color' ? kw[ii + 1].v : ctx.reg.colors.get(kw[ii + 1]?.v)) : null;
+      const ramp = inside ? colors.filter((c, k) => !(c === inside && k === colors.lastIndexOf(inside))) : colors;
+      if (ramp.length < 2) ctx.err('a field needs at least two colours', 'e.g. "in #1e4fa0, #2fb8b0, #7ee04a"');
+      const nAfter = (w) => { const k = kw.findIndex(t => isWord(t, ...[].concat(w))); return k >= 0 && kw[k + 1]?.t === 'num' ? kw[k + 1].v : null; };
+      const nBefore = (w) => { const k = kw.findIndex(t => isWord(t, ...[].concat(w))); return k > 0 && kw[k - 1]?.t === 'num' ? kw[k - 1].v : null; };
+      const every = nAfter('every'), flow = kw.some(t => isWord(t, 'flowing', 'flows', 'flow', 'drifting')), wave = kw.some(t => isWord(t, 'wave', 'waves', 'waving', 'pulse', 'pulses', 'pulsing'));
+      const params = { kind, colors: ramp, ...(inside ? { inside } : {}),
+        ...(kind === 'blurred' ? { blur: mods.blurred != null ? ctx.px(mods.blurred) : (nAfter('blurred') ?? 120) } : {}),
+        ...(kind === 'distance' ? { reach_px: (nBefore('apart') ?? 60) * ramp.length * 2 } : {}),
+        ...(kind === 'linear' ? { angle: nAfter('angled') ?? 90 } : {}),
+        reach: nAfter('reach') ?? (kind === 'distance' ? ramp.length * 2 : 2.5), steps: nBefore(['steps', 'bands']) ?? 0, grain: nAfter(['grainy', 'grain']) ?? 0,
+        ...(every ? { every, motion: flow && !wave ? 'flow' : 'wave', t0: 0, dur: 1e6 } : {}), ...(nAfter('push') != null ? { push: nAfter('push') } : {}), ...(nAfter('depth') != null ? { depth: nAfter('depth') } : {}), ...(cv != null ? { curve: cv } : {}), ...(nAfter(['softened', 'soft']) != null ? { soft: nAfter(['softened', 'soft']) } : {}), ...(nBefore(['behind', 'late']) != null ? { lag: nBefore(['behind', 'late']) } : {}),
+        ...(kw.some(t => isWord(t, 'inward', 'inwards')) ? { inward: true } : {}), ...look(mods) };
+      step(ctx, 'field', area, { params });
+    },
+  });
   reg.verb({
     words: ['inlay'],
     help: 'Engrave and fill with enamel in one go.',

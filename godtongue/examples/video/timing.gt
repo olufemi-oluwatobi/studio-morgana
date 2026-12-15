@@ -1,0 +1,11 @@
+-- Timing (docs/motion.md): the same move, sharply, springy and wobbly (Motion Canvas's easings and springs).
+Let there be a video called timing, 1280 by 720, on #efe9df, 4 s long.
+Let there be a card called left from cardstock, 120 by 160, at 200 200.
+make the left #16233f.
+Let there be a card called mid from cardstock, 120 by 160, at 200 380.
+make the mid #b3122e.
+Let there be a card called right from cardstock, 120 by 160, at 200 560.
+make the right gold.
+move the left to 1000 200 at 0.3 s, over 1 s, sharply.
+move the mid to 1000 380 at 0.3 s, springy.
+move the right to 1000 560 at 0.3 s, wobbly.

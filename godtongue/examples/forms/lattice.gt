@@ -1,0 +1,37 @@
+-- LATTICE · spherical grid. A plate from the Surface Atlas series, 1640 by 2050.
+Let there be a flat canvas called lattice, 1640 by 2050.
+Let ink be #141414.
+Make the card #ffffff.
+
+-- the spine: title and number set sideways, a dashed rule and a dotted one
+write "LATTICE" called title in IBM Plex Mono 600, at 300 1880, size 112, aligned left, turned -90.
+write "Nº 973" called number in IBM Plex Mono 600, at 288 548, size 52, aligned left, turned -90.
+Let there be a line called arrow, from 266 340 to 266 278, then from 240 302 to 266 276 to 292 302, 8 wide.
+Let there be a line called spine, from 337 270 to 337 1880, 5 wide.
+dash the spine, 22 on 14 off.
+write "SPHERICAL GRID" called sub in IBM Plex Mono 600, at 402 1778, size 40, aligned left, turned -90.
+write "AXIS 285°" called axis in IBM Plex Mono 600, at 402 498, size 40, aligned left, turned -90.
+draw a halftone called leader, 1 by 56, 15 apart, at 387 966, sized 4.
+
+-- the header
+write "SURFACE ATLAS" called head in IBM Plex Mono 600, at 427 315, size 40, aligned left.
+draw a burst called star-1, 16 big, 2.6 wide, at 890 301.
+draw a burst called star-2, 16 big, 2.6 wide, at 948 301.
+draw a burst called star-3, 16 big, 2.6 wide, at 1006 301.
+write "REF. 01 / A" called ref in IBM Plex Mono 600, at 1420 315, size 40, aligned right.
+Let there be a line called head-rule, from 427 349 to 1420 349, 3 wide.
+
+-- the sphere: dots in rings round a pole that leans toward the lower left
+draw a dot sphere called globe, 475 big, at 925 1045, 10 rings, pole at 160, leaning 46, dots 5 to 32, 60 apart.
+
+-- the foot
+Let there be a line called foot, from 427 1752 to 1185 1752, 5 wide.
+dash the foot, 22 on 14 off.
+draw a burst called foot-1, 20 big, 2.8 wide, at 1247 1752.
+draw a burst called foot-2, 20 big, 2.8 wide, at 1317 1752.
+draw a burst called foot-3, 20 big, 2.8 wide, at 1387 1752.
+
+Make the title and the number and the arrow and the spine and the sub and the axis and the leader ink.
+Make the head and the star-1 and the star-2 and the star-3 and the ref and the head-rule ink.
+Make the globe ink.
+Make the foot and the foot-1 and the foot-2 and the foot-3 ink.

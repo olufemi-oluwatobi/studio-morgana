@@ -22,7 +22,35 @@ import { bbox, element as groupOf } from './shapes.js';
 import { read } from '../core/read.js';
 
 const r1 = (v) => Math.round(v * 10) / 10;
-const H = new Set(['left', 'right', 'centre', 'center', 'middle', 'top', 'bottom']);
+const H = new Set(['left', 'right', 'centre', 'center', 'middle', 'top', 'bottom', 'far', 'perfect', 'dead', 'exact', 'exactly', 'very', 'upper', 'lower']);
+// the point system (docs/points.md): a point of the frame, the matching point of the thing, a nudge
+const FRAC = { half: .5, halfway: .5, third: 1 / 3, thirds: 2 / 3, quarter: .25, quarters: .75, fifth: .2, sixth: 1 / 6, eighth: .125, tenth: .1 };
+const SIDE = { left: ['x', 0], right: ['x', 1], top: ['y', 0], bottom: ['y', 1] };
+const DIRS = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1], higher: [0, -1], lower: [0, 1], above: [0, -1], below: [0, 1] };
+// "a third from the top", "two thirds from the left", "40% from the right", "halfway": a share of the frame, on one axis
+function readFraction(c, i) {
+  let k = i, n = null;
+  if (c[k]?.t === 'num' && c[k].unit === 'pct') { n = c[k].v / 100; k++; }
+  else if (isWord(c[k], 'halfway')) return { axis: null, f: .5, end: k + 1 };
+  else { let mul = 1; if (isWord(c[k], 'a', 'an', 'one')) k++; else if (isWord(c[k], 'two', 'three', 'four')) { mul = { two: 2, three: 3, four: 4 }[c[k].v]; k++; }
+    const w = c[k]?.t === 'word' ? c[k].v.replace(/s$/, '') : null; if (w == null || FRAC[w] == null) return null;
+    n = FRAC[w] * mul; k++; }
+  if (!isWord(c[k], 'from', 'down', 'across', 'in', 'up')) return null;
+  const how = c[k].v; k++; while (isWord(c[k], 'the')) k++;
+  const sd = c[k]?.t === 'word' && SIDE[c[k].v] ? c[k].v : null;
+  if (how === 'down') return { axis: 'y', f: n, end: k + (sd ? 1 : 0) };
+  if (how === 'across') return { axis: 'x', f: n, end: k + (sd ? 1 : 0) };
+  if (!sd) return null;
+  const [axis, edge] = SIDE[sd]; return { axis, f: edge ? 1 - n : n, end: k + 1 };
+}
+// "10 to the left", "20 up", "15 px lower", "12 points right": a nudge, in px
+function readNudge(ctx, c, i) {
+  if (c[i]?.t !== 'num' || c[i].unit === 'pct' || c[i].unit === 's') return null;
+  let k = i + 1; while (isWord(c[k], 'px', 'pixels', 'points', 'pt', 'to', 'the', 'further', 'more')) k++;
+  const d = c[k]?.t === 'word' ? DIRS[c[k].v] : null; if (!d) return null;
+  if (isWord(c[k + 1], 'of')) return null;   // "40 left of the title" is a placement beside it
+  const v = ctx.px(c[i]); return { dx: d[0] * v, dy: d[1] * v, end: k + 1 };
+}
 const PREP = { in: 'in', inside: 'in', on: 'in', onto: 'in', within: 'in', under: 'below', below: 'below', beneath: 'below', underneath: 'below', above: 'above', over: 'above', beside: 'right', next: 'right' };
 const SHAPES = new Set(['circle', 'ellipse', 'rectangle', 'star', 'triangle', 'diamond', 'pentagon', 'hexagon', 'octagon', 'heart', 'arrow', 'bubble', 'shape', 'line', 'curve', 'path', 'spiral']);
 const ORD = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth', 'thirteenth', 'fourteenth', 'fifteenth', 'sixteenth'];
@@ -77,9 +105,10 @@ function unknownTarget(ctx, cl) {
     ctx.err(`there is nothing called "${n}" to put it ${w}`, ctx.suggest(n, names) || (names.length ? 'made so far: ' + names.slice(-6).join(', ') : 'make it first with "Let there be …"'));
   }
 }
-export function takePlacement(ctx, toks, opts = {}) {
+export function takePlacement(ctx, toks, opts = {}) {   // opts.to: "to the far right" is a place too (moves)
   const cl = splitC(toks); let place = null;
-  const anchorOf = (ws, p) => { for (const w of ws) { if (w === 'top' || w === 'bottom') p.v = w; else if (w === 'left' || w === 'right') p.h = w; else if (['centre', 'center', 'middle'].includes(w)) { p.c = true; } } };
+  const anchorOf = (ws, p) => { if (ws.includes('far') || ws.includes('very')) p.far = true; if (ws.some(w => ['perfect', 'dead', 'exact', 'exactly'].includes(w))) p.exact = true;
+    for (const w of ws) { if (w === 'upper') p.v = 'top'; else if (w === 'lower') p.v = 'bottom'; else  if (w === 'top' || w === 'bottom') p.v = w; else if (w === 'left' || w === 'right') p.h = w; else if (['centre', 'center', 'middle'].includes(w)) { p.c = true; } } };
   for (let ci = 0; ci < cl.length && !place; ci++) {
     const c = cl[ci];
     for (let i = 0; i < c.length; i++) {
@@ -91,7 +120,12 @@ export function takePlacement(ctx, toks, opts = {}) {
       if ((w === 'right' || w === 'left') && isWord(c[i + 1], 'of') && (i === 0 || !isWord(c[i - 1], 'the'))) { mode = w; j = i + 2; }
       const p = { h: null, v: null, c: false };
       const leads = i === 0 || c[i - 1]?.t === 'str' || isWord(c[i - 2], 'called');   // "leaving a gap at the top" is not a place
-      if (w === 'at' && leads && isWord(c[i + 1], 'the') && c[i + 2]?.t === 'word' && H.has(c[i + 2].v)) {
+      // "at a third from the top (of the card)", "at 40% from the left"
+      if ((w === 'at' || w === 'to') && (leads || opts.to) && !isWord(c[i + 1], 'the')) { const fr = readFraction(c, i + 1);
+        if (fr) { const p2 = { h: null, v: null, c: false, frac: { [fr.axis || 'y']: fr.f } }; let k = fr.end; let targets = [thing(ctx, 'card')];
+          if (isWord(c[k], 'of')) { const r = readThings(ctx, c, k + 1); if (r.things.length) { targets = r.things; k = r.i; } }
+          place = { mode: 'in', targets, ...p2, start: i, end: k, ci }; break; } }
+      if ((w === 'at' || (w === 'to' && opts.to)) && (leads || opts.to) && isWord(c[i + 1], 'the') && c[i + 2]?.t === 'word' && H.has(c[i + 2].v)) {
         let k = i + 2; const ws = []; while (c[k]?.t === 'word' && H.has(c[k].v)) ws.push(c[k++].v); anchorOf(ws, p);
         let targets = [thing(ctx, 'card')];
         if (isWord(c[k], 'of')) { const r = readThings(ctx, c, k + 1); if (!r.things.length) continue; targets = r.things; k = r.i; }
@@ -132,20 +166,32 @@ export function takePlacement(ctx, toks, opts = {}) {
     if (n && q.length <= 4 && ws.length && ws.every(w => ['in', 'inset', 'from', 'the', 'edge', 'edges', 'margin'].includes(w)) && ws.some(w => w === 'in' || w === 'inset' || w === 'edge' || w === 'edges')) { place.inset = ctx.px(n); cl[ci] = []; continue; }
     if (n && q.length <= 3 && ws.some(w => ['apart', 'away', 'gap', 'below', 'above', 'between'].includes(w)) && ws.every(w => ['apart', 'away', 'gap', 'of'].includes(w))) { place.gap = ctx.px(n); cl[ci] = []; continue; }
     if (isWord(q[0], 'at') && isWord(q[1], 'the') && q.slice(2).every(t => t.t === 'word' && H.has(t.v))) { anchorOf(q.slice(2).map(t => t.v), place); cl[ci] = []; continue; }
+    { const nu = readNudge(ctx, q, 0); if (nu && nu.end === q.length) { place.nx = (place.nx || 0) + nu.dx; place.ny = (place.ny || 0) + nu.dy; cl[ci] = []; continue; } }
+    { const fr = readFraction(q, isWord(q[0], 'at') ? 1 : 0); if (fr && fr.end === q.length) { (place.frac ||= {})[fr.axis || 'y'] = fr.f; cl[ci] = []; continue; } }
     if (q.length === 1 && isWord(q[0], 'centred', 'centered')) { place.cross = 'center'; cl[ci] = []; continue; }
     if (isWord(q[0], 'lined') && isWord(q[1], 'up')) { const w2 = ws.find(w => ['left', 'right', 'centre', 'center'].includes(w)); place.cross = w2 === 'centre' ? 'center' : w2; cl[ci] = []; }
   }
   return { toks: join(cl.filter((q, k) => q.length || k === 0)), place };
 }
 
+// where a thing's centre would be if it were placed by these words ("centre left", "far right, 20 up"): for moves and rules
+export function pointFor(ctx, name, toks) {
+  const th = thing(ctx, name); if (!th) return null;
+  const lead = isWord(toks[0], 'at', 'to') ? [] : [{ t: 'word', v: 'at' }, ...(isWord(toks[0], 'the') || toks[0]?.t !== 'word' || !H.has(toks[0].v) ? [] : [{ t: 'word', v: 'the' }])];
+  const { place } = takePlacement(ctx, [...lead, ...toks], { to: true, noIn: true }); if (!place || place.row) return null;
+  const b = boxOf(ctx, th), [dx, dy] = placeThings(ctx, [th], place, true);
+  return [(b[0] + b[2]) / 2 + dx, (b[1] + b[3]) / 2 + dy];
+}
 // move what was just made (or named) to its place
-export function placeThings(ctx, news, place) {
+export function placeThings(ctx, news, place, dry = false) {
   if (!news.length) return;
   const B = union(news.map(th => boxOf(ctx, th))); if (!B) return;
   const page = place.targets.length === 1 && place.targets[0].ref === 'card' && place.targets[0].name === 'card';
-  const T = union(place.targets.map(th => boxOf(ctx, th)));
+  // a layer placed on the object it is drawn on works in that object's own space (0 0 is its top left corner)
+  const onIt = (th) => th.el && news.every(n => !n.el && n.name && (n.name === th.name || n.name.startsWith(th.name + '-')));
+  const T = union(place.targets.map(th => onIt(th) ? [0, 0, th.el.size[0], th.el.size[1]] : boxOf(ctx, th)));
   if (!T) ctx.err('that has no size to place things by');
-  const inset = place.inset ?? (page ? (ctx.margin ?? 0) : 0), gap = place.gap ?? (ctx.gap ?? 24);
+  const inset = place.far ? 0 : place.inset ?? (page ? (ctx.margin ?? 0) : 0), gap = place.gap ?? (ctx.gap ?? 24);
   const texts = news.every(th => th.L?.kind === 'text'), al = texts ? news[0].L.align || 'center' : 'center';
   // under or above a left-aligned heading means lined up on its left edge; otherwise the new thing's own alignment, else centred
   const tAl = place.targets.length === 1 && place.targets[0].L?.kind === 'text' ? place.targets[0].L.align || 'center' : null;
@@ -161,7 +207,10 @@ export function placeThings(ctx, news, place) {
     dx = alignX(place.h || (page && texts && !place.c && al !== 'center' ? al : 'center'));
     dy = alignY(place.v || 'middle');
     // centred by eye: a lone triangle, arrow or star sits where it looks centred
-    if (news.length === 1 && !place.h && !place.v) { const o = optical(news[0]); if (o) { dx -= o[0]; dy -= o[1]; } }
+    if (news.length === 1 && !place.h && !place.v && !place.exact && !place.frac) { const o = optical(news[0]); if (o) { dx -= o[0]; dy -= o[1]; } }
+    // a share of the frame: its centre goes there ("a third from the top")
+    if (place.frac?.x != null) dx = T[0] + place.frac.x * (T[2] - T[0]) - cx(B);
+    if (place.frac?.y != null) dy = T[1] + place.frac.y * (T[3] - T[1]) - cy(B);
   } else if (place.mode === 'below' || place.mode === 'above') {
     dy = place.mode === 'below' ? T[3] + gap - B[1] : T[1] - gap - B[3];
     dx = alignX(cross);
@@ -171,6 +220,8 @@ export function placeThings(ctx, news, place) {
     const tt = place.targets.length === 1 && place.targets[0].L?.kind === 'text' ? place.targets[0].L : null;
     dy = !place.v && tt && texts && news.length === 1 && !tt.lines && !news[0].L.lines ? tt.at[1] - news[0].L.at[1] : alignY(place.v || 'middle');
   }
+  dx += place.nx || 0; dy += place.ny || 0;
+  if (dry) return [dx, dy];
   for (const th of news) nudge(ctx, th, dx, dy);
 }
 
@@ -410,9 +461,29 @@ export default function layout(reg) {
     const snap = snapshot(ctx); orig(ctx, t, s);
     if (place) placeThings(ctx, made(ctx, snap), place);
   });
+  // a timed move or glide to a point: work out where the thing's centre goes, then move it there over time
+  const timedTo = (ctx, toks, orig, s) => {
+    const r = readThings(ctx, toks, 0); if (r.things.length !== 1 || !r.things[0].el) return false;
+    const rest = toks.slice(r.i); if (!rest.some(t => t.t === 'num' && t.unit === 's') && !ctx.live) return false;
+    const { toks: t2, place } = takePlacement(ctx, rest, { to: true, noIn: true }); if (!place || place.row) return false;
+    const [dx, dy] = placeThings(ctx, r.things, place, true), e = r.things[0].el;
+    const ti = t2.findIndex(x => isWord(x, 'to')), dest = [{ t: 'word', v: 'to' }, { t: 'num', v: Math.round((e.at[0] + dx) * 10) / 10 }, { t: 'num', v: Math.round((e.at[1] + dy) * 10) / 10 }];
+    const out = ti >= 0 && t2[ti + 1]?.t !== 'num' ? [...t2.slice(0, ti), ...dest, ...t2.slice(ti + 1)] : [...t2.slice(0, 1), ...dest, ...t2.slice(1)];
+    orig(ctx, [...toks.slice(0, r.i), ...out.slice(t2[0] && r.i ? 0 : 0)], s); return true;
+  };
+  // objects ("make a sticker called x …, at the centre right, 20 up") take a placement too
+  wrap('make', (ctx, toks, s, orig) => {
+    let k = 0; while (isWord(toks[k], 'a', 'an')) k++;
+    if (!k || !isWord(toks[k], 'card', 'paper', 'sticker', 'plate', 'sheet', 'piece')) return orig(ctx, toks, s);
+    const { toks: t, place } = takePlacement(ctx, toks, { noIn: true });
+    const snap = snapshot(ctx); orig(ctx, t, s);
+    if (place) placeThings(ctx, made(ctx, snap), place);
+  });
+  wrap('glide', (ctx, toks, s, orig) => { if (!timedTo(ctx, toks, orig, s)) orig(ctx, toks, s); });
   wrap('move', (ctx, toks, s, orig) => {
+    if (timedTo(ctx, toks, orig, s)) return;
     const r = readThings(ctx, toks, 0);
-    if (r.things.length) { const { place } = takePlacement(ctx, toks.slice(r.i)); if (place && !place.row) { placeThings(ctx, r.things, place); ctx.it = r.things.length > 1 ? r.things.map(x => x.name) : r.things[0].name; return; } }
+    if (r.things.length) { const { place } = takePlacement(ctx, toks.slice(r.i), { to: isWord(toks[r.i], 'to') }); if (place && !place.row) { placeThings(ctx, r.things, place); ctx.it = r.things.length > 1 ? r.things.map(x => x.name) : r.things[0].name; return; } }
     return orig(ctx, toks, s);
   });
 }

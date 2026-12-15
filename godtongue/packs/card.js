@@ -33,7 +33,11 @@ export default function card(reg) {
         // "flat": colours are shown exactly as written, with no studio light (graphic design, not a lit object)
         ctx.doc.canvas = { size_px: [w, h], ...(flag(mods, 'flat', 'unlit') ? { flat: true } : {}) };
         if (isStage) { ctx.doc.stage = { size: [w, h], background: mods.on?.t === 'color' ? mods.on.v : (typeof mods.on === 'string' ? mods.on : '#d9d2c4') }; ctx.doc.elements = {}; }
-        if (isVideo) ctx.doc.video = { seconds: mods.long ? num(mods.long) : 10, fps: mods.fps != null ? num(mods.fps) : 30 };
+        if (isVideo) { ctx.doc.video = { seconds: mods.long ? num(mods.long) : 10, fps: mods.fps != null ? num(mods.fps) : 30 };
+          // "drawn at 10 fps" (or "on twos", "on threes"): the picture steps, like stop-motion; the sound stays smooth
+          const dk = toks.findIndex(t => isWord(t, 'drawn', 'animated', 'stepped')), tw = toks.findIndex(t => isWord(t, 'twos', 'threes', 'fours'));
+          if (dk >= 0) { const n = toks.slice(dk).find(t => t.t === 'num'); if (n) ctx.doc.video.hold = n.v; }
+          if (tw >= 0) ctx.doc.video.hold = ctx.doc.video.fps / { twos: 2, threes: 3, fours: 4 }[toks[tw].v]; }
         c.grid = [w, h]; c.rect = [0, 0, w, h]; c.r = 0;
         c.size_mm = [w * 25.4 / 300, h * 25.4 / 300];   // 300 dpi unless told otherwise
         ctx.doc.zones.card = { rect: [0, 0, w, h], r: 0 };

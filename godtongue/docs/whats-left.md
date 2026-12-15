@@ -12,6 +12,12 @@ State at 12 Nov 2026, branch `morgana-p0`. Read this with `docs/morgana-executio
 
 - **Design features (13 Nov):** twenty Canva, Photoshop and Illustrator basics plus a close-out (flat mode, loops, feather, vignette, vector export). What is covered and what is not: `docs/parity.md`.
 
+- **Launch features (15 Dec, docs/launch-study.md):** one physical light (Filament's model, three.js BRDFs, a procedural
+  studio) with finishes (brushed, velvet, pearl, oil-slick, holo, gloss and satin coats) and bevels (docs/materials.md);
+  shots and 480 transitions from gl-transitions (docs/shots.md); Motion Canvas's easings and springs, staggers, and
+  reveals letter by letter and drawn on (docs/motion.md); pixi-filters' effects on objects or everything (docs/effects.md).
+  Every library is bundled by a `tools/vendor-*.mjs` script with its licence; nothing is installed at run time.
+
 ## Not done, in order
 
 1. **Step 1, logic core.** Lists and `for each`, `repeat N times`, expressions in any number slot, parameterised definitions, seeded random, `lib/patterns.gt` and `lib/charts.gt`. Proof: the Goku ornament and the mean-reversion chart rebuilt from `lib/` only, so `examples/goku/*.py` can be retired. The model writes better pieces once `lib/` exists.
