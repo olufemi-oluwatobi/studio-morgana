@@ -101,6 +101,7 @@ export const PARTS = [
       P('kind', 'vector | text | signature', null, 'What sort of thing it is (below).', '(from the word that made it)', 'internal'),
       P('line', 'number', null, 'The source line that made it.', '', 'internal'),
       P('span', '[from, to]', null, 'Where in the source the statement is.', '', 'internal'),
+      P('side', 'element', null, 'The element it is drawn on: two elements can\'t share a part name, and "clone" renames the parts it copies.', 'clone the row as row2, title "…"', 'internal'),
     ],
   },
   {

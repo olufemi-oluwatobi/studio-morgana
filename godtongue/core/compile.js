@@ -105,7 +105,10 @@ function makeContext(doc, reg, diagnostics, baseDir, assetDirs) {
     addLayer(name, layer) {
       if (!name) ctx.err('this needs a name', 'add "called <name>"');
       if (doc.zones[name] && name !== 'window') ctx.warn(`"${name}" is also a zone; the layer wins`);
-      doc.layers[name] = { ...layer, line: ctx.line, span: ctx.span }; ctx.it = name; return doc.layers[name];
+      // names are shared by the whole piece: a part of one element can't take the name of another element's part
+      const was = doc.layers[name];
+      if (was?.side && ctx.side && was.side !== ctx.side && doc.elements?.[ctx.side] && !ctx.placing) ctx.err(`"${name}" is already a part of the ${was.side}`, `name this one differently, e.g. "${ctx.side}-${name}"`);
+      doc.layers[name] = { ...layer, line: ctx.line, span: ctx.span, ...(ctx.side && doc.elements?.[ctx.side] ? { side: ctx.side } : {}) }; ctx.it = name; return doc.layers[name];
     },
     layer(name) { return doc.layers[name]; },
     sideObj(side = ctx.side || 'front') { return (doc.sides[side] ||= { silhouette: [], steps: [] }); },
@@ -158,7 +161,18 @@ function makeContext(doc, reg, diagnostics, baseDir, assetDirs) {
         const w = toks[0].t === 'word' ? toks[0].v : show(toks[0]);
         ctx.err(`unknown verb "${w}"`, ctx.suggest(w, [...reg.verbs.keys()]) || 'see the reference panel for every verb');
       }
+      // every element remembers the statements that drew it (not its timing), so "clone" can build it again
+      const sideWas = ctx.side, rec = ctx.recording, nLayers = Object.keys(doc.layers).length, nSteps = doc.sides[ctx.side]?.steps.length ?? 0, elWas = ctx.side && JSON.stringify(doc.elements?.[ctx.side]);
       hit.entry.run(ctx, toks.slice(hit.n), s);
+      const top = !origin || String(origin).startsWith('clone');
+      if (top && ctx.side && ctx.side !== sideWas && doc.elements?.[ctx.side] && !(ctx.recipes ||= new Map()).has(ctx.side))
+        ctx.recipes.set(ctx.side, ctx.recording = { name: ctx.side, lines: [s.text], made: [] });
+      else if (top && rec && ctx.side === rec.name && ctx.recording === rec && !toks.some(x => x.t === 'num' && (x.unit === 's' || x.unit === 'ms'))) {
+        const keys = Object.keys(doc.layers);
+        if (keys.length !== nLayers || (doc.sides[ctx.side]?.steps.length ?? 0) !== nSteps || JSON.stringify(doc.elements?.[ctx.side]) !== elWas) {
+          rec.lines.push(s.text); if (keys.length > nLayers) rec.made.push(...keys.slice(nLayers));
+        }
+      }
     } catch (e) {
       const mine = e instanceof GTError || e.gt;
       if (!mine) { e.message = `internal: ${e.message}`; console.error(e); }

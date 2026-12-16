@@ -20,7 +20,7 @@ Everything the platform can make, every property each part has, what the rendere
 | partly | some values reachable, some not | 16 |
 | **no word** | rendered, but nothing in the language reaches it | 4 |
 | not drawn | in the language, but the web renderer does not draw it | 2 |
-| compiler | set by the compiler, never written by hand | 39 |
+| compiler | set by the compiler, never written by hand | 40 |
 
 The craft operations (emboss, engrave, deboss, etch, plate, foil, inlay, spray, print, illustrate, mix, sign, reveal, caption, place) keep their own first word by design, so they count as "yes".
 
@@ -166,6 +166,7 @@ The craft operations (emboss, engrave, deboss, etch, plate, foil, inlay, spray, 
 | `kind` | vector \| text \| signature |  | What sort of thing it is (below). | (from the word that made it) | compiler |
 | `line` | number |  | The source line that made it. |  | compiler |
 | `span` | [from, to] |  | Where in the source the statement is. |  | compiler |
+| `side` | element |  | The element it is drawn on: two elements can't share a part name, and "clone" renames the parts it copies. | clone the row as row2, title "…" | compiler |
 
 ### Shapes and drawings
 
@@ -933,6 +934,7 @@ Every first word a sentence can start with.
 | `walk`, `move` | A walk-through: the camera walks from one place to another (through any others), at eye height, eased in and out. Places are a door, a window, a piece, or "e n". |
 | `set` | Set a room setting: exposure, daylight, bulb, bounces, size (pixels). |
 | `element` | (internal) the element form of "make": make a paper \| card \| piece \| plate \| sheet called … from <body>, W by H, at X Y. |
+| `clone` | Build an element again under a new name and change what differs: "clone the game1 as game2, at 540 380, title "Rivermouth vs Stanmore", home #7a5600." Parts keep their short names (title, home); a text replaces the words, a colour paints the part, "at X Y" moves it. Timing is not copied: bring the clone in yourself. |
 | `slam` | Slam an element down onto the stage at a time, like a rubber stamp: "slam the sell-stamp in at 7 s." |
 | `remove` | Take an element off the stage at a time: "remove the title at 4 s, to the left." Or in place: shrinking, fading or sinking. |
 | `float`, `pulse`, `sway`, `bob`, `breathe`, `rock` | Motion that keeps going for the whole video: "float the badge, 14 high, every 3 s." "pulse the button, by 0.06, every 1.2 s." "sway the tag, 5 degrees, every 2 s." A wheel that keeps turning: "turn the wheel, every 4 s." |

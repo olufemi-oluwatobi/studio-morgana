@@ -96,6 +96,60 @@ export default function elements(reg) {
     },
   });
 
+  // ── clone: build an element again under a new name, then change what differs ("props")
+  // clone the game1 as game2, at 540 380, title "Rivermouth vs Stanmore", home "RV", home-badge #7a5600.
+  // The copy is drawn by the same statements as the original (its timing is not copied), with every part renamed:
+  // game1-title becomes game2-title, a part called title becomes game2-title. A prop names a part by its short name:
+  // a "text" replaces its words, a colour paints it, "at X Y" moves the copy.
+  reg.verb({
+    words: ['clone'],
+    help: 'Build an element again under a new name and change what differs: "clone the game1 as game2, at 540 380, title "Rivermouth vs Stanmore", home #7a5600." Parts keep their short names (title, home); a text replaces the words, a colour paints the part, "at X Y" moves it. Timing is not copied: bring the clone in yourself.',
+    examples: ['clone the game1 as game2, at 540 600, title "Rivermouth vs Stanmore", home-badge #7a5600.', 'clone the stat as stat-2, at 760 700, value "2.67", value #F2C230.'],
+    run(ctx, toks, s) {
+      const t = dropArticles(toks), src = t[0]?.t === 'word' ? t[0].v : null;
+      const rec = src && ctx.recipes?.get(src);
+      if (!rec) ctx.err(src && ctx.doc.elements?.[src] ? `the ${src} can't be cloned (it was not drawn here)` : `there is no element called "${src}" to clone`, ctx.suggest(src || '', [...(ctx.recipes?.keys() || [])]));
+      if (!isWord(t[1], 'as', 'called', 'named') || t[2]?.t !== 'word') ctx.err('name the copy', `e.g. "clone the ${src} as ${src}-2, at 540 900."`);
+      const dst = t[2].v;
+      if (ctx.doc.elements?.[dst] || ctx.doc.layers[dst]) ctx.err(`"${dst}" already exists`);
+      // the props, read from the statement's own text: commas inside "quotes" don't split
+      const text = s.text.replace(/\.\s*$/, ''), head = text.match(/^\s*clone\s+(?:the\s+)?[\w-]+\s+(?:as|called|named)\s+[\w-]+\s*,?/i);
+      const props = []; let cur = '', q = false;
+      for (const ch of head ? text.slice(head[0].length) : '') { if (ch === '"') q = !q; if (ch === ',' && !q) { props.push(cur.trim()); cur = ''; } else cur += ch; }
+      if (cur.trim()) props.push(cur.trim());
+      // new names for every part: game1-title → game2-title, title → game2-title
+      const ren = new Map([[src, dst], ...rec.made.map(n => [n, n.startsWith(src + '-') ? dst + n.slice(src.length) : `${dst}-${n}`])]);
+      const local = (n) => n.startsWith(src + '-') ? n.slice(src.length + 1) : n;
+      const part = (words) => { const w = words.trim().replace(/^(the|its)\s+/i, '').replace(/\s+/g, '-');
+        const hit = rec.made.find(n => local(n) === w) || rec.made.find(n => local(n).endsWith('-' + w));
+        if (!hit) ctx.err(`the ${src} has no part called "${w}"`, `its parts: ${rec.made.map(local).join(', ')}`);
+        return hit; };
+      const lines = rec.lines.slice(), extra = [];
+      const sub = (line) => line.split(/("(?:[^"\\]|\\.)*")/).map((seg, k) => k % 2 ? seg : [...ren].sort((a, b) => b[0].length - a[0].length)
+        .reduce((x, [a, b]) => x.replace(new RegExp(`(?<![\\w-])${a.replace(/[-]/g, '\\-')}(?![\\w-])`, 'g'), b), seg)).join('');
+      for (const p of props) {
+        const pos = p.match(/^at\s+(-?[\d.]+)\s+(-?[\d.]+)$/i);
+        if (pos) { lines[0] = /\bat\s+-?[\d.]+\s+-?[\d.]+/.test(lines[0]) ? lines[0].replace(/\bat\s+-?[\d.]+\s+-?[\d.]+/, `at ${pos[1]} ${pos[2]}`) : lines[0].replace(/\.\s*$/, '') + `, at ${pos[1]} ${pos[2]}.`; continue; }
+        const str = p.match(/^(.*?)\s*("(?:[^"\\]|\\.)*")\s*(?:in\s+(.+))?$/);
+        if (str) {
+          const n = part(str[1]), k = lines.findIndex(l => new RegExp(`\\b(?:called|as)\\s+${n.replace(/-/g, '\\-')}(?![\\w-])`).test(l) && /"/.test(l));   // write … called it, or pick out … as it
+          if (k < 0) ctx.err(`the ${local(n)} has no words to change`);
+          lines[k] = lines[k].replace(/"(?:[^"\\]|\\.)*"/, str[2]);
+          if (str[3]) extra.push(`enamel the ${ren.get(n)} in ${str[3]}.`);
+          continue;
+        }
+        const words = p.split(/\s+/); let n = null, k = words.length;
+        for (; k > 0 && !n; k--) { try { n = part(words.slice(0, k).join(' ')); } catch { n = null; } }
+        if (!n) part(words[0]);   // says which parts there are
+        const colour = words.slice(k + 1).join(' ').replace(/^in\s+/i, '');
+        if (!colour) ctx.err(`what should change on the ${local(n)}?`, 'a "text", a colour, or "at X Y" for the whole copy');
+        extra.push(`enamel the ${ren.get(n)} in ${colour}.`);
+      }
+      ctx.run([...lines.map(sub), ...extra].map(l => /[.:]\s*$/.test(l) ? l : l + ".").join("\n"), `clone of ${src}`);
+      ctx.it = dst;
+    },
+  });
+
   // ── motion: elements come in, slam down, leave; layers reveal over time
   const secs = (t) => t == null ? null : Array.isArray(t) ? num(t[0]) : num(t);
   const timing = (toks) => { const m = readMods(toks); return { t0: secs(m.at), dur: secs(m.over) ?? secs(m.for), dir: [].concat(m.from || m.to || []).join('') || null, m }; };
