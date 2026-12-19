@@ -575,6 +575,21 @@
       else { g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(1 - b, 'rgba(255,255,255,0)'); g.addColorStop(1 - a, '#fff'); g.addColorStop(1, '#fff'); }
       ox.fillStyle = g; ox.fillRect(0, 0, w, h); return out;
     };
+    // a part that moves on its own (packs/parts.js): its timed moves and turns add up, then its swings; the mask is
+    // turned round each pivot and shifted, so whatever paints it (fill, outline, shadow) goes with it
+    const moved = (mask, M, t) => {
+      let dx = 0, dy = 0; const turns = [];
+      for (const k of M.moves) { const e = (k.ease ? easeOf(k.ease) : easeIO)(clamp((t - k.t0) / Math.max(.001, k.dur)));
+        if (k.by) { dx += k.by[0] * e; dy += k.by[1] * e; } if (k.turn) turns.push([k.turn * e, k.around]); }
+      for (const l of M.loops) { if (t < l.t0 || (l.dur != null && t > l.t0 + l.dur)) continue;
+        const go = l.while ? movingAt(l.while, t) : 1; if (go <= 0) continue;
+        const ramp = go *  Math.min(1, (t - l.t0) / Math.min(.25, l.period / 2), l.dur != null ? (l.t0 + l.dur - t) / Math.min(.25, l.period / 2) : 1);
+        turns.push([l.amp * ramp * Math.sin(6.2832 * ((t - l.t0) / l.period + (l.phase || 0))), l.around]); }
+      if (!dx && !dy && !turns.some(([a]) => a)) return mask;
+      const out = mk(w, h), o = out.getContext('2d'); o.translate(dx, dy);
+      for (const [a, [px, py]] of turns) { o.translate(px, py); o.rotate(a * Math.PI / 180); o.translate(-px, -py); }
+      o.drawImage(mask, 0, 0); return out;
+    };
     // text animators (packs/animate.js): the mask cut into its letters, words or lines (each glyph's outline, widened a
     // little so outlines and glows go with it; where widened letters meet, the earlier letter keeps the overlap), then
     // each unit moved, turned, scaled, faded and blurred by every animator at time t. Colours come back as paints.
@@ -656,6 +671,7 @@
       let mask, paints = null; const p = s.params || {};
       if (s.anims) ({ mask, paints } = animated(P.masks[i], s)); else mask = revealed(P.masks[i], s.reveal);
       if (!mask) continue;
+      if (s.motion && S.video) mask = moved(mask, s.motion, t);
       switch (s.op) {
         case 'enamel': {
           // a flat colour or a gradient; "opacity" thins it and a blend mode mixes it with what is under it
@@ -799,10 +815,15 @@
   if (!gl) { hud.textContent = 'WebGL2 is not available in this browser.'; return; }
   const VS = `#version 300 es
 in vec2 p; out vec2 uv; out vec2 wp;
-uniform vec2 uStage, uAt, uSize, uOff, uCam; uniform float uTurn, uFlip, uMirror, uPad, uZoom, uScale; uniform int uScreen;
+uniform vec2 uStage, uAt, uSize, uOff, uCam; uniform float uTurn, uFlip, uMirror, uPad, uZoom, uScale, uTip, uFoc, uSpin; uniform int uScreen, uQuadOn; uniform vec2 uQ[4]; uniform float uQk[4];
 void main(){ vec2 sz = (uSize + 2. * uPad) * uScale; uv = p; if (uMirror > .5) uv.x = 1. - uv.x;
-  vec2 l = (p - .5) * sz; l.x *= cos(uFlip); float c = cos(uTurn), s = sin(uTurn);
-  vec2 q = vec2(c * l.x - s * l.y, s * l.x + c * l.y) + uAt + uOff; wp = q; if (uScreen == 0) q = (q - uCam) * uZoom + uStage * .5; gl_Position = vec4(q.x / uStage.x * 2. - 1., 1. - q.y / uStage.y * 2., 0, 1); }`;
+  if (uQuadOn == 1) { ivec2 cn = ivec2(p + .5); int i = cn[0] + 2 * cn[1]; vec2 q = uQ[i]; wp = q; if (uScreen == 0) q = (q - uCam) * uZoom + uStage * .5;   // corners given (an upright plane on a surface)
+    gl_Position = vec4(q.x / uStage.x * 2. - 1., 1. - q.y / uStage.y * 2., 0, 1) / uQk[i]; return; }
+  vec2 l = (p - .5) * sz; l.x *= cos(uFlip);
+  if (uSpin != 0.) { float cs = cos(uSpin), sn = sin(uSpin); l = vec2(cs * l.x - sn * l.y, sn * l.x + cs * l.y); }   // swivelled in its own plane
+  float k = uFoc > 0. ? uFoc / (uFoc - l.y * sin(uTip)) : 1.; l = vec2(l.x, l.y * cos(uTip)) * k;   // tipped back: its top goes away from us
+  float c = cos(uTurn), s = sin(uTurn);
+  vec2 q = vec2(c * l.x - s * l.y, s * l.x + c * l.y) + uAt + uOff; wp = q; if (uScreen == 0) q = (q - uCam) * uZoom + uStage * .5; gl_Position = vec4(q.x / uStage.x * 2. - 1., 1. - q.y / uStage.y * 2., 0, 1) / k; }`;
   const FS = `#version 300 es
 precision highp float;
 in vec2 uv; in vec2 wp; out vec4 o;
@@ -987,21 +1008,35 @@ void main(){
   const FLIP_MS = 760;
   // the moments maps must be rebuilt: coats, drips and reveals
   const allSteps = S.elements.flatMap(e => Object.values(e.faces).flat());
-  const winOf = (steps) => steps.flatMap(s => [s.params?.t0 != null ? [s.params.t0, s.params.t0 + (s.params.dur || 1) + (s.params.drips ? 2.6 : 0)] : null, s.reveal ? [s.reveal.t0, s.reveal.t0 + s.reveal.dur] : null, ...(s.anims || []).map(a => [a.dir === 'loop' ? 0 : a.t0, a.end + (a.props.cursor ? 1.7 : 0)])].filter(Boolean));
+  const winOf = (steps) => steps.flatMap(s => [s.params?.t0 != null ? [s.params.t0, s.params.t0 + (s.params.dur || 1) + (s.params.drips ? 2.6 : 0)] : null, s.reveal ? [s.reveal.t0, s.reveal.t0 + s.reveal.dur] : null, ...(s.motion ? [...s.motion.moves.map(k => [k.t0, k.t0 + k.dur]), ...s.motion.loops.map(l => [l.t0, l.dur != null ? l.t0 + l.dur : 1e9])] : []), ...(s.anims || []).map(a => [a.dir === 'loop' ? 0 : a.t0, a.end + (a.props.cursor ? 1.7 : 0)])].filter(Boolean));
   const inWin = (ws, t) => ws.some(([a, b]) => t >= a - .05 && t <= b + .05);
   let windows = winOf(allSteps);
   const busy = (t) => inWin(windows, t);
   const DIRS = { bottom: [0, 1], top: [0, -1], left: [-1, 0], right: [1, 0] };
+  // how much an element is moving at t, 0 to 1 (40 px a second or more is 1), smoothed: legs swing while it runs
+  var SURFACE_READY;   // set once the elements are indexed (compose runs once before that, while building)
+  function movingAt(name, t) { if (!SURFACE_READY) return 0; const e = EL.get(name); if (!e) return 0; let v = 0;
+    for (const j of [0, .06, .12]) { const a = poseBase(e, t - j), b = poseBase(e, t - j - .06); if (a && b) v += Math.hypot(a.x - b.x, a.y - b.y) / .06; }
+    return Math.min(1, v / 3 / 40); }
+  // "move the ball to the y-rb": where the y-rb is when the move ends (plus a little in front, if given)
+  var goalCache;
+  function goalOf(mv) { if (!SURFACE_READY) return null; goalCache ||= new Map(); if (goalCache.has(mv)) return goalCache.get(mv); goalCache.set(mv, null);
+    const o = EL.get(mv.toEl), r = o && pose(o, mv.t0 + mv.dur, true, 1, true), g = r ? [r.x + (mv.off?.[0] || 0), r.y + (mv.off?.[1] || 0)] : null;
+    goalCache.set(mv, g); return g; }
   // where an element is at time t: its entrance, its glides and its exit
   function poseBase(e, t, ghost) {
     const gone = (q) => ghost ? (q.alpha = 0, q) : null;
-    const q = { x: e.at[0], y: e.at[1], turn: e.turn || 0, scale: e.scale ?? 1, alpha: 1, lift: 0 };
+    const q = { x: e.at[0], y: e.at[1], turn: e.turn || 0, scale: e.scale ?? 1, alpha: 1, lift: 0, tilt: e.tilt || 0, spin: e.spin || 0, h: 0 };
     for (const mv of (e.moves || []).slice().sort((a, b) => a.t0 - b.t0)) {
       if (!V || t <= mv.t0) { if (V) break; }
       const k = V ? easeOf(mv.ease)(clamp((t - mv.t0) / mv.dur)) : 1;
-      if (mv.to) { q.x += (mv.to[0] - q.x) * k; q.y += (mv.to[1] - q.y) * k; }
+      const goal = mv.toEl ? goalOf(mv) : mv.to;
+      if (goal) { q.x += (goal[0] - q.x) * k; q.y += (goal[1] - q.y) * k; }
       if (mv.by) { q.x += mv.by[0] * k; q.y += mv.by[1] * k; }   // relative: from wherever it is when the move starts
       if (mv.turn != null) q.turn += (mv.turn - q.turn) * k; if (mv.scale != null) q.scale += (mv.scale - q.scale) * k;
+      if (mv.tilt != null) q.tilt += (mv.tilt - q.tilt) * k;
+      if (mv.spin != null) q.spin += (mv.spin - q.spin) * k;
+      if (mv.arc && V) { const u = clamp((t - mv.t0) / mv.dur); q.h += mv.arc * 4 * u * (1 - u); }   // thrown: up and down again
       q.lift = Math.max(q.lift, Math.sin(Math.PI * clamp((t - mv.t0) / mv.dur)) * 4);
     }
     if (!V) return q;
@@ -1033,13 +1068,34 @@ void main(){
   }
   // bonds (docs/when.md §6): a target property follows a source property, times a ratio, plus an offset, after a lag.
   // The source is measured from where it was placed, so a bond moves the target only as much as the source has moved.
-  const EL = new Map(S.elements.map(e => [e.name, e]));
+  const EL = new Map(S.elements.map(e => [e.name, e])); SURFACE_READY = true;
   const REF = (e) => ({ x: e.at[0], y: e.at[1], turn: e.turn || 0, scale: e.scale ?? 1, alpha: 1 });
-  function pose(e, t, ghost, depth = 0) {
-    const q = poseBase(e, t, ghost); if (!q || !e.links?.length || depth > 4) return q;
-    for (const l of e.links) { const src = EL.get(l.src); if (!src) continue;
-      const sq = pose(src, Math.max(0, t - (l.lag || 0)), true, depth + 1), r = REF(src);
+  // standing on another element (packs/parts.js "stand"): its place is a point of that element, wherever that element is,
+  // however it is tipped; nearer points are bigger, and its feet (its bottom middle) are on the point
+  const FOC = Math.max(W, H) * 1.1;   // the lens: smaller is more dramatic
+  const onSurface = (e, q, t, depth) => {
+    const base = EL.get(e.on), P = base && pose(base, t, true, depth + 1); if (!P) return q;
+    const [bw, bh] = base.size, sp = (P.spin || 0) * Math.PI / 180, ux = (q.x - bw / 2) * P.scale, uy = (q.y - bh / 2) * P.scale, a = (P.tilt || 0) * Math.PI / 180;
+    const lx = Math.cos(sp) * ux - Math.sin(sp) * uy, ly = Math.sin(sp) * ux + Math.cos(sp) * uy;
+    const k = FOC / (FOC - ly * Math.sin(a)), sx = lx * k, sy = ly * Math.cos(a) * k, c = Math.cos(P.turn * Math.PI / 180), s2 = Math.sin(P.turn * Math.PI / 180);
+    if (e.fixed && !e.lying) {   // an upright plane fixed to the surface, along its width: its two bottom corners are points of it
+      const sc0 = q.scale, put = (x) => { const vx = Math.cos(sp) * (x - bw / 2) * P.scale - Math.sin(sp) * uy, vy = Math.sin(sp) * (x - bw / 2) * P.scale + Math.cos(sp) * uy;
+        const kk = FOC / (FOC - vy * Math.sin(a)), px = vx * kk, py = vy * Math.cos(a) * kk; return [P.x + c * px - s2 * py, P.y + s2 * px + c * py, kk]; };
+      const [ew, eh] = e.size, L0 = put(q.x - ew / 2), R0 = put(q.x + ew / 2);
+      q.quad = [[L0[0], L0[1] - eh * L0[2] * sc0], [R0[0], R0[1] - eh * R0[2] * sc0], [L0[0], L0[1]], [R0[0], R0[1]]]; q.qk = [L0[2], R0[2], L0[2], R0[2]];
+      q.scale = sc0 * (L0[2] + R0[2]) / 2; q.x = (L0[0] + R0[0]) / 2; q.y = (L0[1] + R0[1]) / 2 - eh / 2 * q.scale; q.alpha *= P.alpha; q.depth = -ly * Math.sin(a);
+      return q;
+    }
+    q.scale *= k; q.x = P.x + c * sx - s2 * sy; q.y = P.y + s2 * sx + c * sy - (e.lying ? 0 : e.size[1] / 2 * q.scale) - q.h * q.scale; if (e.lying) { q.tilt = P.tilt; q.spin = (P.spin || 0) + (q.spin || 0); q.turn += P.turn; } q.alpha *= P.alpha; q.depth = -ly * Math.sin(a);
+    return q;
+  };
+  // things on a surface are bonded where they stand (in the surface's pixels), then placed on it
+  function pose(e, t, ghost, depth = 0, local = false) {
+    let q = poseBase(e, t, ghost); if (!q) return q;
+    if (e.links?.length && depth <= 4) for (const l of e.links) { const src = EL.get(l.src); if (!src) continue;
+      const sq = pose(src, Math.max(0, t - (l.lag || 0)), true, depth + 1, !!(e.on && src.on)), r = REF(src);
       q[l.to] += (l.k ?? 1) * (sq[l.from] - r[l.from]) + (l.b || 0); }
+    if (!local && e.on && depth < 5) q = onSurface(e, q, t, depth);
     return q;
   }
   // colour as state: an object's own colour (its first fill), then each change moving it toward a new colour
@@ -1057,9 +1113,20 @@ void main(){
   // A piece with no camera keys at all drifts in slowly (4% over the whole piece, or over each shot).
   const shotOfKey = (k) => { let i = -1; (S.shots || []).forEach((sh, j) => { if (k.t0 >= sh.t0 - 1e-6) i = j; }); return i; };
   function camera(t, shot = null) {
-    const c = { x: W / 2, y: H / 2, zoom: 1 };
-    if (!V) return c;
+    if (!V) return { x: W / 2, y: H / 2, zoom: 1 };
     const SH2 = S.shots || [], sh = shot != null && SH2.length ? SH2[shot] : null;
+    const F = (TL.follow || []).find(f => t >= f.t0 - 1e-6 && (f.t1 == null || t <= f.t1 + .8));
+    if (F) {   // following an element: its place, smoothed over half a second, eased in and out
+      const base = cameraKeys(t, sh, SH2, shot), el = EL.get(F.el); let x = 0, y = 0, n = 0;
+      for (let j = 0; j < 8; j++) { const at = el && pose(el, Math.max(0, t - j * .07), true); if (at) { x += at.x; y += at.y; n++; } }
+      if (!n) return base;
+      const kin = easeIO(clamp((t - F.t0) / .8)), kout = F.t1 == null ? 1 : 1 - easeIO(clamp((t - F.t1) / .8)), k = Math.min(kin, kout);
+      return { x: base.x + (x / n - base.x) * k, y: base.y + (y / n - base.y) * k, zoom: base.zoom + ((F.zoom ?? base.zoom) - base.zoom) * k };
+    }
+    return cameraKeys(t, sh, SH2, shot);
+  }
+  function cameraKeys(t, sh, SH2, shot) {
+    const c = { x: W / 2, y: H / 2, zoom: 1 };
     if (!TL.camera.length) { c.zoom = sh ? 1 + .04 * clamp((t - sh.t0) / (sh.dur + (SH2[shot + 1]?.in?.dur || 0))) : 1 + .04 * (t / T); return c; }
     const keys = TL.camera.filter(k => !sh || shotOfKey(k) === shot).sort((a, b) => a.t0 - b.t0), past = sh && t > sh.t0 + sh.dur;
     keys.forEach((k, i) => { if (t <= k.t0) return; const x = (t - k.t0) / k.dur;
@@ -1233,6 +1300,7 @@ void main(){
     return a;
   };
   // only elements with a coat or reveal under way at t (or just before) are recomposed; all of them after a jump
+  const STANDING = built.filter(b => b.e.on && !b.e.lying);
   for (const b of built) b.win = [...winOf(Object.values(b.e.faces).flat()), ...(b.e.rings || []).map(r => [r.t0, r.t0 + (r.dur || .6)])];
   const refresh = (t, all) => { for (const b of built) if (all || inWin(b.win, t) || inWin(b.win, lastT)) for (const k of Object.keys(b.surf)) { const f = b.surf[k]; if (!f.tex) continue; const maps = compose(f.P, t); [0, 1, 2, 3, 4, 6].forEach((i) => { gl.bindTexture(gl.TEXTURE_2D, f.tex[i]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, maps[i]); }); } };
   // bare: no background, no cast shadow, no edge band; alpha is the silhouette (clean cut-outs for posters)
@@ -1356,7 +1424,11 @@ void main() { gtOut = transition(gl_FragCoord.xy / uView); }`));
     const scene = (only, target = null) => {
       if (bare) gl.clearColor(0, 0, 0, 0); else gl.clearColor(bg[0], bg[1], bg[2], 1); gl.clear(gl.COLOR_BUFFER_BIT);
       if (only != null) { const sc = camera(t, only); gl.uniform2f(U('uCam'), sc.x, sc.y); gl.uniform1f(U('uZoom'), sc.zoom); }
-    for (const b of built) {
+    // things standing on something are drawn far to near (their feet's height on screen), in the places they hold in the stack
+    let order = built;
+    if (STANDING.length > 1) { const feet = new Map(STANDING.map(b => { const q = pose(b.e, t, true); return [b, q ? q.y + b.e.size[1] / 2 * q.scale : 0]; }));
+      const sorted = [...STANDING].sort((a, b) => feet.get(a) - feet.get(b)); let k = 0; order = built.map(b => feet.has(b) ? sorted[k++] : b); }
+    for (const b of order) {
       const e = b.e; if (only != null && e.shot != null && e.shot !== only) continue;
       const q = pose(e, t); if (!q) continue;
       // an object brought in with a transition: drawn alone (premultiplied), then mixed in from nothing, in its place in the stack
@@ -1380,13 +1452,15 @@ void main() { gtOut = transition(gl_FragCoord.xy / uView); }`));
     };
     const drawOne = (b, q) => {
       const e = b.e;
+      gl.uniform1i(U('uScreen'), e.pinned ? 1 : 0);   // pinned to the screen: the camera doesn't move it
+      gl.uniform1i(U('uQuadOn'), q.quad ? 1 : 0); if (q.quad) { gl.uniform2fv(U('uQ'), q.quad.flat()); gl.uniform1fv(U('uQk'), q.qk); }
       const angle = angleAt(b, t), face = faceOf(b, angle), tex = b.surf[face].tex, [w, h] = e.size, turn = q.turn * Math.PI / 180, thick = e.body.thick_mm * PXMM, inkB = e.body.color === 'none';
       const mirror = face === 'back' ? 1 : 0;
       gl.uniform1f(U('uHeld'), e.held ? 1 : 0); gl.uniform1f(U('uFlat'), e.flat ? 1 : 0); { const c = V && e.colors?.length ? colorAt(e, t) : null; gl.uniform4f(U('uTint'), ...(c ? c.rgb : [0, 0, 0]), c ? c.a : 0); }
       gl.uniform3f(U('uL'), ...(e.held ? Lh : Ls));
       gl.uniform2f(U('uTilt'), e.held ? light[0] : 0, e.held ? light[1] : 0); gl.uniform2f(U('uEnvRot'), e.held ? 0 : light[0] * .3, e.held ? 0 : light[1] * .2); gl.uniform1f(U('uGlare'), e.held ? .4 : 1);
       tex.forEach((tt, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, tt); gl.uniform1i(U(NAMES[i]), i); });
-      gl.uniform2f(U('uAt'), q.x, q.y); gl.uniform2f(U('uSize'), w, h); gl.uniform1f(U('uTurn'), turn); gl.uniform1f(U('uScale'), q.scale); gl.uniform1f(U('uAlpha'), q.alpha * (e.alpha ?? 1));
+      gl.uniform2f(U('uAt'), q.x, q.y); gl.uniform2f(U('uSize'), w, h); gl.uniform1f(U('uTurn'), turn); gl.uniform1f(U('uTip'), (q.tilt || 0) * Math.PI / 180); gl.uniform1f(U('uSpin'), (q.spin || 0) * Math.PI / 180); gl.uniform1f(U('uFoc'), FOC); gl.uniform1f(U('uScale'), q.scale); gl.uniform1f(U('uAlpha'), q.alpha * (e.alpha ?? 1));
       gl.uniform1f(U('uFlip'), angle * Math.PI / 180); gl.uniform1f(U('uFlipA'), ((angle % 360) + 360) % 360 > 180 ? (((angle % 360) + 360) % 360 - 360) * Math.PI / 180 : (((angle % 360) + 360) % 360) * Math.PI / 180); gl.uniform1f(U('uFibres'), e.body.fibres || 0);
       const lift = (e.up_mm + q.lift) * PXMM;
       if (!inkB && !bare) { gl.uniform1i(U('uMode'), 0); gl.uniform1f(U('uMirror'), 0); gl.uniform1f(U('uPad'), 80); gl.uniform2f(U('uOff'), lift * (.5 - light[0] * .4), lift * (.8 - light[1] * .4)); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
@@ -1411,8 +1485,8 @@ void main() { gtOut = transition(gl_FragCoord.xy / uView); }`));
     if (P0) fxChain(post, t, fxPool().slice(0, 4), null, false);
     if (TL.captions.length && drawCaptions(t)) {
       gl.activeTexture(gl.TEXTURE0 + CAP_UNIT); gl.bindTexture(gl.TEXTURE_2D, capTex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, capC);
-      gl.uniform1i(U('uCap'), CAP_UNIT); gl.uniform1i(U('uMode'), 3); gl.uniform1i(U('uScreen'), 1); gl.uniform2f(U('uAt'), W / 2, H / 2); gl.uniform2f(U('uSize'), W, H);
-      gl.uniform1f(U('uTurn'), 0); gl.uniform1f(U('uFlip'), 0); gl.uniform1f(U('uMirror'), 0); gl.uniform1f(U('uScale'), 1); gl.uniform2f(U('uOff'), 0, 0); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      gl.uniform1i(U('uCap'), CAP_UNIT); gl.uniform1i(U('uMode'), 3); gl.uniform1i(U('uScreen'), 1); gl.uniform1i(U('uQuadOn'), 0); gl.uniform2f(U('uAt'), W / 2, H / 2); gl.uniform2f(U('uSize'), W, H);
+      gl.uniform1i(U('uQuadOn'), 0); gl.uniform1f(U('uTurn'), 0); gl.uniform1f(U('uTip'), 0); gl.uniform1f(U('uSpin'), 0); gl.uniform1f(U('uFlip'), 0); gl.uniform1f(U('uMirror'), 0); gl.uniform1f(U('uScale'), 1); gl.uniform2f(U('uOff'), 0, 0); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     }
     frames++;
   };

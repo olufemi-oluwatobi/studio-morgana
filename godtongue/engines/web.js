@@ -149,7 +149,7 @@ export function toScene(doc) {
   const tl = doc.timeline || {}, rv = tl.reveals || {};
   const cs = tl.captionStyle || { font: 'Jost', size: 60, color: '#1d1b18', y: null, weight: 500 };
   const ff = (tl.captions || []).length ? (fontFile(cs.font, cs.weight, 'normal') || fontFile(cs.font, 400, 'normal')) : null;
-  const timeline = { camera: tl.camera || [], captions: tl.captions || [], captionStyle: { ...cs, src: ff ? 'data:font/woff2;base64,' + fs.readFileSync(ff).toString('base64') : null } };
+  const timeline = { camera: tl.camera || [], follow: tl.follow || [], captions: tl.captions || [], captionStyle: { ...cs, src: ff ? 'data:font/woff2;base64,' + fs.readFileSync(ff).toString('base64') : null } };
 
   const elements = Object.entries(doc.elements).sort((a, b) => a[1].order - b[1].order).map(([name, e]) => {
     // a placed card carries its own document: its faces, layers and materials are that file's
@@ -159,9 +159,12 @@ export function toScene(doc) {
     }
     if (doc.kind === 'stage') {
       // a stage element is one face: its own steps, with reveals timed from the layers it draws
-      const src = doc.sides[name]?.steps || [];
+      // a step that paints several parts, some of which move on their own, becomes one step per part, so each moves alone
+      const src = (doc.sides[name]?.steps || []).flatMap(st => { const T = st.area?.terms || [];
+        return T.length > 1 && !st.area.minus?.length && !st.area.within?.length && T.some(x => tl.parts?.[x.ref]) ? T.map(x => ({ ...st, area: { ...st.area, terms: [x] } })) : [st]; });
       const steps = faceSet(doc, { front: { steps: src } }, unsupported, e.size).front;
-      steps.forEach((st, k) => { const hit = src[k].area?.terms.map(x => rv[x.ref]).find(Boolean); if (hit) st.reveal = hit; animators(doc, src[k], st); });
+      steps.forEach((st, k) => { const hit = src[k].area?.terms.map(x => rv[x.ref]).find(Boolean); if (hit) st.reveal = hit; animators(doc, src[k], st);
+        const pm = src[k].area?.terms.map(x => tl.parts?.[x.ref]).find(Boolean); if (pm) st.motion = pm; });   // a part that moves on its own (packs/parts.js)
       return { name, ...e, ...(doc.canvas?.flat ? { flat: true } : {}), faces: { front: steps } };
     }
     // a card or canvas: the blank is its stock, sized to its body rectangle inside the grid; faces are its sides

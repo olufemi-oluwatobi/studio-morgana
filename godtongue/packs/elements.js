@@ -117,6 +117,8 @@ export default function elements(reg) {
       const props = []; let cur = '', q = false;
       for (const ch of head ? text.slice(head[0].length) : '') { if (ch === '"') q = !q; if (ch === ',' && !q) { props.push(cur.trim()); cur = ''; } else cur += ch; }
       if (cur.trim()) props.push(cur.trim());
+      // "at a third from the left, 80% from the top, 20 up" is one prop: the point's later clauses join it
+      for (let k = props.length - 1; k > 0; k--) if (/^at\s/i.test(props[k - 1]) && /^(\d+(\.\d+)?%|a\s|an\s|one\s|two\s|three\s|halfway|-?[\d.]+\s+(px\s+)?(up|down|left|right|higher|lower)\b)/i.test(props[k])) { props[k - 1] += ', ' + props[k]; props.splice(k, 1); }
       // new names for every part: game1-title → game2-title, title → game2-title
       const ren = new Map([[src, dst], ...rec.made.map(n => [n, n.startsWith(src + '-') ? dst + n.slice(src.length) : `${dst}-${n}`])]);
       const local = (n) => n.startsWith(src + '-') ? n.slice(src.length + 1) : n;
@@ -128,8 +130,12 @@ export default function elements(reg) {
       const sub = (line) => line.split(/("(?:[^"\\]|\\.)*")/).map((seg, k) => k % 2 ? seg : [...ren].sort((a, b) => b[0].length - a[0].length)
         .reduce((x, [a, b]) => x.replace(new RegExp(`(?<![\\w-])${a.replace(/[-]/g, '\\-')}(?![\\w-])`, 'g'), b), seg)).join('');
       for (const p of props) {
+        const sk = rec.lines.findIndex(l => /^\s*(stand|lie)\b/i.test(l));
+        if (/^at\s/i.test(p) && sk > 0 && !/^at\s+-?[\d.]+\s+-?[\d.]+$/i.test(p)) {   // standing on something: a point of it, in words
+          lines[sk] = lines[sk].replace(/\s+at\s+.*?(,\s*fixed)?\s*\.?\s*$/i, (m, fx) => ` ${p}${fx || ''}`); continue; }
         const pos = p.match(/^at\s+(-?[\d.]+)\s+(-?[\d.]+)$/i);
-        if (pos) { lines[0] = /\bat\s+-?[\d.]+\s+-?[\d.]+/.test(lines[0]) ? lines[0].replace(/\bat\s+-?[\d.]+\s+-?[\d.]+/, `at ${pos[1]} ${pos[2]}`) : lines[0].replace(/\.\s*$/, '') + `, at ${pos[1]} ${pos[2]}.`; continue; }
+        if (pos) { for (let k = 1; k < lines.length; k++) if (/^\s*(stand|lie)\b/i.test(lines[k])) lines[k] = lines[k].replace(/\bat\s+-?[\d.]+\s+-?[\d.]+/, `at ${pos[1]} ${pos[2]}`);   // standing on something: its place there
+          lines[0] = /\bat\s+-?[\d.]+\s+-?[\d.]+/.test(lines[0]) ? lines[0].replace(/\bat\s+-?[\d.]+\s+-?[\d.]+/, `at ${pos[1]} ${pos[2]}`) : lines[0].replace(/\.\s*$/, '') + `, at ${pos[1]} ${pos[2]}.`; continue; }
         const str = p.match(/^(.*?)\s*("(?:[^"\\]|\\.)*")\s*(?:in\s+(.+))?$/);
         if (str) {
           const n = part(str[1]), k = lines.findIndex(l => new RegExp(`\\b(?:called|as)\\s+${n.replace(/-/g, '\\-')}(?![\\w-])`).test(l) && /"/.test(l));   // write … called it, or pick out … as it

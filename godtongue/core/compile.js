@@ -119,6 +119,8 @@ function makeContext(doc, reg, diagnostics, baseDir, assetDirs) {
     resolve(name) {                       // "petals" finds "petal"
       const L = doc.layers, Z = doc.zones;
       for (const n of [name, name.replace(/ies$/, 'y'), name.replace(/es$/, ''), name.replace(/s$/, '')]) if (L[n] || Z[n]) return n;
+      // "man1-leg" finds the man1's part called "leg" (what its clones call man2-leg)
+      for (const el of Object.keys(doc.elements || {})) if (name.startsWith(el + '-') && L[name.slice(el.length + 1)]?.side === el) return name.slice(el.length + 1);
       // one of several: "third-orbit" finds "orbit-3", "last-ray" the last of the rays
       const o = name.match(/^(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth|last)-(.+)$/);
       if (o) {

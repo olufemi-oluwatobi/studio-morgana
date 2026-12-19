@@ -186,9 +186,12 @@ export function pointFor(ctx, name, toks) {
 export function placeThings(ctx, news, place, dry = false) {
   if (!news.length) return;
   const B = union(news.map(th => boxOf(ctx, th))); if (!B) return;
-  const page = place.targets.length === 1 && place.targets[0].ref === 'card' && place.targets[0].name === 'card';
+  let page = place.targets.length === 1 && place.targets[0].ref === 'card' && place.targets[0].name === 'card';
+  // parts drawn inside an element on a stage ("at the far top", "at the perfect centre") are placed in the element itself
+  const host = page && ctx.doc.kind === 'stage' && news.every(n => !n.el) && ctx.side && ctx.doc.elements?.[ctx.side];
+  if (host) { page = false; place = { ...place, targets: [{ name: ctx.side, ref: 'card', side: ctx.side, el: host }] }; }
   // a layer placed on the object it is drawn on works in that object's own space (0 0 is its top left corner)
-  const onIt = (th) => th.el && news.every(n => !n.el && n.name && (n.name === th.name || n.name.startsWith(th.name + '-')));
+  const onIt = (th) => th.el && (th.el === host || news.every(n => !n.el && n.name && (n.name === th.name || n.name.startsWith(th.name + '-'))));
   const T = union(place.targets.map(th => onIt(th) ? [0, 0, th.el.size[0], th.el.size[1]] : boxOf(ctx, th)));
   if (!T) ctx.err('that has no size to place things by');
   const inset = place.far ? 0 : place.inset ?? (page ? (ctx.margin ?? 0) : 0), gap = place.gap ?? (ctx.gap ?? 24);
@@ -463,7 +466,7 @@ export default function layout(reg) {
   });
   // a timed move or glide to a point: work out where the thing's centre goes, then move it there over time
   const timedTo = (ctx, toks, orig, s) => {
-    const r = readThings(ctx, toks, 0); if (r.things.length !== 1 || !r.things[0].el) return false;
+    const r = readThings(ctx, toks, 0); if (r.things.length !== 1 || !r.things[0].el || r.things[0].el.on) return false;   // on a surface: its own points (surfacePoint)
     const rest = toks.slice(r.i); if (!rest.some(t => t.t === 'num' && t.unit === 's') && !ctx.live) return false;
     const { toks: t2, place } = takePlacement(ctx, rest, { to: true, noIn: true }); if (!place || place.row) return false;
     const [dx, dy] = placeThings(ctx, r.things, place, true), e = r.things[0].el;
@@ -483,7 +486,46 @@ export default function layout(reg) {
   wrap('move', (ctx, toks, s, orig) => {
     if (timedTo(ctx, toks, orig, s)) return;
     const r = readThings(ctx, toks, 0);
+    if (r.things.length && r.things.every(th => th.el?.on)) return orig(ctx, toks, s);
     if (r.things.length) { const { place } = takePlacement(ctx, toks.slice(r.i), { to: isWord(toks[r.i], 'to') }); if (place && !place.row) { placeThings(ctx, r.things, place); ctx.it = r.things.length > 1 ? r.things.map(x => x.name) : r.things[0].name; return; } }
     return orig(ctx, toks, s);
   });
+}
+
+// A point of a surface, in its own pixels, for things standing on it (packs/parts.js): the same point words, with the
+// surface (or one of its parts, or something standing on it) as the frame.
+//   at the centre of the pitch · at the spot · at the top left of the box-top · at a third from the left, 80% from the top
+//   at the y-cb1, 60 up · to two thirds from the left of the box-bottom, 20 down
+// toks start after "at" / "to"; returns { pt, used } (how many clauses it took) or null.
+export function surfacePoint(ctx, base, toks) {
+  const B = ctx.doc.elements[base], [W, Ht] = B.size, cl = splitC(toks);
+  const frameOf = (c, k) => {   // "of the box-top" → that part's box; "of the y-cb1" → his place; none → the surface
+    if (!isWord(c[k], 'of')) return { box: [0, 0, W, Ht], end: k };
+    let j = k + 1; while (isWord(c[j], 'the')) j++; const n = c[j]?.t === 'word' ? c[j].v : null;
+    if (n === base) return { box: [0, 0, W, Ht], end: j + 1 };
+    const b = boxIn(n); if (!b) ctx.err(`"${n}" is not a part of the ${base} or something on it`, `name a part drawn on the ${base} (its lines and shapes), or a thing standing on it`);
+    return { box: b, end: j + 1 };
+  };
+  const boxIn = (n) => { const r = ctx.resolve(n), L = ctx.doc.layers[r]; if (L && L.side === base) { const s = L.shapes?.length ? bbox(L.shapes) : L.box; if (s) return s; }
+    const e = ctx.doc.elements?.[n]; if (e && e.on === base) return [e.at[0], e.at[1], e.at[0], e.at[1]]; return null; };
+  let x = null, y = null, used = 0;
+  const c0 = cl[0] || []; let k = 0; while (isWord(c0[k], 'the')) k++;
+  if (c0[0]?.t === 'num' && c0[1]?.t === 'num') { x = c0[0].v; y = c0[1].v; used = 1; }
+  else if (c0[k]?.t === 'word' && H.has(c0[k].v)) {   // the centre / the top left (of …)
+    const ws = []; while (c0[k]?.t === 'word' && H.has(c0[k].v)) ws.push(c0[k++].v);
+    const { box } = frameOf(c0, k), h = ws.includes('left') ? 0 : ws.includes('right') ? 1 : .5, v = ws.includes('top') || ws.includes('upper') ? 0 : ws.includes('bottom') || ws.includes('lower') ? 1 : .5;
+    x = box[0] + (box[2] - box[0]) * h; y = box[1] + (box[3] - box[1]) * v; used = 1;
+  } else if (readFraction(c0, 0)) used = 0;
+  else if (c0[k]?.t === 'word' && boxIn(c0[k].v)) { const b = boxIn(c0[k].v); x = (b[0] + b[2]) / 2; y = (b[1] + b[3]) / 2; used = 1; }
+  // shares of the frame, one axis each: "a third from the left, 80% from the top (of the box-top)"
+  let box = [0, 0, W, Ht];
+  for (let ci = used; ci < cl.length; ci++) {
+    const c = cl[ci].filter(t => !isWord(t, 'and')), fr = readFraction(c, isWord(c[0], 'at') ? 1 : 0);
+    if (fr) { const f2 = frameOf(c, fr.end); box = f2.box; if (fr.axis === 'x') x = box[0] + (box[2] - box[0]) * fr.f; else y = box[1] + (box[3] - box[1]) * fr.f; used = ci + 1; continue; }
+    const nu = readNudge(ctx, c, 0); if (nu && nu.end === c.length && x != null && y != null) { x += nu.dx; y += nu.dy; used = ci + 1; continue; }
+    break;
+  }
+  if (x == null && y == null) return null;
+  if (x == null) x = (box[0] + box[2]) / 2; if (y == null) y = (box[1] + box[3]) / 2;
+  return { pt: [Math.round(x * 10) / 10, Math.round(y * 10) / 10], used };
 }

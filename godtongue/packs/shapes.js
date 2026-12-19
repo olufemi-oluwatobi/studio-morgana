@@ -1,3 +1,5 @@
+import { partTurn } from './parts.js';
+import { readThings } from './english.js';
 // Shapes pack: the elements and manipulations every design is built from.
 // Elements:      circle, ellipse, rectangle, star, spiral, shape (straight sides), line, curve (smooth, through points)
 // Manipulations: move, turn, scale, mirror, flip, copy, hollow, fill, dash, group
@@ -209,6 +211,10 @@ export default function shapes(reg) {
     examples: ['turn the plane 35 degrees.', 'turn the petal 72 degrees around 0 0.'],
     run(ctx, toks) {
       if (loopElement(ctx, toks, 'spin')) return;   // "turn the wheel, every 4 s": a stage element that keeps spinning
+      if (toks.some(t => isWord(t, 'over')) || toks.some(t => t.t === 'num' && t.unit === 's')) {   // a part turning over time (packs/parts.js)
+        const { things, i } = readThings(ctx, toks), rest = toks.slice(i), a = deg(rest.find(t => t.t === 'num' && t.unit !== 's' && t.unit !== 'ms'));
+        if (things.length && things.every(t => t.L)) { if (a == null) ctx.err('turn it how far?', 'e.g. "turn the arm 40 degrees around its top, at 2 s, over 0.4 s"'); for (const th of things) partTurn(ctx, th, rest, a); return; }
+      }
       each(ctx, toks, (L, m, rest) => {
         const a = deg(rest.find(t => t.t === 'num')); if (a == null) ctx.err('turn it how far?', 'e.g. "turn it 30 degrees"');
         L.shapes = mapShapes(L.shapes, T.turn(a, pivot(ctx, m, L.shapes)));

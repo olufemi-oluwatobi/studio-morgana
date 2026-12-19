@@ -75,6 +75,10 @@ export function members(ctx, name) {
   return set.flatMap(m => { const th = thing(ctx, m); return th ? [th] : (members(ctx, m) || []); });
 }
 // "the title", "the title and the body", "the one, the two and the three", "it", "the third orbit", "every other dot"
+import { partMove, boxOf } from './parts.js';
+import { surfacePoint } from './layout.js';
+const centreOfPart = (L) => { const b = boxOf(L); return [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]; };
+
 export function readThings(ctx, toks, i = 0) {
   const out = [];
   for (;;) {
@@ -512,16 +516,28 @@ export default function english(reg) {
         if (d.v === 'up') dy -= v; else if (d.v === 'down') dy += v; else if (d.v === 'left') dx -= v; else dx += v;
       }
       if (!rel && after(rest, 'by', 2)) { [dx, dy] = after(rest, 'by', 2).map(ctx.px); rel = true; }
-      if (!to && !rel) ctx.err('move it where?', 'e.g. "move the badge to 540 300." or "move the badge 40 right."');
-      const at = after(rest, 'at') ?? ctx.when, over = after(rest, 'over'), timed = at != null || over != null, ease = words.map(w => EASE[w]).find(Boolean) || easeFrom(words);
+      // "move the ball to the y-rb": wherever that element is when the move ends (an object in a video)
+      let toEl = null, toOff = null; if (!to) { const ti = rest.findIndex(x => isWord(x, 'to')); if (ti >= 0) { let j = ti + 1; while (isWord(rest[j], 'the')) j++; if (rest[j]?.t === 'word' && ctx.doc.elements?.[rest[j].v]) {
+        toEl = rest[j].v; if (rel) { toOff = [dx, dy]; rel = false; dx = dy = 0; } } } }   // "to the y-rb, 20 up": a little off where he will be
+      // on a surface, a point of it: "to the centre of the box-top", "to a third from the left, 80% from the top" (layout.js)
+      let surf = null; if (!to && !rel && !toEl) { const ti = rest.findIndex(x => isWord(x, 'to')), on = th.find(x => x.el?.on)?.el.on;
+        if (ti >= 0 && on) { surf = surfacePoint(ctx, on, rest.slice(ti + 1)); if (surf) to = surf.pt; } }
+      if (!to && !rel && !toEl) ctx.err('move it where?', 'e.g. "move the badge to 540 300.", "move the badge 40 right." or "move the ball to the y-rb, at 9 s, over 1 s."');
+      const at = after(rest, 'at') ?? ctx.when, over = after(rest, 'over') ?? ctx.over, timed = at != null || over != null, ease = words.map(w => EASE[w]).find(Boolean) || easeFrom(words);
       for (const t of th) {
         if (t.el) {
           const cur = [...(t.el.moves || [])].sort((a, b) => a.t0 - b.t0).filter(k => k.to).at(-1)?.to || t.el.at;
+          if (toEl) { if (!timed) ctx.err(`moving to the ${toEl} needs a time`, 'e.g. "…, at 9 s, over 1 s"'); const ai = rest.findIndex(x => isWord(x, 'arcing', 'lofted', 'chipped')), arc = ai >= 0 ? (rest[ai + 1]?.t === 'num' ? rest[ai + 1].v : 120) : null;
+            (t.el.moves ||= []).push({ t0: at ?? 0, dur: over ?? .6, ...(ease ? { ease } : {}), toEl, ...(toOff ? { off: toOff } : {}), ...(arc ? { arc: Number(arc) } : {}) }); continue; }
           const goal = to || [cur[0] + dx, cur[1] + dy];
           // inside a rule the move is measured from wherever the object is when the rule fires
           const dur = over ?? (ease?.startsWith('spring-') ? null : .6);   // a spring takes the time it needs (web/timing.js)
           if (timed && ctx.live && !to) (t.el.moves ||= []).push({ t0: at ?? 0, dur, ...(ease ? { ease } : {}), by: [dx, dy] });
-          else if (timed) (t.el.moves ||= []).push({ t0: at ?? 0, dur, ...(ease ? { ease } : {}), to: goal }); else t.el.at = goal;
+          else if (timed) { const ai = rest.findIndex(x => isWord(x, 'arcing', 'lofted', 'chipped')), arc = ai >= 0 ? (rest[ai + 1]?.t === 'num' ? rest[ai + 1].v : 120) : null;   // thrown: "arcing 120" px high at its top
+            (t.el.moves ||= []).push({ t0: at ?? 0, dur, ...(ease ? { ease } : {}), to: goal, ...(arc ? { arc: Number(arc) } : {}) }); } else t.el.at = goal;
+        } else if (timed && t.L) {   // a part of an element travels on its own (packs/parts.js)
+          const c = t.L.box ? [(t.L.box[0] + t.L.box[2]) / 2, (t.L.box[1] + t.L.box[3]) / 2] : centreOfPart(t.L);
+          partMove(ctx, t, { t0: at ?? 0, dur: over ?? .6, ease, by: to ? [to[0] - c[0], to[1] - c[1]] : [dx, dy] });
         } else if (timed) ctx.err(`only an object on a stage can travel over time`, `"${t.name}" is drawn on a surface; without a time it moves at once`);
         else if (t.L?.kind === 'text' || t.L?.at) { const L = t.L, c = L.box ? [(L.box[0] + L.box[2]) / 2, (L.box[1] + L.box[3]) / 2] : L.at; const ddx = to ? to[0] - c[0] : dx, ddy = to ? to[1] - c[1] : dy; L.at = [r2(L.at[0] + ddx), r2(L.at[1] + ddy)]; if (L.kind === 'text') L.box = textBox(L); }
         else if (t.L?.shapes) say(ctx, t.side, to ? `shift the ${t.name} to ${to[0]} ${to[1]}.` : `shift the ${t.name} by ${dx} ${dy}.`);

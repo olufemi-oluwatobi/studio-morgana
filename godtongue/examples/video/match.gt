@@ -1,0 +1,1498 @@
+-- One minute of football: two kinds of stick men, a pitch, goals, a ball that flies in arcs, a camera that goes round.
+-- Everything is shapes and clones. Each second is a moment where both teams move together; passes go to a player.
+Let there be a flat video called match, 1080 by 1920, on #050505, 60 s long, fps 30.
+
+-- ── the pitch ──
+make a sticker called pitch from ink, 952 by 1470, at 540 1060.
+draw a rectangle called stripe-0, 952 by 147, at the far top.
+draw a rectangle called stripe-1, 952 by 147, under the stripe-0, 0 apart.
+draw a rectangle called stripe-2, 952 by 147, under the stripe-1, 0 apart.
+draw a rectangle called stripe-3, 952 by 147, under the stripe-2, 0 apart.
+draw a rectangle called stripe-4, 952 by 147, under the stripe-3, 0 apart.
+draw a rectangle called stripe-5, 952 by 147, under the stripe-4, 0 apart.
+draw a rectangle called stripe-6, 952 by 147, under the stripe-5, 0 apart.
+draw a rectangle called stripe-7, 952 by 147, under the stripe-6, 0 apart.
+draw a rectangle called stripe-8, 952 by 147, under the stripe-7, 0 apart.
+draw a rectangle called stripe-9, 952 by 147, under the stripe-8, 0 apart.
+enamel the stripe-0 and the stripe-2 and the stripe-4 and the stripe-6 and the stripe-8 in #16301a.
+enamel the stripe-1 and the stripe-3 and the stripe-5 and the stripe-7 and the stripe-9 in #1a381f.
+draw a rectangle called touchline, 940 by 1458, at the perfect centre, hollow, 4 wide.
+draw a rectangle called halfway, 940 by 4, at the perfect centre.
+draw a circle called centre-circle, 128 big, at the perfect centre, hollow 4.
+draw a circle called spot, 5 big, at the perfect centre.
+draw a rectangle called box-top, 564 by 231, at the far top, 6 down, hollow, 4 wide.
+draw a rectangle called box-bottom, 564 by 231, at the far bottom, 6 up, hollow, 4 wide.
+draw a rectangle called six-top, 256 by 77, at the far top, 6 down, hollow, 4 wide.
+draw a rectangle called six-bottom, 256 by 77, at the far bottom, 6 up, hollow, 4 wide.
+enamel the touchline and the halfway and the centre-circle and the spot and the box-top and the box-bottom and the six-top and the six-bottom in #cfe3cf.
+tip the pitch back 74 degrees.
+
+-- ── the goals: a frame and a net, standing on the goal lines ──
+make a sticker called goal-top from ink, 240 by 120, at 540 300.
+draw a line called post-l, from 10 118 to 10 10, 7 wide.
+draw a line called post-r, from 230 118 to 230 10, 7 wide.
+draw a line called bar, from 10 10 to 230 10, 7 wide.
+draw a line called net-v1, from 37.5 12 to 37.5 116, 2 wide.
+draw a line called net-v2, from 65.0 12 to 65.0 116, 2 wide.
+draw a line called net-v3, from 92.5 12 to 92.5 116, 2 wide.
+draw a line called net-v4, from 120.0 12 to 120.0 116, 2 wide.
+draw a line called net-v5, from 147.5 12 to 147.5 116, 2 wide.
+draw a line called net-v6, from 175.0 12 to 175.0 116, 2 wide.
+draw a line called net-v7, from 202.5 12 to 202.5 116, 2 wide.
+draw a line called net-h1, from 12 37 to 228 37, 2 wide.
+draw a line called net-h2, from 12 64 to 228 64, 2 wide.
+draw a line called net-h3, from 12 91 to 228 91, 2 wide.
+enamel the post-l and the post-r and the bar in #ffffff.
+enamel the net-v1 and the net-v2 and the net-v3 and the net-v4 and the net-v5 and the net-v6 and the net-v7 and the net-h1 and the net-h2 and the net-h3 in #9aa59a.
+stand the goal-top on the pitch at the top of the pitch, fixed.
+clone the goal-top as goal-bottom, at the bottom of the pitch.
+
+-- ── two kinds of men ──
+-- a stick man: lines and a head
+make a sticker called y-gk from ink, 70 by 130, at 0 0.
+draw a circle called head, 13 big, at 35 22.
+draw a line called body, from 35 35 to 35 78, 7 wide.
+draw a line called arm-l, from 35 44 to 19 70, 6 wide.
+draw a line called arm-r, from 35 44 to 51 70, 6 wide.
+draw a line called leg-l, from 35 78 to 24 118, 7 wide.
+draw a line called leg-r, from 35 78 to 46 118, 7 wide.
+enamel the head and the body and the arm-l and the arm-r and the leg-l and the leg-r in #E4F222.
+stand the y-gk on the pitch at the top of the six-bottom.
+-- a block man: a shirt, shorts, a head
+make a sticker called b-gk from ink, 70 by 130, at 0 0.
+draw a circle called b-head, 12 big, at 35 20.
+draw a rectangle called shirt, 30 by 40, corners 8, at 35 54.
+draw a rectangle called shorts, 26 by 14, corners 4, at 35 80.
+draw a line called b-arm-l, from 22 40 to 12 70, 8 wide.
+draw a line called b-arm-r, from 48 40 to 58 70, 8 wide.
+draw a line called b-leg-l, from 29 86 to 26 120, 8 wide.
+draw a line called b-leg-r, from 41 86 to 44 120, 8 wide.
+enamel the b-head in #f1d7c2.
+enamel the shirt and the b-arm-l and the b-arm-r in #4FB3FF.
+enamel the shorts in #ffffff.
+enamel the b-leg-l and the b-leg-r in #f1d7c2.
+stand the b-gk on the pitch at the bottom of the six-top.
+clone the y-gk as y-lb, at 15.8% from the left, 79.6% from the top.
+clone the y-gk as y-cb1, at 37.8% from the left, 82.7% from the top.
+clone the y-gk as y-cb2, at 62.2% from the left, 82.7% from the top.
+clone the y-gk as y-rb, at 84.2% from the left, 79.6% from the top.
+clone the y-gk as y-cm1, at 26.3% from the left, 68% from the top.
+clone the y-gk as y-dm, at 50% from the left, 71.4% from the top.
+clone the y-gk as y-cm2, at 73.7% from the left, 68% from the top.
+clone the y-gk as y-lw, at 17.9% from the left, 56.5% from the top.
+clone the y-gk as y-st, at 50% from the left, 53.7% from the top.
+clone the y-gk as y-rw, at 82.1% from the left, 56.5% from the top.
+clone the b-gk as b-lb, at 84.2% from the left, 20.4% from the top.
+clone the b-gk as b-cb1, at 62.2% from the left, 17.3% from the top.
+clone the b-gk as b-cb2, at 37.8% from the left, 17.3% from the top.
+clone the b-gk as b-rb, at 15.8% from the left, 20.4% from the top.
+clone the b-gk as b-cm1, at 73.7% from the left, 32% from the top.
+clone the b-gk as b-dm, at 50% from the left, 28.6% from the top.
+clone the b-gk as b-cm2, at 26.3% from the left, 32% from the top.
+clone the b-gk as b-lw, at 82.1% from the left, 43.5% from the top.
+clone the b-gk as b-st, at 50% from the left, 46.3% from the top.
+clone the b-gk as b-rw, at 17.9% from the left, 43.5% from the top.
+
+-- the ball and its shadow
+make a sticker called shadow from ink, 40 by 40, at 0 0.
+draw a circle called shade, 11 big, at 20 20.
+enamel the shade in #000000, opacity 0.45.
+lie the shadow on the pitch at the spot.
+make a sticker called ball from ink, 30 by 30, at 0 0.
+draw a circle called leather, 11 big, at 15 15.
+enamel the leather in #ffffff.
+stand the ball on the pitch at the spot.
+the shadow follows the ball.
+
+-- ── the score, pinned to the screen ──
+make a card called s0 from cardstock, 640 by 110, corners 55, at 540 260.
+enamel the card in #0d0d0d.
+write "YELLOW  0 – 0  BLUE" called s0-t in Inter 800, at 320 72, size 54.
+enamel the s0-t in #ffffff.
+pin the s0 to the screen.
+clone the s0 as s1, t "YELLOW  1 – 0  BLUE".
+clone the s0 as s2, t "YELLOW  1 – 1  BLUE".
+clone the s0 as s3, t "FULL TIME  1 – 1".
+remove the s0 at 19.7 s, fading.
+bring in the s1 at 19.7 s, popping.
+remove the s1 at 45.45 s, fading.
+bring in the s2 at 45.45 s, popping.
+remove the s2 at 57 s, fading.
+bring in the s3 at 57 s, popping.
+make a sticker called goal-word from ink, 800 by 200, at 540 760.
+write "GOAL!" called gw in Inter 800, at 400 140, size 160, tracking -4.
+enamel the gw in #E4F222.
+pin the goal-word to the screen.
+clone the goal-word as goal-word-2, gw #4FB3FF.
+bring in the goal-word at 19.6 s, popping.
+remove the goal-word at 21.9 s, shrinking.
+bring in the goal-word-2 at 45.35 s, popping.
+remove the goal-word-2 at 47.65 s, shrinking.
+
+-- ── the camera: low behind the yellow defence, then with the ball, round the pitch for the second half ──
+follow the y-cb1 with the camera, zoom 1.9, from 0 s, until 1.4 s.
+follow the ball with the camera, zoom 1.55, from 1.6 s, until 56 s.
+tip the pitch back 62 degrees, at 1 s, over 3 s.
+swivel the pitch 18 degrees, at 8 s, over 6 s.
+swivel the pitch -14 degrees, at 15 s, over 4 s.
+tip the pitch back 50 degrees, at 19.6 s, over 2 s.
+swivel the pitch 180 degrees, at 21.5 s, over 5 s.
+tip the pitch back 64 degrees, at 26 s, over 2 s.
+swivel the pitch 200 degrees, at 33 s, over 6 s.
+swivel the pitch 168 degrees, at 40 s, over 5 s.
+tip the pitch back 52 degrees, at 45.4 s, over 2 s.
+swivel the pitch 225 degrees, at 52 s, over 7 s.
+
+-- ── the players' moves: each second is one moment, both teams moving together ──
+At 0 s, over 1 s:
+  move the y-lb to 16.2% from the left, 70.5% from the top, linear.
+  move the y-cb1 to 38.2% from the left, 73.1% from the top, linear.
+  move the y-cb2 to 62.9% from the left, 73.5% from the top, linear.
+  move the y-rb to 84.7% from the left, 70.4% from the top, linear.
+  move the y-cm1 to 25.7% from the left, 58.5% from the top, linear.
+  move the y-dm to 51% from the left, 61.9% from the top, linear.
+  move the y-cm2 to 73.2% from the left, 58.5% from the top, linear.
+  move the y-lw to 16.8% from the left, 47.3% from the top, linear.
+  move the y-st to 51% from the left, 44.6% from the top, linear.
+  move the y-rw to 82.8% from the left, 47.3% from the top, linear.
+  move the b-lb to 84.9% from the left, 18.8% from the top, linear.
+  move the b-cb1 to 61.6% from the left, 15.7% from the top, linear.
+  move the b-cb2 to 38.2% from the left, 15.7% from the top, linear.
+  move the b-rb to 15.2% from the left, 18.8% from the top, linear.
+  move the b-cm1 to 74.2% from the left, 30.8% from the top, linear.
+  move the b-dm to 48.9% from the left, 26.9% from the top, linear.
+  move the b-cm2 to 25.2% from the left, 29.9% from the top, linear.
+  move the b-lw to 81.6% from the left, 41.5% from the top, linear.
+  move the b-st to 49.4% from the left, 44.6% from the top, linear.
+  move the b-rw to 18.3% from the left, 41.9% from the top, linear.
+end.
+At 1 s, over 1 s:
+  move the y-lb to 16.7% from the left, 75.5% from the top, linear.
+  move the y-cb1 to 38.8% from the left, 78.3% from the top, linear.
+  move the y-cb2 to 63.2% from the left, 79.1% from the top, linear.
+  move the y-rb to 84% from the left, 76.1% from the top, linear.
+  move the y-cm1 to 25.3% from the left, 63.7% from the top, linear.
+  move the y-dm to 50.7% from the left, 67.1% from the top, linear.
+  move the y-cm2 to 73.9% from the left, 63.7% from the top, linear.
+  move the y-lw to 17% from the left, 52.9% from the top, linear.
+  move the y-st to 50.7% from the left, 49.6% from the top, linear.
+  move the y-rw to 83.2% from the left, 52.9% from the top, linear.
+  move the b-lb to 85.3% from the left, 23.8% from the top, linear.
+  move the b-cb1 to 62.3% from the left, 20.7% from the top, linear.
+  move the b-cb2 to 38.8% from the left, 21.3% from the top, linear.
+  move the b-rb to 15.9% from the left, 23.8% from the top, linear.
+  move the b-cm1 to 74.7% from the left, 35.9% from the top, linear.
+  move the b-dm to 49.2% from the left, 32.5% from the top, linear.
+  move the b-cm2 to 25.4% from the left, 35.1% from the top, linear.
+  move the b-lw to 81.1% from the left, 46.7% from the top, linear.
+  move the b-st to 50.1% from the left, 50.2% from the top, linear.
+  move the b-rw to 18.8% from the left, 47.5% from the top, linear.
+end.
+At 2 s, over 1 s:
+  move the y-gk to 48.5% from the left, 94% from the top, linear.
+  move the y-lb to 12.9% from the left, 78.7% from the top, linear.
+  move the y-cb1 to 34.9% from the left, 81.8% from the top, linear.
+  move the y-cb2 to 59.2% from the left, 82.7% from the top, linear.
+  move the y-rb to 79.5% from the left, 79.7% from the top, linear.
+  move the y-cm1 to 21.4% from the left, 67.2% from the top, linear.
+  move the y-dm to 46.1% from the left, 70.6% from the top, linear.
+  move the y-cm2 to 70.6% from the left, 67.2% from the top, linear.
+  move the y-lw to 13.8% from the left, 56.5% from the top, linear.
+  move the y-st to 46.1% from the left, 52.8% from the top, linear.
+  move the y-rw to 79.2% from the left, 56.5% from the top, linear.
+  move the b-gk to 48.5% from the left, 4% from the top, linear.
+  move the b-lb to 81.3% from the left, 27% from the top, linear.
+  move the b-cb1 to 59.1% from the left, 23.9% from the top, linear.
+  move the b-cb2 to 34.9% from the left, 24.9% from the top, linear.
+  move the b-rb to 12.6% from the left, 27% from the top, linear.
+  move the b-cm1 to 70.9% from the left, 38.9% from the top, linear.
+  move the b-dm to 45.9% from the left, 36.1% from the top, linear.
+  move the b-cm2 to 22.2% from the left, 38.6% from the top, linear.
+  move the b-lw to 77.3% from the left, 50.2% from the top, linear.
+  move the b-st to 46.9% from the left, 53.8% from the top, linear.
+  move the b-rw to 15% from the left, 51.1% from the top, linear.
+end.
+At 3 s, over 1 s:
+  move the y-lb to 12.5% from the left, 78.7% from the top, linear.
+  move the y-cb1 to 34.5% from the left, 82.1% from the top, linear.
+  move the y-cb2 to 58.6% from the left, 82.8% from the top, linear.
+  move the y-rb to 79.3% from the left, 79.7% from the top, linear.
+  move the y-cm1 to 21.9% from the left, 67.5% from the top, linear.
+  move the y-dm to 45.5% from the left, 70.9% from the top, linear.
+  move the y-cm2 to 70.9% from the left, 67.5% from the top, linear.
+  move the y-lw to 14.5% from the left, 56.6% from the top, linear.
+  move the y-st to 45.5% from the left, 52.8% from the top, linear.
+  move the y-rw to 78.6% from the left, 56.6% from the top, linear.
+  move the b-lb to 80.7% from the left, 27% from the top, linear.
+  move the b-cb1 to 59.3% from the left, 23.9% from the top, linear.
+  move the b-cb2 to 34.5% from the left, 25% from the top, linear.
+  move the b-rb to 12.9% from the left, 27% from the top, linear.
+  move the b-cm1 to 70.5% from the left, 38.6% from the top, linear.
+  move the b-dm to 46.6% from the left, 36.2% from the top, linear.
+  move the b-cm2 to 22.9% from the left, 38.9% from the top, linear.
+  move the b-lw to 77.8% from the left, 50.4% from the top, linear.
+  move the b-st to 47.1% from the left, 53.9% from the top, linear.
+  move the b-rw to 14.6% from the left, 51.2% from the top, linear.
+end.
+At 4 s, over 1 s:
+  move the y-gk to 45.9% from the left, 94% from the top, linear.
+  move the y-lb to 4.7% from the left, 77.9% from the top, linear.
+  move the y-cb1 to 26.8% from the left, 81.5% from the top, linear.
+  move the y-cb2 to 50.9% from the left, 81.7% from the top, linear.
+  move the y-rb to 72.5% from the left, 78.7% from the top, linear.
+  move the y-cm1 to 15.5% from the left, 66.9% from the top, linear.
+  move the y-dm to 38% from the left, 70.3% from the top, linear.
+  move the y-cm2 to 63.6% from the left, 66.9% from the top, linear.
+  move the y-lw to 7.9% from the left, 55.5% from the top, linear.
+  move the y-st to 38% from the left, 52.1% from the top, linear.
+  move the y-rw to 70.8% from the left, 55.5% from the top, linear.
+  move the b-gk to 45.9% from the left, 4% from the top, linear.
+  move the b-lb to 72.9% from the left, 26.2% from the top, linear.
+  move the b-cb1 to 52.1% from the left, 23.1% from the top, linear.
+  move the b-cb2 to 26.8% from the left, 23.9% from the top, linear.
+  move the b-rb to 5.6% from the left, 26.2% from the top, linear.
+  move the b-cm1 to 62.7% from the left, 37.6% from the top, linear.
+  move the b-dm to 40% from the left, 35.1% from the top, linear.
+  move the b-cm2 to 16.3% from the left, 38.3% from the top, linear.
+  move the b-lw to 71.4% from the left, 49.8% from the top, linear.
+  move the b-st to 39.9% from the left, 52.8% from the top, linear.
+  move the b-rw to 6.8% from the left, 50.1% from the top, linear.
+end.
+At 5 s, over 1 s:
+  move the y-lb to 13.7% from the left, 66.7% from the top, linear.
+  move the y-cb1 to 26.1% from the left, 81.7% from the top, linear.
+  move the y-cb2 to 50.3% from the left, 81.5% from the top, linear.
+  move the y-rb to 73.2% from the left, 78.4% from the top, linear.
+  move the y-cm1 to 16.1% from the left, 67.1% from the top, linear.
+  move the y-dm to 38.1% from the left, 70.5% from the top, linear.
+  move the y-cm2 to 63% from the left, 67.1% from the top, linear.
+  move the y-lw to 7.9% from the left, 55.3% from the top, linear.
+  move the y-st to 38.1% from the left, 52.4% from the top, linear.
+  move the y-rw to 70.3% from the left, 55.3% from the top, linear.
+  move the b-lb to 72.4% from the left, 26.5% from the top, linear.
+  move the b-cb1 to 51.5% from the left, 23.4% from the top, linear.
+  move the b-cb2 to 26.1% from the left, 23.6% from the top, linear.
+  move the b-rb to 5% from the left, 26.5% from the top, linear.
+  move the b-cm1 to 62% from the left, 37.6% from the top, linear.
+  move the b-dm to 40% from the left, 34.9% from the top, linear.
+  move the b-cm2 to 16.3% from the left, 38.6% from the top, linear.
+  move the b-lw to 72% from the left, 50.1% from the top, linear.
+  move the b-st to 39.3% from the left, 52.6% from the top, linear.
+  move the b-rw to 6.2% from the left, 49.8% from the top, linear.
+end.
+At 6 s, over 1 s:
+  move the y-cb1 to 25.8% from the left, 81.9% from the top, linear.
+  move the y-cb2 to 50.2% from the left, 81.1% from the top, linear.
+  move the y-rb to 73.9% from the left, 78.1% from the top, linear.
+  move the y-cm1 to 16.4% from the left, 67.2% from the top, linear.
+  move the y-dm to 38.6% from the left, 70.6% from the top, linear.
+  move the y-cm2 to 62.3% from the left, 67.2% from the top, linear.
+  move the y-lw to 7.4% from the left, 55% from the top, linear.
+  move the y-st to 38.6% from the left, 52.7% from the top, linear.
+  move the y-rw to 70.2% from the left, 55% from the top, linear.
+  move the b-lb to 72.3% from the left, 26.8% from the top, linear.
+  move the b-cb1 to 50.7% from the left, 23.8% from the top, linear.
+  move the b-cb2 to 25.8% from the left, 23.3% from the top, linear.
+  move the b-rb to 4.3% from the left, 26.8% from the top, linear.
+  move the b-cm1 to 61.7% from the left, 37.9% from the top, linear.
+  move the b-dm to 39.6% from the left, 34.5% from the top, linear.
+  move the b-cm2 to 15.8% from the left, 38.7% from the top, linear.
+  move the b-lw to 72.2% from the left, 50.2% from the top, linear.
+  move the b-st to 38.6% from the left, 52.2% from the top, linear.
+  move the b-rw to 5.9% from the left, 49.5% from the top, linear.
+end.
+At 7 s, over 1 s:
+  move the y-gk to 47.2% from the left, 94% from the top, linear.
+  move the y-lb to 7.3% from the left, 75.3% from the top, linear.
+  move the y-cb1 to 29.4% from the left, 78.3% from the top, linear.
+  move the y-cb2 to 53.9% from the left, 77.4% from the top, linear.
+  move the y-rb to 77.7% from the left, 74.4% from the top, linear.
+  move the y-cm1 to 19.4% from the left, 63.7% from the top, linear.
+  move the y-dm to 42.7% from the left, 67.1% from the top, linear.
+  move the y-cm2 to 65.2% from the left, 63.7% from the top, linear.
+  move the y-lw to 10.1% from the left, 51.2% from the top, linear.
+  move the y-st to 42.7% from the left, 49.4% from the top, linear.
+  move the y-rw to 73.9% from the left, 51.2% from the top, linear.
+  move the b-gk to 47.2% from the left, 4% from the top, linear.
+  move the b-lb to 76% from the left, 23.6% from the top, linear.
+  move the b-cb1 to 53.6% from the left, 20.5% from the top, linear.
+  move the b-cb2 to 29.4% from the left, 19.6% from the top, linear.
+  move the b-rb to 7.2% from the left, 23.6% from the top, linear.
+  move the b-cm1 to 65.3% from the left, 34.7% from the top, linear.
+  move the b-dm to 42.2% from the left, 30.8% from the top, linear.
+  move the b-cm2 to 18.5% from the left, 35.1% from the top, linear.
+  move the b-lw to 75.3% from the left, 46.7% from the top, linear.
+  move the b-st to 41.4% from the left, 48.5% from the top, linear.
+  move the b-rw to 9.4% from the left, 45.8% from the top, linear.
+end.
+At 8 s, over 1 s:
+  move the y-gk to 50% from the left, 94% from the top, linear.
+  move the y-lb to 15.5% from the left, 76.4% from the top, linear.
+  move the y-cb1 to 37.5% from the left, 79.1% from the top, linear.
+  move the y-cb2 to 62.2% from the left, 78.3% from the top, linear.
+  move the y-rb to 85.2% from the left, 75.3% from the top, linear.
+  move the y-cm1 to 26.4% from the left, 64.5% from the top, linear.
+  move the y-dm to 50.9% from the left, 67.9% from the top, linear.
+  move the y-cm2 to 72.7% from the left, 64.5% from the top, linear.
+  move the y-lw to 17.1% from the left, 52.1% from the top, linear.
+  move the y-st to 50.9% from the left, 50.5% from the top, linear.
+  move the y-rw to 82.2% from the left, 52.1% from the top, linear.
+  move the b-gk to 50% from the left, 4% from the top, linear.
+  move the b-lb to 84.3% from the left, 24.7% from the top, linear.
+  move the b-cb1 to 61.2% from the left, 21.6% from the top, linear.
+  move the b-cb2 to 37.5% from the left, 20.5% from the top, linear.
+  move the b-rb to 14.8% from the left, 24.7% from the top, linear.
+  move the b-cm1 to 73.5% from the left, 36% from the top, linear.
+  move the b-dm to 49.2% from the left, 31.7% from the top, linear.
+  move the b-cm2 to 25.5% from the left, 35.9% from the top, linear.
+  move the b-lw to 82.3% from the left, 47.5% from the top, linear.
+  move the b-st to 49% from the left, 49.4% from the top, linear.
+  move the b-rw to 17.6% from the left, 46.7% from the top, linear.
+end.
+At 9 s, over 1 s:
+  move the y-lb to 16.2% from the left, 76.2% from the top, linear.
+  move the y-cb1 to 38.3% from the left, 78.8% from the top, linear.
+  move the y-cb2 to 62.9% from the left, 78.4% from the top, linear.
+  move the y-rb to 84.7% from the left, 75.4% from the top, linear.
+  move the y-cm1 to 25.7% from the left, 64.2% from the top, linear.
+  move the y-dm to 51% from the left, 67.6% from the top, linear.
+  move the y-cm2 to 73.2% from the left, 64.2% from the top, linear.
+  move the y-lw to 16.8% from the left, 52.2% from the top, linear.
+  move the y-st to 51% from the left, 50.4% from the top, linear.
+  move the y-rw to 82.8% from the left, 52.2% from the top, linear.
+  move the b-lb to 84.9% from the left, 24.5% from the top, linear.
+  move the b-cb1 to 61.6% from the left, 21.5% from the top, linear.
+  move the b-cb2 to 38.3% from the left, 20.6% from the top, linear.
+  move the b-rb to 15.2% from the left, 24.5% from the top, linear.
+  move the b-cm1 to 74.2% from the left, 36.2% from the top, linear.
+  move the b-dm to 48.9% from the left, 31.8% from the top, linear.
+  move the b-cm2 to 25.2% from the left, 35.6% from the top, linear.
+  move the b-lw to 81.6% from the left, 47.2% from the top, linear.
+  move the b-st to 49.4% from the left, 49.5% from the top, linear.
+  move the b-rw to 18.3% from the left, 46.8% from the top, linear.
+end.
+At 10 s, over 1 s:
+  move the y-gk to 54.1% from the left, 94% from the top, linear.
+  move the y-lb to 27.7% from the left, 78.4% from the top, linear.
+  move the y-cb1 to 49.7% from the left, 81% from the top, linear.
+  move the y-cb2 to 74.2% from the left, 81.1% from the top, linear.
+  move the y-rb to 94.9% from the left, 78.1% from the top, linear.
+  move the y-cm1 to 36.2% from the left, 66.3% from the top, linear.
+  move the y-dm to 61.7% from the left, 69.7% from the top, linear.
+  move the y-cm2 to 84.8% from the left, 66.3% from the top, linear.
+  move the y-lw to 28% from the left, 54.9% from the top, linear.
+  move the y-st to 61.7% from the left, 52.6% from the top, linear.
+  move the y-rw to 94.1% from the left, 54.9% from the top, linear.
+  move the b-gk to 54.1% from the left, 4% from the top, linear.
+  move the b-lb to 95.8% from the left, 26.7% from the top, linear.
+  move the b-cb1 to 73.3% from the left, 23.6% from the top, linear.
+  move the b-cb2 to 49.7% from the left, 23.3% from the top, linear.
+  move the b-rb to 26.9% from the left, 26.7% from the top, linear.
+  move the b-cm1 to 85.6% from the left, 38.6% from the top, linear.
+  move the b-dm to 60.2% from the left, 34.5% from the top, linear.
+  move the b-cm2 to 36.4% from the left, 37.8% from the top, linear.
+  move the b-lw to 92.1% from the left, 49.3% from the top, linear.
+  move the b-st to 61.1% from the left, 52.2% from the top, linear.
+  move the b-rw to 29.8% from the left, 49.5% from the top, linear.
+end.
+At 11 s, over 1 s:
+  move the y-lb to 27.7% from the left, 78.1% from the top, linear.
+  move the y-cb1 to 49.8% from the left, 80.8% from the top, linear.
+  move the y-cb2 to 74% from the left, 81.4% from the top, linear.
+  move the y-rb to 88.2% from the left, 51.7% from the top, linear.
+  move the y-cm1 to 36.3% from the left, 66.2% from the top, linear.
+  move the y-dm to 61% from the left, 69.6% from the top, linear.
+  move the y-cm2 to 85.5% from the left, 66.2% from the top, linear.
+  move the y-lw to 28.6% from the left, 55.2% from the top, linear.
+  move the y-st to 61% from the left, 52.2% from the top, linear.
+  move the y-rw to 94% from the left, 55.2% from the top, linear.
+  move the b-lb to 95.8% from the left, 26.4% from the top, linear.
+  move the b-cb1 to 73.9% from the left, 23.3% from the top, linear.
+  move the b-cb2 to 49.8% from the left, 23.6% from the top, linear.
+  move the b-rb to 27.5% from the left, 26.4% from the top, linear.
+  move the b-cm1 to 85.7% from the left, 38.5% from the top, linear.
+  move the b-dm to 60.8% from the left, 34.8% from the top, linear.
+  move the b-cm2 to 37% from the left, 37.6% from the top, linear.
+  move the b-lw to 92.1% from the left, 49.2% from the top, linear.
+  move the b-st to 61.7% from the left, 52.5% from the top, linear.
+  move the b-rw to 29.8% from the left, 49.8% from the top, linear.
+end.
+At 12 s, over 1 s:
+  move the y-lb to 27.3% from the left, 77.8% from the top, linear.
+  move the y-cb1 to 49.4% from the left, 80.8% from the top, linear.
+  move the y-cb2 to 73.5% from the left, 81.7% from the top, linear.
+  move the y-cm1 to 36.7% from the left, 66.2% from the top, linear.
+  move the y-dm to 60.3% from the left, 69.6% from the top, linear.
+  move the y-cm2 to 85.7% from the left, 66.2% from the top, linear.
+  move the y-lw to 29.3% from the left, 55.5% from the top, linear.
+  move the y-st to 60.3% from the left, 52% from the top, linear.
+  move the y-rw to 93.4% from the left, 55.5% from the top, linear.
+  move the b-lb to 95.5% from the left, 26.1% from the top, linear.
+  move the b-cb1 to 74.2% from the left, 23.1% from the top, linear.
+  move the b-cb2 to 49.4% from the left, 23.9% from the top, linear.
+  move the b-rb to 27.8% from the left, 26.1% from the top, linear.
+  move the b-cm1 to 85.3% from the left, 38.2% from the top, linear.
+  move the b-dm to 61.5% from the left, 35.1% from the top, linear.
+  move the b-cm2 to 37.8% from the left, 37.6% from the top, linear.
+  move the b-lw to 92.6% from the left, 49.2% from the top, linear.
+  move the b-st to 62% from the left, 52.8% from the top, linear.
+  move the b-rw to 29.4% from the left, 50.1% from the top, linear.
+end.
+At 13 s, over 1 s:
+  move the y-gk to 52.8% from the left, 94% from the top, linear.
+  move the y-lb to 23.3% from the left, 74.3% from the top, linear.
+  move the y-cb1 to 45.3% from the left, 77.6% from the top, linear.
+  move the y-cb2 to 69.4% from the left, 78.4% from the top, linear.
+  move the y-rb to 91.1% from the left, 75.3% from the top, linear.
+  move the y-cm1 to 34.1% from the left, 62.9% from the top, linear.
+  move the y-dm to 56.6% from the left, 66.3% from the top, linear.
+  move the y-cm2 to 82.2% from the left, 62.9% from the top, linear.
+  move the y-lw to 26.4% from the left, 52.2% from the top, linear.
+  move the y-st to 56.6% from the left, 48.4% from the top, linear.
+  move the y-rw to 89.4% from the left, 52.2% from the top, linear.
+  move the b-gk to 52.8% from the left, 4% from the top, linear.
+  move the b-lb to 91.5% from the left, 22.6% from the top, linear.
+  move the b-cb1 to 70.6% from the left, 19.5% from the top, linear.
+  move the b-cb2 to 45.3% from the left, 20.6% from the top, linear.
+  move the b-rb to 24.2% from the left, 22.6% from the top, linear.
+  move the b-cm1 to 81.2% from the left, 34.4% from the top, linear.
+  move the b-dm to 58.6% from the left, 31.8% from the top, linear.
+  move the b-cm2 to 34.8% from the left, 34.4% from the top, linear.
+  move the b-lw to 90% from the left, 45.9% from the top, linear.
+  move the b-st to 58.4% from the left, 49.5% from the top, linear.
+  move the b-rw to 25.4% from the left, 46.8% from the top, linear.
+end.
+At 14 s, over 1 s:
+  move the y-lb to 22.6% from the left, 74.3% from the top, linear.
+  move the y-cb1 to 44.7% from the left, 77.9% from the top, linear.
+  move the y-cb2 to 68.9% from the left, 78.4% from the top, linear.
+  move the y-rb to 91.8% from the left, 75.3% from the top, linear.
+  move the y-cm1 to 34.7% from the left, 63.2% from the top, linear.
+  move the y-dm to 56.7% from the left, 66.6% from the top, linear.
+  move the y-cm2 to 81.6% from the left, 63.2% from the top, linear.
+  move the y-st to 56.7% from the left, 48.5% from the top, linear.
+  move the y-rw to 88.8% from the left, 52.2% from the top, linear.
+  move the b-lb to 90.9% from the left, 22.6% from the top, linear.
+  move the b-cb1 to 70% from the left, 19.6% from the top, linear.
+  move the b-cb2 to 44.7% from the left, 20.5% from the top, linear.
+  move the b-rb to 23.6% from the left, 22.6% from the top, linear.
+  move the b-cm1 to 80.6% from the left, 34.2% from the top, linear.
+  move the b-cm2 to 34.8% from the left, 34.7% from the top, linear.
+  move the b-lw to 90.6% from the left, 46.2% from the top, linear.
+  move the b-st to 57.8% from the left, 49.4% from the top, linear.
+  move the b-rw to 24.7% from the left, 46.7% from the top, linear.
+end.
+At 15 s, over 1 s:
+  move the y-gk to 53.9% from the left, 94% from the top, linear.
+  move the y-lb to 25% from the left, 71.1% from the top, linear.
+  move the y-cb1 to 47.1% from the left, 74.7% from the top, linear.
+  move the y-cb2 to 71.4% from the left, 74.7% from the top, linear.
+  move the y-rb to 95.2% from the left, 71.6% from the top, linear.
+  move the y-cm1 to 37.6% from the left, 60.1% from the top, linear.
+  move the y-dm to 59.9% from the left, 63.5% from the top, linear.
+  move the y-cm2 to 83.5% from the left, 60.1% from the top, linear.
+  move the y-lw to 28.7% from the left, 48.5% from the top, linear.
+  move the y-st to 59.9% from the left, 45.3% from the top, linear.
+  move the y-rw to 91.4% from the left, 48.5% from the top, linear.
+  move the b-gk to 53.9% from the left, 4% from the top, linear.
+  move the b-lb to 93.5% from the left, 19.4% from the top, linear.
+  move the b-cb1 to 72% from the left, 16.4% from the top, linear.
+  move the b-cb2 to 47.1% from the left, 16.8% from the top, linear.
+  move the b-rb to 25.5% from the left, 19.4% from the top, linear.
+  move the b-cm1 to 83% from the left, 30.7% from the top, linear.
+  move the b-dm to 60.8% from the left, 28.1% from the top, linear.
+  move the b-cm2 to 37.1% from the left, 31.5% from the top, linear.
+  move the b-lw to 93.5% from the left, 43.1% from the top, linear.
+  move the b-st to 59.8% from the left, 45.8% from the top, linear.
+  move the b-rw to 27.1% from the left, 43% from the top, linear.
+end.
+At 16 s, over 1 s:
+  move the y-lb to 25.2% from the left, 71.4% from the top, linear.
+  move the y-cb1 to 47.2% from the left, 74.9% from the top, linear.
+  move the y-cb2 to 71.8% from the left, 74.4% from the top, linear.
+  move the y-rb to 95.6% from the left, 71.3% from the top, linear.
+  move the y-cm1 to 37.3% from the left, 60.3% from the top, linear.
+  move the y-dm to 60.6% from the left, 63.7% from the top, linear.
+  move the y-cm2 to 83% from the left, 60.3% from the top, linear.
+  move the y-lw to 27.9% from the left, 48.2% from the top, linear.
+  move the y-st to 60.6% from the left, 45.6% from the top, linear.
+  move the y-rw to 84% from the left, 20.4% from the top, linear.
+  move the b-lb to 93.9% from the left, 19.7% from the top, linear.
+  move the b-cb1 to 71.5% from the left, 16.7% from the top, linear.
+  move the b-cb2 to 47.2% from the left, 16.5% from the top, linear.
+  move the b-rb to 25.1% from the left, 19.7% from the top, linear.
+  move the b-cm1 to 83.2% from the left, 30.8% from the top, linear.
+  move the b-dm to 60.1% from the left, 27.8% from the top, linear.
+  move the b-cm2 to 36.3% from the left, 31.7% from the top, linear.
+  move the b-lw to 93.2% from the left, 43.3% from the top, linear.
+  move the b-st to 59.3% from the left, 45.4% from the top, linear.
+  move the b-rw to 27.3% from the left, 42.7% from the top, linear.
+end.
+At 17 s, over 1 s:
+  move the y-lb to 25.8% from the left, 71.7% from the top, linear.
+  move the y-cb1 to 47.8% from the left, 74.9% from the top, linear.
+  move the y-cb2 to 72.5% from the left, 74.1% from the top, linear.
+  move the y-rb to 95.5% from the left, 71% from the top, linear.
+  move the y-cm1 to 36.7% from the left, 60.3% from the top, linear.
+  move the y-dm to 61.2% from the left, 63.7% from the top, linear.
+  move the y-lw to 27.3% from the left, 47.9% from the top, linear.
+  move the y-st to 61.2% from the left, 45.9% from the top, linear.
+  move the b-lb to 94.6% from the left, 20% from the top, linear.
+  move the b-cb1 to 71.5% from the left, 17% from the top, linear.
+  move the b-cb2 to 47.8% from the left, 16.2% from the top, linear.
+  move the b-rb to 25% from the left, 20% from the top, linear.
+  move the b-cm1 to 83.8% from the left, 31.1% from the top, linear.
+  move the b-dm to 59.5% from the left, 27.5% from the top, linear.
+  move the b-cm2 to 35.7% from the left, 31.7% from the top, linear.
+  move the b-lw to 92.5% from the left, 43.3% from the top, linear.
+  move the b-st to 59.3% from the left, 45.1% from the top, linear.
+  move the b-rw to 27.9% from the left, 42.4% from the top, linear.
+end.
+At 18 s, over 1 s:
+  move the y-gk to 50% from the left, 94% from the top, linear.
+  move the y-lb to 16.2% from the left, 71% from the top, linear.
+  move the y-cb1 to 38.3% from the left, 73.9% from the top, linear.
+  move the y-cb2 to 62.9% from the left, 73.1% from the top, linear.
+  move the y-rb to 84.7% from the left, 70% from the top, linear.
+  move the y-cm1 to 25.7% from the left, 59.3% from the top, linear.
+  move the y-dm to 51% from the left, 62.7% from the top, linear.
+  move the y-cm2 to 73.2% from the left, 59.3% from the top, linear.
+  move the y-lw to 16.8% from the left, 46.9% from the top, linear.
+  move the y-st to 51% from the left, 45.2% from the top, linear.
+  move the y-rw to 82.8% from the left, 46.9% from the top, linear.
+  move the b-gk to 50% from the left, 4% from the top, linear.
+  move the b-lb to 84.9% from the left, 19.3% from the top, linear.
+  move the b-cb1 to 61.6% from the left, 16.3% from the top, linear.
+  move the b-cb2 to 38.3% from the left, 15.2% from the top, linear.
+  move the b-rb to 15.2% from the left, 19.3% from the top, linear.
+  move the b-cm1 to 74.2% from the left, 30.6% from the top, linear.
+  move the b-dm to 48.9% from the left, 26.5% from the top, linear.
+  move the b-cm2 to 25.2% from the left, 30.7% from the top, linear.
+  move the b-lw to 81.6% from the left, 42.3% from the top, linear.
+  move the b-st to 49.5% from the left, 44.1% from the top, linear.
+  move the b-rw to 18.3% from the left, 41.4% from the top, linear.
+end.
+At 19 s, over 1 s:
+  move the y-gk to 50% from the left, 96% from the top, linear.
+  move the y-lb to 93.5% from the left, 6.1% from the top, linear.
+  move the y-cb1 to 93.5% from the left, 6.6% from the top, linear.
+  move the y-cb2 to 92.9% from the left, 7.1% from the top, linear.
+  move the y-rb to 92.1% from the left, 6.8% from the top, linear.
+  move the y-cm1 to 91.4% from the left, 6.6% from the top, linear.
+  move the y-dm to 90.9% from the left, 6.1% from the top, linear.
+  move the y-cm2 to 91.6% from the left, 5.7% from the top, linear.
+  move the y-lw to 92% from the left, 5.3% from the top, linear.
+  move the y-st to 92.4% from the left, 6.1% from the top, linear.
+  move the y-rw to 93.3% from the left, 5.7% from the top, linear.
+  move the b-lb to 84.2% from the left, 20.4% from the top, linear.
+  move the b-cb1 to 62.2% from the left, 17.3% from the top, linear.
+  move the b-cb2 to 37.8% from the left, 17.3% from the top, linear.
+  move the b-rb to 15.8% from the left, 20.4% from the top, linear.
+  move the b-cm1 to 73.7% from the left, 32% from the top, linear.
+  move the b-dm to 50% from the left, 28.6% from the top, linear.
+  move the b-cm2 to 26.3% from the left, 32% from the top, linear.
+  move the b-lw to 82.1% from the left, 43.5% from the top, linear.
+  move the b-st to 50% from the left, 46.3% from the top, linear.
+  move the b-rw to 17.9% from the left, 43.5% from the top, linear.
+end.
+At 20 s, over 1 s:
+  move the y-lb to 95.6% from the left, 6.1% from the top, linear.
+  move the y-cb1 to 95.6% from the left, 7.6% from the top, linear.
+  move the y-cb2 to 93.9% from the left, 9% from the top, linear.
+  move the y-rb to 91.5% from the left, 8.1% from the top, linear.
+  move the y-cm1 to 89.3% from the left, 7.6% from the top, linear.
+  move the y-dm to 87.7% from the left, 6.1% from the top, linear.
+  move the y-cm2 to 89.9% from the left, 4.9% from the top, linear.
+  move the y-lw to 91.2% from the left, 3.7% from the top, linear.
+  move the y-rw to 95% from the left, 4.9% from the top, linear.
+end.
+At 21 s, over 1 s:
+  move the y-lb to 97.7% from the left, 6.1% from the top, linear.
+  move the y-cb1 to 97.7% from the left, 8.6% from the top, linear.
+  move the y-cb2 to 94.9% from the left, 11% from the top, linear.
+  move the y-rb to 90.8% from the left, 9.4% from the top, linear.
+  move the y-cm1 to 87.1% from the left, 8.6% from the top, linear.
+  move the y-dm to 84.6% from the left, 6.1% from the top, linear.
+  move the y-cm2 to 88.2% from the left, 4.1% from the top, linear.
+  move the y-lw to 90.4% from the left, 2.1% from the top, linear.
+  move the y-rw to 96.7% from the left, 4.1% from the top, linear.
+end.
+At 22 s, over 1 s:
+  move the y-lb to 98.7% from the left, 6.1% from the top, linear.
+  move the y-cb1 to 98.8% from the left, 9.1% from the top, linear.
+  move the y-cb2 to 95.4% from the left, 11.9% from the top, linear.
+  move the y-rb to 90.5% from the left, 10% from the top, linear.
+  move the y-cm1 to 86.1% from the left, 9.1% from the top, linear.
+  move the y-dm to 83% from the left, 6.1% from the top, linear.
+  move the y-cm2 to 87.3% from the left, 3.7% from the top, linear.
+  move the y-lw to 90% from the left, 1.3% from the top, linear.
+  move the y-rw to 97.5% from the left, 3.7% from the top, linear.
+end.
+At 24 s, over 1 s:
+  move the y-gk to 50% from the left, 95.6% from the top, linear.
+  move the y-lb to 15.8% from the left, 79.6% from the top, linear.
+  move the y-cb1 to 37.8% from the left, 82.7% from the top, linear.
+  move the y-cb2 to 62.2% from the left, 82.7% from the top, linear.
+  move the y-rb to 84.2% from the left, 79.6% from the top, linear.
+  move the y-cm1 to 26.3% from the left, 68% from the top, linear.
+  move the y-dm to 50% from the left, 71.4% from the top, linear.
+  move the y-cm2 to 73.7% from the left, 68% from the top, linear.
+  move the y-lw to 17.9% from the left, 56.5% from the top, linear.
+  move the y-st to 50% from the left, 53.7% from the top, linear.
+  move the y-rw to 82.1% from the left, 56.5% from the top, linear.
+  move the b-gk to 50% from the left, 4.4% from the top, linear.
+end.
+At 26 s, over 1 s:
+  move the y-gk to 50% from the left, 96% from the top, linear.
+  move the y-lb to 15.5% from the left, 81.1% from the top, linear.
+  move the y-cb1 to 37.6% from the left, 84.7% from the top, linear.
+  move the y-cb2 to 62.2% from the left, 84.4% from the top, linear.
+  move the y-rb to 85.2% from the left, 81.3% from the top, linear.
+  move the y-cm1 to 26.4% from the left, 70.1% from the top, linear.
+  move the y-dm to 50.9% from the left, 73.5% from the top, linear.
+  move the y-cm2 to 72.7% from the left, 70.1% from the top, linear.
+  move the y-lw to 17% from the left, 58.2% from the top, linear.
+  move the y-st to 50.9% from the left, 55.3% from the top, linear.
+  move the y-rw to 82.2% from the left, 58.2% from the top, linear.
+  move the b-gk to 50% from the left, 6% from the top, linear.
+  move the b-lb to 84.3% from the left, 29.4% from the top, linear.
+  move the b-cb1 to 61.2% from the left, 26.4% from the top, linear.
+  move the b-cb2 to 37.6% from the left, 26.5% from the top, linear.
+  move the b-rb to 14.8% from the left, 29.4% from the top, linear.
+  move the b-cm1 to 73.5% from the left, 40.6% from the top, linear.
+  move the b-dm to 49.2% from the left, 37.8% from the top, linear.
+  move the b-cm2 to 25.4% from the left, 41.5% from the top, linear.
+  move the b-lw to 82.2% from the left, 53.1% from the top, linear.
+  move the b-st to 49% from the left, 55.5% from the top, linear.
+  move the b-rw to 17.6% from the left, 52.7% from the top, linear.
+end.
+At 27 s, over 1 s:
+  move the y-lb to 16.2% from the left, 76.2% from the top, linear.
+  move the y-cb1 to 38.3% from the left, 79.5% from the top, linear.
+  move the y-cb2 to 62.9% from the left, 78.7% from the top, linear.
+  move the y-rb to 84.6% from the left, 75.7% from the top, linear.
+  move the y-cm1 to 25.7% from the left, 64.9% from the top, linear.
+  move the y-dm to 51% from the left, 68.3% from the top, linear.
+  move the y-cm2 to 73.2% from the left, 64.9% from the top, linear.
+  move the y-lw to 16.8% from the left, 52.6% from the top, linear.
+  move the y-st to 51% from the left, 50.3% from the top, linear.
+  move the y-rw to 82.9% from the left, 52.6% from the top, linear.
+  move the b-lb to 85% from the left, 24.5% from the top, linear.
+  move the b-cb1 to 61.7% from the left, 21.4% from the top, linear.
+  move the b-cb2 to 38.3% from the left, 20.9% from the top, linear.
+  move the b-rb to 15.2% from the left, 24.5% from the top, linear.
+  move the b-cm1 to 74.2% from the left, 35.5% from the top, linear.
+  move the b-dm to 49% from the left, 32.1% from the top, linear.
+  move the b-cm2 to 25.2% from the left, 36.3% from the top, linear.
+  move the b-lw to 81.5% from the left, 47.9% from the top, linear.
+  move the b-st to 49.5% from the left, 49.8% from the top, linear.
+  move the b-rw to 18.3% from the left, 47.1% from the top, linear.
+end.
+At 28 s, over 1 s:
+  move the y-gk to 47.2% from the left, 96% from the top, linear.
+  move the y-lb to 9.1% from the left, 77.4% from the top, linear.
+  move the y-cb1 to 31.2% from the left, 80.4% from the top, linear.
+  move the y-cb2 to 55.6% from the left, 79.5% from the top, linear.
+  move the y-rb to 76.3% from the left, 76.5% from the top, linear.
+  move the y-cm1 to 17.6% from the left, 65.8% from the top, linear.
+  move the y-dm to 43.1% from the left, 69.2% from the top, linear.
+  move the y-cm2 to 66.3% from the left, 65.8% from the top, linear.
+  move the y-lw to 9.5% from the left, 53.3% from the top, linear.
+  move the y-st to 43.1% from the left, 51.5% from the top, linear.
+  move the y-rw to 75.6% from the left, 53.3% from the top, linear.
+  move the b-gk to 47.2% from the left, 6% from the top, linear.
+  move the b-lb to 77.7% from the left, 25.7% from the top, linear.
+  move the b-cb1 to 54.8% from the left, 22.6% from the top, linear.
+  move the b-cb2 to 31.2% from the left, 21.7% from the top, linear.
+  move the b-rb to 8.3% from the left, 25.7% from the top, linear.
+  move the b-cm1 to 67.1% from the left, 36.8% from the top, linear.
+  move the b-dm to 41.6% from the left, 32.9% from the top, linear.
+  move the b-cm2 to 17.9% from the left, 37.2% from the top, linear.
+  move the b-lw to 73.5% from the left, 48.8% from the top, linear.
+  move the b-st to 42.6% from the left, 50.6% from the top, linear.
+  move the b-rw to 11.2% from the left, 47.9% from the top, linear.
+end.
+At 29 s, over 1 s:
+  move the y-cb1 to 31.2% from the left, 80.2% from the top, linear.
+  move the y-cb2 to 55.5% from the left, 79.4% from the top, linear.
+  move the y-rb to 75.8% from the left, 76.4% from the top, linear.
+  move the y-cm1 to 17.7% from the left, 65.6% from the top, linear.
+  move the y-dm to 42.4% from the left, 69% from the top, linear.
+  move the y-cm2 to 66.9% from the left, 65.6% from the top, linear.
+  move the y-lw to 10.1% from the left, 53.2% from the top, linear.
+  move the y-st to 42.4% from the left, 51.6% from the top, linear.
+  move the y-rw to 75.4% from the left, 53.2% from the top, linear.
+  move the b-lb to 77.5% from the left, 25.7% from the top, linear.
+  move the b-cb1 to 55.4% from the left, 22.7% from the top, linear.
+  move the b-cb2 to 31.2% from the left, 21.6% from the top, linear.
+  move the b-rb to 9% from the left, 25.7% from the top, linear.
+  move the b-cm1 to 67.1% from the left, 37.1% from the top, linear.
+  move the b-dm to 42.3% from the left, 32.8% from the top, linear.
+  move the b-cm2 to 18.5% from the left, 37% from the top, linear.
+  move the b-lw to 73.6% from the left, 48.6% from the top, linear.
+  move the b-st to 43.2% from the left, 50.5% from the top, linear.
+  move the b-rw to 11.3% from the left, 47.8% from the top, linear.
+end.
+At 30 s, over 1 s:
+  move the y-gk to 51.5% from the left, 96% from the top, linear.
+  move the y-lb to 20.2% from the left, 72.9% from the top, linear.
+  move the y-cb1 to 42.3% from the left, 75.5% from the top, linear.
+  move the y-cb2 to 66.4% from the left, 75.1% from the top, linear.
+  move the y-rb to 87.1% from the left, 72.1% from the top, linear.
+  move the y-cm1 to 29.7% from the left, 60.9% from the top, linear.
+  move the y-dm to 53.2% from the left, 64.3% from the top, linear.
+  move the y-cm2 to 78.7% from the left, 60.9% from the top, linear.
+  move the y-lw to 22.3% from the left, 48.9% from the top, linear.
+  move the y-st to 53.2% from the left, 47.1% from the top, linear.
+  move the y-rw to 86.3% from the left, 48.9% from the top, linear.
+  move the b-gk to 51.5% from the left, 6% from the top, linear.
+  move the b-lb to 88.4% from the left, 21.2% from the top, linear.
+  move the b-cb1 to 67.1% from the left, 18.2% from the top, linear.
+  move the b-cb2 to 42.3% from the left, 17.3% from the top, linear.
+  move the b-rb to 20.7% from the left, 21.2% from the top, linear.
+  move the b-cm1 to 78.2% from the left, 32.9% from the top, linear.
+  move the b-dm to 54.5% from the left, 28.5% from the top, linear.
+  move the b-cm2 to 30.7% from the left, 32.3% from the top, linear.
+  move the b-lw to 85.6% from the left, 43.8% from the top, linear.
+  move the b-st to 54.9% from the left, 46.2% from the top, linear.
+  move the b-rw to 22.3% from the left, 43.5% from the top, linear.
+end.
+At 31 s, over 1 s:
+  move the y-gk to 48.5% from the left, 96% from the top, linear.
+  move the y-lb to 11.7% from the left, 72.6% from the top, linear.
+  move the y-cb1 to 33.8% from the left, 75.2% from the top, linear.
+  move the y-cb2 to 57.9% from the left, 75.4% from the top, linear.
+  move the y-rb to 79.6% from the left, 72.3% from the top, linear.
+  move the y-cm1 to 22.6% from the left, 60.6% from the top, linear.
+  move the y-dm to 45.1% from the left, 64% from the top, linear.
+  move the y-cm2 to 70.6% from the left, 60.6% from the top, linear.
+  move the y-lw to 15% from the left, 49.2% from the top, linear.
+  move the y-st to 45.1% from the left, 46.8% from the top, linear.
+  move the y-rw to 77.8% from the left, 49.2% from the top, linear.
+  move the b-gk to 48.5% from the left, 6% from the top, linear.
+  move the b-lb to 79.9% from the left, 20.9% from the top, linear.
+  move the b-cb1 to 59.1% from the left, 17.9% from the top, linear.
+  move the b-cb2 to 33.8% from the left, 17.6% from the top, linear.
+  move the b-rb to 12.7% from the left, 20.9% from the top, linear.
+  move the b-cm1 to 69.7% from the left, 32.9% from the top, linear.
+  move the b-dm to 47.1% from the left, 28.8% from the top, linear.
+  move the b-cm2 to 23.4% from the left, 32% from the top, linear.
+  move the b-lw to 78.5% from the left, 43.6% from the top, linear.
+  move the b-st to 46.9% from the left, 46.5% from the top, linear.
+  move the b-rw to 13.8% from the left, 43.8% from the top, linear.
+end.
+At 32 s, over 1 s:
+  move the y-lb to 11.1% from the left, 72.3% from the top, linear.
+  move the y-cb1 to 33.1% from the left, 75% from the top, linear.
+  move the y-cb2 to 57.3% from the left, 75.7% from the top, linear.
+  move the y-rb to 80.3% from the left, 72.6% from the top, linear.
+  move the y-cm1 to 23.2% from the left, 60.4% from the top, linear.
+  move the y-dm to 45.2% from the left, 63.8% from the top, linear.
+  move the y-cm2 to 70% from the left, 60.4% from the top, linear.
+  move the y-lw to 14.9% from the left, 49.5% from the top, linear.
+  move the y-st to 45.2% from the left, 46.5% from the top, linear.
+  move the y-rw to 77.3% from the left, 49.5% from the top, linear.
+  move the b-lb to 79.4% from the left, 20.6% from the top, linear.
+  move the b-cb1 to 58.5% from the left, 17.6% from the top, linear.
+  move the b-cb2 to 33.1% from the left, 17.9% from the top, linear.
+  move the b-rb to 12% from the left, 20.6% from the top, linear.
+  move the b-cm1 to 69.1% from the left, 32.7% from the top, linear.
+  move the b-dm to 47.1% from the left, 29.1% from the top, linear.
+  move the b-cm2 to 23.3% from the left, 31.8% from the top, linear.
+  move the b-lw to 79.1% from the left, 43.4% from the top, linear.
+  move the b-st to 46.3% from the left, 46.8% from the top, linear.
+  move the b-rw to 13.2% from the left, 44.1% from the top, linear.
+end.
+At 33 s, over 1 s:
+  move the y-gk to 45.9% from the left, 96% from the top, linear.
+  move the y-lb to 4.2% from the left, 73% from the top, linear.
+  move the y-cb1 to 25.8% from the left, 76% from the top, linear.
+  move the y-cb2 to 50.2% from the left, 76.9% from the top, linear.
+  move the y-rb to 73.9% from the left, 73.8% from the top, linear.
+  move the y-cm1 to 16.3% from the left, 61.4% from the top, linear.
+  move the y-dm to 38.7% from the left, 64.8% from the top, linear.
+  move the y-cm2 to 62.3% from the left, 61.4% from the top, linear.
+  move the y-lw to 7.4% from the left, 50.7% from the top, linear.
+  move the y-st to 38.7% from the left, 47.1% from the top, linear.
+  move the y-rw to 70.2% from the left, 50.7% from the top, linear.
+  move the b-gk to 45.9% from the left, 6% from the top, linear.
+  move the b-lb to 72.3% from the left, 21.3% from the top, linear.
+  move the b-cb1 to 50.7% from the left, 18.2% from the top, linear.
+  move the b-cb2 to 25.8% from the left, 19.1% from the top, linear.
+  move the b-rb to 4.3% from the left, 21.3% from the top, linear.
+  move the b-cm1 to 61.7% from the left, 33.3% from the top, linear.
+  move the b-dm to 39.5% from the left, 30.3% from the top, linear.
+  move the b-cm2 to 15.8% from the left, 32.8% from the top, linear.
+  move the b-lw to 72.2% from the left, 44.4% from the top, linear.
+  move the b-st to 38.5% from the left, 48% from the top, linear.
+  move the b-rw to 5.8% from the left, 45.3% from the top, linear.
+end.
+At 34 s, over 1 s:
+  move the y-cb1 to 26% from the left, 76.2% from the top, linear.
+  move the y-cb2 to 50.6% from the left, 77% from the top, linear.
+  move the y-rb to 74.3% from the left, 74% from the top, linear.
+  move the y-cm1 to 16% from the left, 61.6% from the top, linear.
+  move the y-dm to 39.4% from the left, 65% from the top, linear.
+  move the y-cm2 to 61.8% from the left, 61.6% from the top, linear.
+  move the y-lw to 6.7% from the left, 50.8% from the top, linear.
+  move the y-st to 39.4% from the left, 47% from the top, linear.
+  move the y-rw to 70.6% from the left, 50.8% from the top, linear.
+  move the b-lb to 72.7% from the left, 21.2% from the top, linear.
+  move the b-cb1 to 50.2% from the left, 18.1% from the top, linear.
+  move the b-cb2 to 26% from the left, 19.2% from the top, linear.
+  move the b-rb to 18.9% from the left, 43.5% from the top, linear.
+  move the b-cm1 to 61.9% from the left, 33% from the top, linear.
+  move the b-dm to 38.8% from the left, 30.4% from the top, linear.
+  move the b-cm2 to 15.1% from the left, 33% from the top, linear.
+  move the b-lw to 71.9% from the left, 44.6% from the top, linear.
+  move the b-st to 38.1% from the left, 48.1% from the top, linear.
+  move the b-rw to 6.1% from the left, 45.4% from the top, linear.
+end.
+At 35 s, over 1 s:
+  move the y-lb to 4.6% from the left, 73% from the top, linear.
+  move the y-cb1 to 26.6% from the left, 76.5% from the top, linear.
+  move the y-cb2 to 51.3% from the left, 77% from the top, linear.
+  move the y-rb to 74.2% from the left, 73.9% from the top, linear.
+  move the y-cm1 to 15.4% from the left, 61.9% from the top, linear.
+  move the y-dm to 40% from the left, 65.3% from the top, linear.
+  move the y-cm2 to 61.8% from the left, 61.9% from the top, linear.
+  move the y-lw to 6.1% from the left, 50.8% from the top, linear.
+  move the y-st to 40% from the left, 47.1% from the top, linear.
+  move the y-rw to 71.3% from the left, 50.8% from the top, linear.
+  move the b-lb to 73.4% from the left, 21.3% from the top, linear.
+  move the b-cb2 to 26.6% from the left, 19.2% from the top, linear.
+  move the b-cm1 to 62.6% from the left, 32.8% from the top, linear.
+  move the b-dm to 38.2% from the left, 30.4% from the top, linear.
+  move the b-cm2 to 14.5% from the left, 33.3% from the top, linear.
+  move the b-lw to 71.3% from the left, 44.9% from the top, linear.
+  move the b-rw to 6.7% from the left, 45.3% from the top, linear.
+end.
+At 36 s, over 1 s:
+  move the y-gk to 52.8% from the left, 96% from the top, linear.
+  move the y-lb to 23.8% from the left, 76.7% from the top, linear.
+  move the y-cb1 to 45.9% from the left, 80.3% from the top, linear.
+  move the y-cb2 to 70.5% from the left, 80.2% from the top, linear.
+  move the y-rb to 92.2% from the left, 77.2% from the top, linear.
+  move the y-cm1 to 33.2% from the left, 65.7% from the top, linear.
+  move the y-dm to 58.6% from the left, 69.1% from the top, linear.
+  move the y-cm2 to 80.8% from the left, 65.7% from the top, linear.
+  move the y-lw to 24.4% from the left, 54% from the top, linear.
+  move the y-st to 58.6% from the left, 50.9% from the top, linear.
+  move the y-rw to 90.5% from the left, 54% from the top, linear.
+  move the b-gk to 52.8% from the left, 6% from the top, linear.
+  move the b-lb to 92.6% from the left, 25% from the top, linear.
+  move the b-cb1 to 69.3% from the left, 22% from the top, linear.
+  move the b-cb2 to 45.9% from the left, 22.4% from the top, linear.
+  move the b-rb to 22.8% from the left, 25% from the top, linear.
+  move the b-cm1 to 81.8% from the left, 36.2% from the top, linear.
+  move the b-dm to 56.5% from the left, 33.6% from the top, linear.
+  move the b-cm2 to 32.8% from the left, 37.1% from the top, linear.
+  move the b-lw to 89.1% from the left, 48.7% from the top, linear.
+  move the b-st to 57.1% from the left, 51.3% from the top, linear.
+  move the b-rw to 25.9% from the left, 48.6% from the top, linear.
+end.
+At 37 s, over 1 s:
+  move the y-lb to 24.3% from the left, 77% from the top, linear.
+  move the y-cb1 to 46.4% from the left, 80.5% from the top, linear.
+  move the y-cb2 to 70.8% from the left, 79.9% from the top, linear.
+  move the y-rb to 91.5% from the left, 76.9% from the top, linear.
+  move the y-cm1 to 32.8% from the left, 65.9% from the top, linear.
+  move the y-dm to 58.3% from the left, 69.3% from the top, linear.
+  move the y-cm2 to 81.5% from the left, 65.9% from the top, linear.
+  move the y-lw to 24.7% from the left, 53.7% from the top, linear.
+  move the y-st to 58.3% from the left, 51.2% from the top, linear.
+  move the y-rw to 90.8% from the left, 53.7% from the top, linear.
+  move the b-lb to 92.9% from the left, 25.3% from the top, linear.
+  move the b-cb1 to 70% from the left, 22.3% from the top, linear.
+  move the b-cb2 to 46.4% from the left, 22.1% from the top, linear.
+  move the b-rb to 23.5% from the left, 25.3% from the top, linear.
+  move the b-cm1 to 82.3% from the left, 36.4% from the top, linear.
+  move the b-dm to 56.8% from the left, 33.3% from the top, linear.
+  move the b-cm2 to 33.1% from the left, 37.3% from the top, linear.
+  move the b-lw to 88.7% from the left, 48.8% from the top, linear.
+  move the b-st to 57.8% from the left, 51% from the top, linear.
+  move the b-rw to 26.4% from the left, 48.3% from the top, linear.
+end.
+At 38 s, over 1 s:
+  move the y-gk to 53.9% from the left, 96% from the top, linear.
+  move the y-lb to 27% from the left, 80.8% from the top, linear.
+  move the y-cb1 to 49.1% from the left, 84% from the top, linear.
+  move the y-cb2 to 73.3% from the left, 83.1% from the top, linear.
+  move the y-rb to 93.6% from the left, 80% from the top, linear.
+  move the y-cm1 to 35.6% from the left, 69.3% from the top, linear.
+  move the y-dm to 60.3% from the left, 72.7% from the top, linear.
+  move the y-cm2 to 84.8% from the left, 69.3% from the top, linear.
+  move the y-lw to 28% from the left, 56.9% from the top, linear.
+  move the y-st to 60.3% from the left, 54.9% from the top, linear.
+  move the y-rw to 93.3% from the left, 56.9% from the top, linear.
+  move the b-gk to 53.9% from the left, 6% from the top, linear.
+  move the b-lb to 95.4% from the left, 29.1% from the top, linear.
+  move the b-cb1 to 73.3% from the left, 26% from the top, linear.
+  move the b-cb2 to 49.1% from the left, 25.3% from the top, linear.
+  move the b-rb to 26.9% from the left, 29.1% from the top, linear.
+  move the b-cm1 to 85% from the left, 40.2% from the top, linear.
+  move the b-dm to 60.2% from the left, 36.5% from the top, linear.
+  move the b-cm2 to 36.4% from the left, 40.8% from the top, linear.
+  move the b-lw to 91.5% from the left, 52.3% from the top, linear.
+  move the b-st to 61.1% from the left, 54.2% from the top, linear.
+  move the b-rw to 29.1% from the left, 51.5% from the top, linear.
+end.
+At 39 s, over 1 s:
+  move the y-lb to 26.6% from the left, 80.9% from the top, linear.
+  move the y-cb1 to 48.7% from the left, 83.8% from the top, linear.
+  move the y-cb2 to 72.8% from the left, 82.9% from the top, linear.
+  move the y-rb to 93.5% from the left, 79.9% from the top, linear.
+  move the y-cm1 to 36.1% from the left, 69.2% from the top, linear.
+  move the y-dm to 59.6% from the left, 72.6% from the top, linear.
+  move the y-cm2 to 85.1% from the left, 69.2% from the top, linear.
+  move the y-lw to 28.7% from the left, 56.7% from the top, linear.
+  move the y-st to 59.6% from the left, 55.1% from the top, linear.
+  move the y-rw to 92.7% from the left, 56.7% from the top, linear.
+  move the b-lb to 94.8% from the left, 29.2% from the top, linear.
+  move the b-cb1 to 73.5% from the left, 26.2% from the top, linear.
+  move the b-cb2 to 48.7% from the left, 25.1% from the top, linear.
+  move the b-rb to 27.1% from the left, 29.2% from the top, linear.
+  move the b-cm1 to 84.6% from the left, 40.5% from the top, linear.
+  move the b-dm to 60.9% from the left, 36.3% from the top, linear.
+  move the b-cm2 to 37.1% from the left, 40.6% from the top, linear.
+  move the b-lw to 86.1% from the left, 73.5% from the top, linear.
+  move the b-st to 61.3% from the left, 54% from the top, linear.
+  move the b-rw to 28.7% from the left, 51.3% from the top, linear.
+end.
+At 40 s, over 1 s:
+  move the y-lb to 25.9% from the left, 80.9% from the top, linear.
+  move the y-cb1 to 48% from the left, 83.5% from the top, linear.
+  move the y-cb2 to 72% from the left, 82.9% from the top, linear.
+  move the y-rb to 93.8% from the left, 79.9% from the top, linear.
+  move the y-cm1 to 36.8% from the left, 68.9% from the top, linear.
+  move the y-dm to 59.2% from the left, 72.3% from the top, linear.
+  move the y-cm2 to 84.8% from the left, 68.9% from the top, linear.
+  move the y-lw to 29.2% from the left, 56.7% from the top, linear.
+  move the y-st to 59.2% from the left, 55% from the top, linear.
+  move the y-rw to 92% from the left, 56.7% from the top, linear.
+  move the b-lb to 94.1% from the left, 29.2% from the top, linear.
+  move the b-cb1 to 73.3% from the left, 26.1% from the top, linear.
+  move the b-cb2 to 48% from the left, 25.1% from the top, linear.
+  move the b-rb to 26.8% from the left, 29.2% from the top, linear.
+  move the b-cm1 to 83.9% from the left, 40.7% from the top, linear.
+  move the b-dm to 61.3% from the left, 36.3% from the top, linear.
+  move the b-cm2 to 37.6% from the left, 40.3% from the top, linear.
+  move the b-st to 61.1% from the left, 54% from the top, linear.
+  move the b-rw to 28% from the left, 51.3% from the top, linear.
+end.
+At 41 s, over 1 s:
+  move the y-gk to 47.2% from the left, 96% from the top, linear.
+  move the y-lb to 7.4% from the left, 77.2% from the top, linear.
+  move the y-cb1 to 29.4% from the left, 79.7% from the top, linear.
+  move the y-cb2 to 53.6% from the left, 79.6% from the top, linear.
+  move the y-rb to 76.6% from the left, 76.6% from the top, linear.
+  move the y-cm1 to 19.5% from the left, 65.1% from the top, linear.
+  move the y-dm to 41.5% from the left, 68.5% from the top, linear.
+  move the y-cm2 to 66.3% from the left, 65.1% from the top, linear.
+  move the y-lw to 11.2% from the left, 53.4% from the top, linear.
+  move the y-st to 41.5% from the left, 51.3% from the top, linear.
+  move the y-rw to 73.6% from the left, 53.4% from the top, linear.
+  move the b-gk to 47.2% from the left, 6% from the top, linear.
+  move the b-lb to 75.7% from the left, 25.5% from the top, linear.
+  move the b-cb1 to 54.8% from the left, 22.4% from the top, linear.
+  move the b-cb2 to 29.4% from the left, 21.8% from the top, linear.
+  move the b-rb to 8.3% from the left, 25.5% from the top, linear.
+  move the b-cm1 to 65.4% from the left, 37.3% from the top, linear.
+  move the b-dm to 43.4% from the left, 33% from the top, linear.
+  move the b-cm2 to 19.6% from the left, 36.5% from the top, linear.
+  move the b-lw to 75.4% from the left, 48.1% from the top, linear.
+  move the b-st to 42.6% from the left, 50.7% from the top, linear.
+  move the b-rw to 9.5% from the left, 48% from the top, linear.
+end.
+At 42 s, over 1 s:
+  move the y-gk to 50% from the left, 96% from the top, linear.
+  move the y-lb to 14.7% from the left, 81.1% from the top, linear.
+  move the y-cb1 to 36.8% from the left, 83.8% from the top, linear.
+  move the y-cb2 to 61.2% from the left, 84.2% from the top, linear.
+  move the y-rb to 84.9% from the left, 81.2% from the top, linear.
+  move the y-cm1 to 27.3% from the left, 69.1% from the top, linear.
+  move the y-dm to 49.7% from the left, 72.5% from the top, linear.
+  move the y-cm2 to 73.2% from the left, 69.1% from the top, linear.
+  move the y-lw to 18.3% from the left, 58% from the top, linear.
+  move the y-st to 49.7% from the left, 55.3% from the top, linear.
+  move the y-rw to 81.1% from the left, 58% from the top, linear.
+  move the b-gk to 50% from the left, 6% from the top, linear.
+  move the b-lb to 83.2% from the left, 29.4% from the top, linear.
+  move the b-cb1 to 61.6% from the left, 26.4% from the top, linear.
+  move the b-cb2 to 36.8% from the left, 26.4% from the top, linear.
+  move the b-rb to 15.2% from the left, 29.4% from the top, linear.
+  move the b-cm1 to 72.7% from the left, 41.5% from the top, linear.
+  move the b-dm to 50.5% from the left, 37.6% from the top, linear.
+  move the b-cm2 to 26.7% from the left, 40.6% from the top, linear.
+  move the b-lw to 83.2% from the left, 52.1% from the top, linear.
+  move the b-st to 49.5% from the left, 55.3% from the top, linear.
+  move the b-rw to 16.8% from the left, 52.6% from the top, linear.
+end.
+At 43 s, over 1 s:
+  move the y-lb to 14.9% from the left, 80.8% from the top, linear.
+  move the y-cb1 to 37% from the left, 83.7% from the top, linear.
+  move the y-cb2 to 61.6% from the left, 84.5% from the top, linear.
+  move the y-rb to 85.3% from the left, 81.5% from the top, linear.
+  move the y-cm1 to 27% from the left, 69.1% from the top, linear.
+  move the y-dm to 50.4% from the left, 72.5% from the top, linear.
+  move the y-cm2 to 72.7% from the left, 69.1% from the top, linear.
+  move the y-lw to 17.6% from the left, 58.3% from the top, linear.
+  move the y-st to 50.4% from the left, 55% from the top, linear.
+  move the y-rw to 81.5% from the left, 58.3% from the top, linear.
+  move the b-lb to 83.6% from the left, 29.1% from the top, linear.
+  move the b-cb1 to 61.2% from the left, 26.1% from the top, linear.
+  move the b-cb2 to 37% from the left, 26.7% from the top, linear.
+  move the b-rb to 14.8% from the left, 29.1% from the top, linear.
+  move the b-cm1 to 72.9% from the left, 41.2% from the top, linear.
+  move the b-dm to 49.7% from the left, 37.9% from the top, linear.
+  move the b-cm2 to 26% from the left, 40.5% from the top, linear.
+  move the b-lw to 82.9% from the left, 52.1% from the top, linear.
+  move the b-st to 54.6% from the left, 83% from the top, linear.
+  move the b-rw to 17% from the left, 52.9% from the top, linear.
+end.
+At 44 s, over 1 s:
+  move the y-lb to 15.5% from the left, 80.7% from the top, linear.
+  move the y-cb1 to 37.6% from the left, 83.8% from the top, linear.
+  move the y-cb2 to 62.3% from the left, 84.7% from the top, linear.
+  move the y-rb to 85.2% from the left, 81.7% from the top, linear.
+  move the y-cm1 to 26.3% from the left, 69.2% from the top, linear.
+  move the y-dm to 50.9% from the left, 72.6% from the top, linear.
+  move the y-cm2 to 72.8% from the left, 69.2% from the top, linear.
+  move the y-lw to 17% from the left, 58.6% from the top, linear.
+  move the y-st to 50.9% from the left, 54.8% from the top, linear.
+  move the y-rw to 82.2% from the left, 58.6% from the top, linear.
+  move the b-lb to 84.3% from the left, 29% from the top, linear.
+  move the b-cb1 to 61.2% from the left, 25.9% from the top, linear.
+  move the b-cb2 to 37.6% from the left, 26.9% from the top, linear.
+  move the b-rb to 14.8% from the left, 29% from the top, linear.
+  move the b-cm1 to 73.5% from the left, 40.9% from the top, linear.
+  move the b-dm to 49.2% from the left, 38.2% from the top, linear.
+  move the b-cm2 to 25.4% from the left, 40.6% from the top, linear.
+  move the b-lw to 82.2% from the left, 52.2% from the top, linear.
+  move the b-rw to 17.6% from the left, 53.1% from the top, linear.
+end.
+At 45 s, over 1 s:
+  move the y-lb to 15.8% from the left, 79.6% from the top, linear.
+  move the y-cb1 to 37.8% from the left, 82.7% from the top, linear.
+  move the y-cb2 to 62.2% from the left, 82.7% from the top, linear.
+  move the y-rb to 84.2% from the left, 79.6% from the top, linear.
+  move the y-cm1 to 26.3% from the left, 68% from the top, linear.
+  move the y-dm to 50% from the left, 71.4% from the top, linear.
+  move the y-cm2 to 73.7% from the left, 68% from the top, linear.
+  move the y-lw to 17.9% from the left, 56.5% from the top, linear.
+  move the y-st to 50% from the left, 53.7% from the top, linear.
+  move the y-rw to 82.1% from the left, 56.5% from the top, linear.
+  move the b-gk to 50% from the left, 4% from the top, linear.
+  move the b-lb to 10% from the left, 93.9% from the top, linear.
+  move the b-cb1 to 10% from the left, 94.6% from the top, linear.
+  move the b-cb2 to 9.1% from the left, 95.3% from the top, linear.
+  move the b-rb to 7.9% from the left, 94.8% from the top, linear.
+  move the b-cm1 to 6.8% from the left, 94.6% from the top, linear.
+  move the b-dm to 6% from the left, 93.9% from the top, linear.
+  move the b-cm2 to 7.1% from the left, 93.3% from the top, linear.
+  move the b-lw to 7.8% from the left, 92.7% from the top, linear.
+  move the b-st to 8.4% from the left, 93.9% from the top, linear.
+  move the b-rw to 9.7% from the left, 93.3% from the top, linear.
+end.
+At 46 s, over 1 s:
+  move the b-lb to 12.1% from the left, 93.9% from the top, linear.
+  move the b-cb1 to 12.1% from the left, 95.6% from the top, linear.
+  move the b-cb2 to 10.1% from the left, 97.3% from the top, linear.
+  move the b-rb to 7.3% from the left, 96.1% from the top, linear.
+  move the b-cm1 to 4.7% from the left, 95.6% from the top, linear.
+  move the b-dm to 2.9% from the left, 93.9% from the top, linear.
+  move the b-cm2 to 5.4% from the left, 92.5% from the top, linear.
+  move the b-lw to 7% from the left, 91% from the top, linear.
+  move the b-rw to 11.4% from the left, 92.5% from the top, linear.
+end.
+At 47 s, over 1 s:
+  move the b-lb to 14.2% from the left, 93.9% from the top, linear.
+  move the b-cb1 to 14.2% from the left, 96.6% from the top, linear.
+  move the b-cb2 to 11.1% from the left, 99.2% from the top, linear.
+  move the b-rb to 6.6% from the left, 97.4% from the top, linear.
+  move the b-cm1 to 2.6% from the left, 96.6% from the top, linear.
+  move the b-dm to -0.3% from the left, 93.9% from the top, linear.
+  move the b-cm2 to 3.7% from the left, 91.7% from the top, linear.
+  move the b-lw to 6.2% from the left, 89.4% from the top, linear.
+  move the b-rw to 13.1% from the left, 91.7% from the top, linear.
+end.
+At 48 s, over 1 s:
+  move the b-lb to 14.7% from the left, 93.9% from the top, linear.
+  move the b-cb1 to 14.8% from the left, 96.9% from the top, linear.
+  move the b-cb2 to 11.3% from the left, 99.7% from the top, linear.
+  move the b-rb to 6.5% from the left, 97.8% from the top, linear.
+  move the b-cm1 to 2% from the left, 96.9% from the top, linear.
+  move the b-dm to -1.1% from the left, 93.9% from the top, linear.
+  move the b-cm2 to 3.3% from the left, 91.5% from the top, linear.
+  move the b-lw to 6% from the left, 89% from the top, linear.
+  move the b-rw to 13.5% from the left, 91.5% from the top, linear.
+end.
+At 51 s, over 1 s:
+  move the y-gk to 50% from the left, 98.3% from the top, linear.
+  move the y-lb to 15.8% from the left, 82.3% from the top, linear.
+  move the y-cb1 to 37.8% from the left, 85.3% from the top, linear.
+  move the y-cb2 to 62.2% from the left, 85.3% from the top, linear.
+  move the y-rb to 84.2% from the left, 82.3% from the top, linear.
+  move the y-cm1 to 26.3% from the left, 70.7% from the top, linear.
+  move the y-dm to 50% from the left, 74.1% from the top, linear.
+  move the y-cm2 to 73.7% from the left, 70.7% from the top, linear.
+  move the y-lw to 17.9% from the left, 59.1% from the top, linear.
+  move the y-st to 50% from the left, 56.4% from the top, linear.
+  move the y-rw to 82.1% from the left, 59.1% from the top, linear.
+  move the b-gk to 50% from the left, 1.7% from the top, linear.
+  move the b-lb to 84.2% from the left, 17.7% from the top, linear.
+  move the b-cb1 to 62.2% from the left, 14.7% from the top, linear.
+  move the b-cb2 to 37.8% from the left, 14.7% from the top, linear.
+  move the b-rb to 15.8% from the left, 17.7% from the top, linear.
+  move the b-cm1 to 73.7% from the left, 29.3% from the top, linear.
+  move the b-dm to 50% from the left, 25.9% from the top, linear.
+  move the b-cm2 to 26.3% from the left, 29.3% from the top, linear.
+  move the b-lw to 82.1% from the left, 40.9% from the top, linear.
+  move the b-st to 50% from the left, 43.6% from the top, linear.
+  move the b-rw to 17.9% from the left, 40.9% from the top, linear.
+end.
+At 52 s, over 1 s:
+  move the y-gk to 50% from the left, 96.7% from the top, linear.
+  move the y-lb to 15.8% from the left, 80.7% from the top, linear.
+  move the y-cb1 to 37.8% from the left, 83.7% from the top, linear.
+  move the y-cb2 to 62.2% from the left, 83.7% from the top, linear.
+  move the y-rb to 84.2% from the left, 80.7% from the top, linear.
+  move the y-cm1 to 26.3% from the left, 69.1% from the top, linear.
+  move the y-dm to 50% from the left, 72.5% from the top, linear.
+  move the y-cm2 to 73.7% from the left, 69.1% from the top, linear.
+  move the y-lw to 17.9% from the left, 57.5% from the top, linear.
+  move the y-st to 50% from the left, 54.8% from the top, linear.
+  move the y-rw to 82.1% from the left, 57.5% from the top, linear.
+  move the b-gk to 50% from the left, 3.3% from the top, linear.
+  move the b-lb to 84.2% from the left, 19.3% from the top, linear.
+  move the b-cb1 to 62.2% from the left, 16.3% from the top, linear.
+  move the b-cb2 to 37.8% from the left, 16.3% from the top, linear.
+  move the b-rb to 15.8% from the left, 19.3% from the top, linear.
+  move the b-cm1 to 73.7% from the left, 30.9% from the top, linear.
+  move the b-dm to 50% from the left, 27.5% from the top, linear.
+  move the b-cm2 to 26.3% from the left, 30.9% from the top, linear.
+  move the b-lw to 82.1% from the left, 42.5% from the top, linear.
+  move the b-st to 50% from the left, 45.2% from the top, linear.
+  move the b-rw to 17.9% from the left, 42.5% from the top, linear.
+end.
+At 53 s, over 1 s:
+  move the y-gk to 50% from the left, 94.1% from the top, linear.
+  move the y-lb to 15.8% from the left, 78.1% from the top, linear.
+  move the y-cb1 to 37.8% from the left, 81.1% from the top, linear.
+  move the y-cb2 to 62.2% from the left, 81.1% from the top, linear.
+  move the y-rb to 84.2% from the left, 78.1% from the top, linear.
+  move the y-cm1 to 26.3% from the left, 66.5% from the top, linear.
+  move the y-dm to 50% from the left, 69.9% from the top, linear.
+  move the y-cm2 to 73.7% from the left, 66.5% from the top, linear.
+  move the y-lw to 17.9% from the left, 54.9% from the top, linear.
+  move the y-st to 50% from the left, 52.2% from the top, linear.
+  move the y-rw to 82.1% from the left, 54.9% from the top, linear.
+  move the b-gk to 50% from the left, 5.9% from the top, linear.
+  move the b-lb to 84.2% from the left, 21.9% from the top, linear.
+  move the b-cb1 to 62.2% from the left, 18.9% from the top, linear.
+  move the b-cb2 to 37.8% from the left, 18.9% from the top, linear.
+  move the b-rb to 15.8% from the left, 21.9% from the top, linear.
+  move the b-cm1 to 73.7% from the left, 33.5% from the top, linear.
+  move the b-dm to 50% from the left, 30.1% from the top, linear.
+  move the b-cm2 to 26.3% from the left, 33.5% from the top, linear.
+  move the b-lw to 82.1% from the left, 45.1% from the top, linear.
+  move the b-st to 50% from the left, 47.8% from the top, linear.
+  move the b-rw to 17.9% from the left, 45.1% from the top, linear.
+end.
+At 54 s, over 1 s:
+  move the y-gk to 50% from the left, 92.9% from the top, linear.
+  move the y-lb to 15.8% from the left, 76.9% from the top, linear.
+  move the y-cb1 to 37.8% from the left, 79.9% from the top, linear.
+  move the y-cb2 to 62.2% from the left, 79.9% from the top, linear.
+  move the y-rb to 84.2% from the left, 76.9% from the top, linear.
+  move the y-cm1 to 26.3% from the left, 65.3% from the top, linear.
+  move the y-dm to 50% from the left, 68.7% from the top, linear.
+  move the y-cm2 to 73.7% from the left, 65.3% from the top, linear.
+  move the y-lw to 17.9% from the left, 53.7% from the top, linear.
+  move the y-st to 50% from the left, 51% from the top, linear.
+  move the y-rw to 82.1% from the left, 53.7% from the top, linear.
+  move the b-gk to 50% from the left, 7.1% from the top, linear.
+  move the b-lb to 84.2% from the left, 23.1% from the top, linear.
+  move the b-cb1 to 62.2% from the left, 20.1% from the top, linear.
+  move the b-cb2 to 37.8% from the left, 20.1% from the top, linear.
+  move the b-rb to 15.8% from the left, 23.1% from the top, linear.
+  move the b-cm1 to 73.7% from the left, 34.7% from the top, linear.
+  move the b-dm to 50% from the left, 31.3% from the top, linear.
+  move the b-cm2 to 26.3% from the left, 34.7% from the top, linear.
+  move the b-lw to 82.1% from the left, 46.3% from the top, linear.
+  move the b-st to 50% from the left, 49% from the top, linear.
+  move the b-rw to 17.9% from the left, 46.3% from the top, linear.
+end.
+At 55 s, over 1 s:
+  move the y-gk to 50% from the left, 94.2% from the top, linear.
+  move the y-lb to 15.8% from the left, 78.2% from the top, linear.
+  move the y-cb1 to 37.8% from the left, 81.2% from the top, linear.
+  move the y-cb2 to 62.2% from the left, 81.2% from the top, linear.
+  move the y-rb to 84.2% from the left, 78.2% from the top, linear.
+  move the y-cm1 to 26.3% from the left, 66.6% from the top, linear.
+  move the y-dm to 50% from the left, 70% from the top, linear.
+  move the y-cm2 to 73.7% from the left, 66.6% from the top, linear.
+  move the y-lw to 17.9% from the left, 55% from the top, linear.
+  move the y-st to 50% from the left, 52.3% from the top, linear.
+  move the y-rw to 82.1% from the left, 55% from the top, linear.
+  move the b-gk to 50% from the left, 5.8% from the top, linear.
+  move the b-lb to 84.2% from the left, 21.8% from the top, linear.
+  move the b-cb1 to 62.2% from the left, 18.8% from the top, linear.
+  move the b-cb2 to 37.8% from the left, 18.8% from the top, linear.
+  move the b-rb to 15.8% from the left, 21.8% from the top, linear.
+  move the b-cm1 to 73.7% from the left, 33.4% from the top, linear.
+  move the b-dm to 50% from the left, 30% from the top, linear.
+  move the b-cm2 to 26.3% from the left, 33.4% from the top, linear.
+  move the b-lw to 82.1% from the left, 45% from the top, linear.
+  move the b-st to 50% from the left, 47.7% from the top, linear.
+  move the b-rw to 17.9% from the left, 45% from the top, linear.
+end.
+At 56 s, over 1 s:
+  move the y-gk to 50% from the left, 96.8% from the top, linear.
+  move the y-lb to 15.8% from the left, 80.8% from the top, linear.
+  move the y-cb1 to 37.8% from the left, 83.8% from the top, linear.
+  move the y-cb2 to 62.2% from the left, 83.8% from the top, linear.
+  move the y-rb to 84.2% from the left, 80.8% from the top, linear.
+  move the y-cm1 to 26.3% from the left, 69.2% from the top, linear.
+  move the y-dm to 50% from the left, 72.6% from the top, linear.
+  move the y-cm2 to 73.7% from the left, 69.2% from the top, linear.
+  move the y-lw to 17.9% from the left, 57.6% from the top, linear.
+  move the y-st to 50% from the left, 54.9% from the top, linear.
+  move the y-rw to 82.1% from the left, 57.6% from the top, linear.
+  move the b-gk to 50% from the left, 3.2% from the top, linear.
+  move the b-lb to 84.2% from the left, 19.2% from the top, linear.
+  move the b-cb1 to 62.2% from the left, 16.2% from the top, linear.
+  move the b-cb2 to 37.8% from the left, 16.2% from the top, linear.
+  move the b-rb to 15.8% from the left, 19.2% from the top, linear.
+  move the b-cm1 to 73.7% from the left, 30.8% from the top, linear.
+  move the b-dm to 50% from the left, 27.4% from the top, linear.
+  move the b-cm2 to 26.3% from the left, 30.8% from the top, linear.
+  move the b-lw to 82.1% from the left, 42.4% from the top, linear.
+  move the b-st to 50% from the left, 45.1% from the top, linear.
+  move the b-rw to 17.9% from the left, 42.4% from the top, linear.
+end.
+At 57 s, over 1 s:
+  move the y-gk to 50% from the left, 98.3% from the top, linear.
+  move the y-lb to 15.8% from the left, 82.3% from the top, linear.
+  move the y-cb1 to 37.8% from the left, 85.4% from the top, linear.
+  move the y-cb2 to 62.2% from the left, 85.4% from the top, linear.
+  move the y-rb to 84.2% from the left, 82.3% from the top, linear.
+  move the y-cm1 to 26.3% from the left, 70.7% from the top, linear.
+  move the y-dm to 50% from the left, 74.1% from the top, linear.
+  move the y-cm2 to 73.7% from the left, 70.7% from the top, linear.
+  move the y-lw to 17.9% from the left, 59.2% from the top, linear.
+  move the y-st to 50% from the left, 56.4% from the top, linear.
+  move the y-rw to 82.1% from the left, 59.2% from the top, linear.
+  move the b-gk to 50% from the left, 1.7% from the top, linear.
+  move the b-lb to 84.2% from the left, 17.7% from the top, linear.
+  move the b-cb1 to 62.2% from the left, 14.6% from the top, linear.
+  move the b-cb2 to 37.8% from the left, 14.6% from the top, linear.
+  move the b-rb to 15.8% from the left, 17.7% from the top, linear.
+  move the b-cm1 to 73.7% from the left, 29.3% from the top, linear.
+  move the b-dm to 50% from the left, 25.9% from the top, linear.
+  move the b-cm2 to 26.3% from the left, 29.3% from the top, linear.
+  move the b-lw to 82.1% from the left, 40.8% from the top, linear.
+  move the b-st to 50% from the left, 43.6% from the top, linear.
+  move the b-rw to 17.9% from the left, 40.8% from the top, linear.
+end.
+At 58 s, over 1 s:
+  move the y-gk to 50% from the left, 97.3% from the top, linear.
+  move the y-lb to 15.8% from the left, 81.3% from the top, linear.
+  move the y-cb1 to 37.8% from the left, 84.4% from the top, linear.
+  move the y-cb2 to 62.2% from the left, 84.4% from the top, linear.
+  move the y-rb to 84.2% from the left, 81.3% from the top, linear.
+  move the y-cm1 to 26.3% from the left, 69.8% from the top, linear.
+  move the y-dm to 50% from the left, 73.2% from the top, linear.
+  move the y-cm2 to 73.7% from the left, 69.8% from the top, linear.
+  move the y-lw to 17.9% from the left, 58.2% from the top, linear.
+  move the y-st to 50% from the left, 55.5% from the top, linear.
+  move the y-rw to 82.1% from the left, 58.2% from the top, linear.
+  move the b-gk to 50% from the left, 2.7% from the top, linear.
+  move the b-lb to 84.2% from the left, 18.7% from the top, linear.
+  move the b-cb1 to 62.2% from the left, 15.6% from the top, linear.
+  move the b-cb2 to 37.8% from the left, 15.6% from the top, linear.
+  move the b-rb to 15.8% from the left, 18.7% from the top, linear.
+  move the b-cm1 to 73.7% from the left, 30.2% from the top, linear.
+  move the b-dm to 50% from the left, 26.8% from the top, linear.
+  move the b-cm2 to 26.3% from the left, 30.2% from the top, linear.
+  move the b-lw to 82.1% from the left, 41.8% from the top, linear.
+  move the b-st to 50% from the left, 44.5% from the top, linear.
+  move the b-rw to 17.9% from the left, 41.8% from the top, linear.
+end.
+At 59 s, over 1 s:
+  move the y-gk to 50% from the left, 94.7% from the top, linear.
+  move the y-lb to 15.8% from the left, 78.8% from the top, linear.
+  move the y-cb1 to 37.8% from the left, 81.8% from the top, linear.
+  move the y-cb2 to 62.2% from the left, 81.8% from the top, linear.
+  move the y-rb to 84.2% from the left, 78.8% from the top, linear.
+  move the y-cm1 to 26.3% from the left, 67.2% from the top, linear.
+  move the y-dm to 50% from the left, 70.6% from the top, linear.
+  move the y-cm2 to 73.7% from the left, 67.2% from the top, linear.
+  move the y-lw to 17.9% from the left, 55.6% from the top, linear.
+  move the y-st to 50% from the left, 52.9% from the top, linear.
+  move the y-rw to 82.1% from the left, 55.6% from the top, linear.
+  move the b-gk to 50% from the left, 5.3% from the top, linear.
+  move the b-lb to 84.2% from the left, 21.2% from the top, linear.
+  move the b-cb1 to 62.2% from the left, 18.2% from the top, linear.
+  move the b-cb2 to 37.8% from the left, 18.2% from the top, linear.
+  move the b-rb to 15.8% from the left, 21.2% from the top, linear.
+  move the b-cm1 to 73.7% from the left, 32.8% from the top, linear.
+  move the b-dm to 50% from the left, 29.4% from the top, linear.
+  move the b-cm2 to 26.3% from the left, 32.8% from the top, linear.
+  move the b-lw to 82.1% from the left, 44.4% from the top, linear.
+  move the b-st to 50% from the left, 47.1% from the top, linear.
+  move the b-rw to 17.9% from the left, 44.4% from the top, linear.
+end.
+
+-- running: legs and arms swing, each man in his own time
+swing the y-gk-leg-l 16 degrees around 35 78, every 0.46 s, offset 0.13 s, while the y-gk moves.
+swing the y-gk-leg-r 16 degrees around 35 78, every 0.46 s, offset 0.36 s, while the y-gk moves.
+swing the y-gk-arm-l 14 degrees around 35 44, every 0.46 s, offset 0.36 s, while the y-gk moves.
+swing the y-gk-arm-r 14 degrees around 35 44, every 0.46 s, offset 0.13 s, while the y-gk moves.
+swing the y-lb-leg-l 16 degrees around 35 78, every 0.46 s, offset 0.06 s, while the y-lb moves.
+swing the y-lb-leg-r 16 degrees around 35 78, every 0.46 s, offset 0.29 s, while the y-lb moves.
+swing the y-lb-arm-l 14 degrees around 35 44, every 0.46 s, offset 0.29 s, while the y-lb moves.
+swing the y-lb-arm-r 14 degrees around 35 44, every 0.46 s, offset 0.06 s, while the y-lb moves.
+swing the y-cb1-leg-l 16 degrees around 35 78, every 0.46 s, offset 0.26 s, while the y-cb1 moves.
+swing the y-cb1-leg-r 16 degrees around 35 78, every 0.46 s, offset 0.49 s, while the y-cb1 moves.
+swing the y-cb1-arm-l 14 degrees around 35 44, every 0.46 s, offset 0.49 s, while the y-cb1 moves.
+swing the y-cb1-arm-r 14 degrees around 35 44, every 0.46 s, offset 0.26 s, while the y-cb1 moves.
+swing the y-cb2-leg-l 16 degrees around 35 78, every 0.46 s, offset 0.03 s, while the y-cb2 moves.
+swing the y-cb2-leg-r 16 degrees around 35 78, every 0.46 s, offset 0.26 s, while the y-cb2 moves.
+swing the y-cb2-arm-l 14 degrees around 35 44, every 0.46 s, offset 0.26 s, while the y-cb2 moves.
+swing the y-cb2-arm-r 14 degrees around 35 44, every 0.46 s, offset 0.03 s, while the y-cb2 moves.
+swing the y-rb-leg-l 16 degrees around 35 78, every 0.46 s, offset 0.21 s, while the y-rb moves.
+swing the y-rb-leg-r 16 degrees around 35 78, every 0.46 s, offset 0.44 s, while the y-rb moves.
+swing the y-rb-arm-l 14 degrees around 35 44, every 0.46 s, offset 0.44 s, while the y-rb moves.
+swing the y-rb-arm-r 14 degrees around 35 44, every 0.46 s, offset 0.21 s, while the y-rb moves.
+swing the y-cm1-leg-l 16 degrees around 35 78, every 0.46 s, offset 0.15 s, while the y-cm1 moves.
+swing the y-cm1-leg-r 16 degrees around 35 78, every 0.46 s, offset 0.38 s, while the y-cm1 moves.
+swing the y-cm1-arm-l 14 degrees around 35 44, every 0.46 s, offset 0.38 s, while the y-cm1 moves.
+swing the y-cm1-arm-r 14 degrees around 35 44, every 0.46 s, offset 0.15 s, while the y-cm1 moves.
+swing the y-dm-leg-l 16 degrees around 35 78, every 0.46 s, offset 0.02 s, while the y-dm moves.
+swing the y-dm-leg-r 16 degrees around 35 78, every 0.46 s, offset 0.25 s, while the y-dm moves.
+swing the y-dm-arm-l 14 degrees around 35 44, every 0.46 s, offset 0.25 s, while the y-dm moves.
+swing the y-dm-arm-r 14 degrees around 35 44, every 0.46 s, offset 0.02 s, while the y-dm moves.
+swing the y-cm2-leg-l 16 degrees around 35 78, every 0.46 s, offset 0.2 s, while the y-cm2 moves.
+swing the y-cm2-leg-r 16 degrees around 35 78, every 0.46 s, offset 0.43 s, while the y-cm2 moves.
+swing the y-cm2-arm-l 14 degrees around 35 44, every 0.46 s, offset 0.43 s, while the y-cm2 moves.
+swing the y-cm2-arm-r 14 degrees around 35 44, every 0.46 s, offset 0.2 s, while the y-cm2 moves.
+swing the y-lw-leg-l 16 degrees around 35 78, every 0.46 s, offset 0.01 s, while the y-lw moves.
+swing the y-lw-leg-r 16 degrees around 35 78, every 0.46 s, offset 0.24 s, while the y-lw moves.
+swing the y-lw-arm-l 14 degrees around 35 44, every 0.46 s, offset 0.24 s, while the y-lw moves.
+swing the y-lw-arm-r 14 degrees around 35 44, every 0.46 s, offset 0.01 s, while the y-lw moves.
+swing the y-st-leg-l 16 degrees around 35 78, every 0.46 s, offset 0.17 s, while the y-st moves.
+swing the y-st-leg-r 16 degrees around 35 78, every 0.46 s, offset 0.4 s, while the y-st moves.
+swing the y-st-arm-l 14 degrees around 35 44, every 0.46 s, offset 0.4 s, while the y-st moves.
+swing the y-st-arm-r 14 degrees around 35 44, every 0.46 s, offset 0.17 s, while the y-st moves.
+swing the y-rw-leg-l 16 degrees around 35 78, every 0.46 s, offset 0.03 s, while the y-rw moves.
+swing the y-rw-leg-r 16 degrees around 35 78, every 0.46 s, offset 0.26 s, while the y-rw moves.
+swing the y-rw-arm-l 14 degrees around 35 44, every 0.46 s, offset 0.26 s, while the y-rw moves.
+swing the y-rw-arm-r 14 degrees around 35 44, every 0.46 s, offset 0.03 s, while the y-rw moves.
+swing the b-gk-b-leg-l 14 degrees around 29 86, every 0.46 s, offset 0.04 s, while the b-gk moves.
+swing the b-gk-b-leg-r 14 degrees around 41 86, every 0.46 s, offset 0.27 s, while the b-gk moves.
+swing the b-lb-b-leg-l 14 degrees around 29 86, every 0.46 s, offset 0.17 s, while the b-lb moves.
+swing the b-lb-b-leg-r 14 degrees around 41 86, every 0.46 s, offset 0.4 s, while the b-lb moves.
+swing the b-cb1-b-leg-l 14 degrees around 29 86, every 0.46 s, offset 0.33 s, while the b-cb1 moves.
+swing the b-cb1-b-leg-r 14 degrees around 41 86, every 0.46 s, offset 0.56 s, while the b-cb1 moves.
+swing the b-cb2-b-leg-l 14 degrees around 29 86, every 0.46 s, offset 0.05 s, while the b-cb2 moves.
+swing the b-cb2-b-leg-r 14 degrees around 41 86, every 0.46 s, offset 0.28 s, while the b-cb2 moves.
+swing the b-rb-b-leg-l 14 degrees around 29 86, every 0.46 s, offset 0.09 s, while the b-rb moves.
+swing the b-rb-b-leg-r 14 degrees around 41 86, every 0.46 s, offset 0.32 s, while the b-rb moves.
+swing the b-cm1-b-leg-l 14 degrees around 29 86, every 0.46 s, offset 0.25 s, while the b-cm1 moves.
+swing the b-cm1-b-leg-r 14 degrees around 41 86, every 0.46 s, offset 0.48 s, while the b-cm1 moves.
+swing the b-dm-b-leg-l 14 degrees around 29 86, every 0.46 s, offset 0.38 s, while the b-dm moves.
+swing the b-dm-b-leg-r 14 degrees around 41 86, every 0.46 s, offset 0.61 s, while the b-dm moves.
+swing the b-cm2-b-leg-l 14 degrees around 29 86, every 0.46 s, offset 0.23 s, while the b-cm2 moves.
+swing the b-cm2-b-leg-r 14 degrees around 41 86, every 0.46 s, offset 0.46 s, while the b-cm2 moves.
+swing the b-lw-b-leg-l 14 degrees around 29 86, every 0.46 s, offset 0.16 s, while the b-lw moves.
+swing the b-lw-b-leg-r 14 degrees around 41 86, every 0.46 s, offset 0.39 s, while the b-lw moves.
+swing the b-st-b-leg-l 14 degrees around 29 86, every 0.46 s, offset 0.39 s, while the b-st moves.
+swing the b-st-b-leg-r 14 degrees around 41 86, every 0.46 s, offset 0.62 s, while the b-st moves.
+swing the b-rw-b-leg-l 14 degrees around 29 86, every 0.46 s, offset 0.02 s, while the b-rw moves.
+swing the b-rw-b-leg-r 14 degrees around 41 86, every 0.46 s, offset 0.25 s, while the b-rw moves.
+
+-- the ball: at a player's feet, passed to a player (wherever he is when it gets there), or shot at the goal
+move the ball to the y-st, at 0.0 s, over 0.5 s, linear.
+move the ball to the y-st, at 0.5 s, over 0.1 s, linear.
+move the ball to the y-dm, at 0.6 s, over 0.7 s, linear.
+move the ball to the y-dm, at 1.3 s, over 0.5 s, linear.
+move the ball to the y-dm, at 1.8 s, over 0.2 s, linear.
+move the ball to the y-cb1, at 2.0 s, over 0.6 s, linear.
+move the ball to the y-cb1, at 2.6 s, over 0.5 s, linear.
+move the ball to the y-cb1, at 3.1 s, over 0.4 s, linear.
+move the ball to the y-lb, at 3.5 s, over 0.7 s, linear, arcing 40.
+move the ball to the y-lb, at 4.2 s, over 0.5 s, linear.
+move the ball to the y-lb, at 4.7 s, over 0.5 s, linear.
+move the ball to the y-lb, at 5.2 s, over 0.5 s, linear.
+move the ball to the y-lb, at 5.7 s, over 0.5 s, linear.
+move the ball to the y-lb, at 6.2 s, over 0.3 s, linear.
+move the ball to the y-cm1, at 6.5 s, over 0.6 s, linear.
+move the ball to the y-cm1, at 7.1 s, over 0.5 s, linear.
+move the ball to the y-cm1, at 7.6 s, over 0.4 s, linear.
+move the ball to the y-dm, at 8.0 s, over 0.6 s, linear.
+move the ball to the y-dm, at 8.6 s, over 0.5 s, linear.
+move the ball to the y-dm, at 9.1 s, over 0.4 s, linear.
+move the ball to the y-rb, at 9.5 s, over 1.1 s, linear, arcing 160.
+move the ball to the y-rb, at 10.6 s, over 0.5 s, linear.
+move the ball to the y-rb, at 11.1 s, over 0.5 s, linear.
+move the ball to the y-rb, at 11.6 s, over 0.5 s, linear.
+move the ball to the y-rb, at 12.1 s, over 0.5 s, linear.
+move the ball to the y-rb, at 12.6 s, over 0.4 s, linear.
+move the ball to the y-cm2, at 13.0 s, over 0.6 s, linear.
+move the ball to the y-cm2, at 13.6 s, over 0.5 s, linear.
+move the ball to the y-cm2, at 14.1 s, over 0.4 s, linear.
+move the ball to the y-rw, at 14.5 s, over 0.7 s, linear, arcing 30.
+move the ball to the y-rw, at 15.2 s, over 0.5 s, linear.
+move the ball to the y-rw, at 15.7 s, over 0.5 s, linear.
+move the ball to the y-rw, at 16.2 s, over 0.5 s, linear.
+move the ball to the y-rw, at 16.7 s, over 0.5 s, linear.
+move the ball to the y-rw, at 17.2 s, over 0.4 s, linear.
+move the ball to the y-st, at 17.6 s, over 0.9 s, linear, arcing 140.
+move the ball to the y-st, at 18.5 s, over 0.5 s, linear.
+move the ball to 53.2% from the left, -1.2% from the top, at 19.0 s, over 0.5 s, linear, arcing 50.
+move the ball to 53.6% from the left, -2% from the top, at 19.5 s, over 0.3 s, linear.
+move the ball to the spot, at 25.0 s, over 0.1 s, linear.
+move the ball to the b-st, at 26.0 s, over 0.5 s, linear.
+move the ball to the b-st, at 26.5 s, over 0.1 s, linear.
+move the ball to the b-dm, at 26.6 s, over 0.7 s, linear.
+move the ball to the b-dm, at 27.3 s, over 0.5 s, linear.
+move the ball to the b-dm, at 27.8 s, over 0.2 s, linear.
+move the ball to the b-cm2, at 28.0 s, over 0.6 s, linear.
+move the ball to the b-cm2, at 28.6 s, over 0.5 s, linear.
+move the ball to the b-cm2, at 29.1 s, over 0.4 s, linear.
+move the ball to the b-cb1, at 29.5 s, over 0.7 s, linear.
+move the ball to the b-cb1, at 30.2 s, over 0.5 s, linear.
+move the ball to the b-cb1, at 30.7 s, over 0.3 s, linear.
+move the ball to the b-cb2, at 31.0 s, over 0.6 s, linear.
+move the ball to the b-cb2, at 31.6 s, over 0.5 s, linear.
+move the ball to the b-cb2, at 32.1 s, over 0.4 s, linear.
+move the ball to the b-rb, at 32.5 s, over 0.7 s, linear, arcing 40.
+move the ball to the b-rb, at 33.2 s, over 0.5 s, linear.
+move the ball to the b-rb, at 33.7 s, over 0.5 s, linear.
+move the ball to the b-rb, at 34.2 s, over 0.5 s, linear.
+move the ball to the b-rb, at 34.7 s, over 0.5 s, linear.
+move the ball to the b-rb, at 35.2 s, over 0.3 s, linear.
+move the ball to the b-cm1, at 35.5 s, over 0.6 s, linear.
+move the ball to the b-cm1, at 36.1 s, over 0.5 s, linear.
+move the ball to the b-cm1, at 36.6 s, over 0.4 s, linear.
+move the ball to the b-lw, at 37.0 s, over 1.2 s, linear, arcing 180.
+move the ball to the b-lw, at 38.2 s, over 0.5 s, linear.
+move the ball to the b-lw, at 38.7 s, over 0.5 s, linear.
+move the ball to the b-lw, at 39.2 s, over 0.5 s, linear.
+move the ball to the b-lw, at 39.7 s, over 0.5 s, linear.
+move the ball to the b-lw, at 40.2 s, over 0.4 s, linear.
+move the ball to the b-cm2, at 40.6 s, over 0.6 s, linear.
+move the ball to the b-cm2, at 41.2 s, over 0.5 s, linear.
+move the ball to the b-cm2, at 41.7 s, over 0.3 s, linear.
+move the ball to the b-st, at 42.0 s, over 0.7 s, linear.
+move the ball to the b-st, at 42.7 s, over 0.5 s, linear.
+move the ball to the b-st, at 43.2 s, over 0.5 s, linear.
+move the ball to the b-st, at 43.7 s, over 0.5 s, linear.
+move the ball to the b-st, at 44.2 s, over 0.5 s, linear.
+move the ball to the b-st, at 44.7 s, over 0.1 s, linear.
+move the ball to 53.2% from the left, 101.2% from the top, at 44.8 s, over 0.45 s, linear, arcing 50.
+move the ball to 53.6% from the left, 102% from the top, at 45.25 s, over 0.3 s, linear.
+move the ball to the spot, at 51.65 s, over 0.1 s, linear.
+
+-- celebrations: the scorers jump

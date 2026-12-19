@@ -1,0 +1,67 @@
+-- A tactics board from shapes: a pitch tipped back, stick men standing on it, rings lying on it.
+Let there be a flat video called tactics, 1080 by 1920, on #050505, 8 s long, fps 30.
+
+-- the pitch: a sticker of shapes (68 m wide, 105 m long, at 14 px a metre)
+make a sticker called pitch from ink, 952 by 1470, at 540 1000.
+draw a rectangle called stripe-0, 952 by 147, at 476 73.5.
+draw a rectangle called stripe-2, 952 by 147, at 476 367.5.
+draw a rectangle called stripe-4, 952 by 147, at 476 661.5.
+draw a rectangle called stripe-6, 952 by 147, at 476 955.5.
+draw a rectangle called stripe-8, 952 by 147, at 476 1249.5.
+enamel the stripe-0 and the stripe-2 and the stripe-4 and the stripe-6 and the stripe-8 in #101010.
+draw a rectangle called touchline, 940 by 1458, at 476 735, hollow, 3 wide.
+draw a line called halfway, from 6 735 to 946 735, 3 wide.
+draw a circle called centre-circle, 256 big, at 476 735, hollow 3.
+draw a rectangle called box-top, 564 by 231, at 476 121.5, hollow, 3 wide.
+draw a rectangle called box-bottom, 564 by 231, at 476 1348.5, hollow, 3 wide.
+draw a rectangle called six-top, 256 by 77, at 476 44.5, hollow, 3 wide.
+draw a rectangle called six-bottom, 256 by 77, at 476 1425.5, hollow, 3 wide.
+enamel the touchline and the halfway and the centre-circle and the box-top and the box-bottom and the six-top and the six-bottom in #3a3a3a.
+tip the pitch back 58 degrees.
+
+-- one man, then clones
+make a sticker called y-cb1 from ink, 70 by 130, at 540 900.
+draw a circle called head, 13 big, at 35 22.
+draw a line called body, from 35 35 to 35 78, 7 wide.
+draw a line called arm-l, from 35 44 to 19 70, 6 wide.
+draw a line called arm-r, from 35 44 to 51 70, 6 wide.
+draw a line called leg-l, from 35 78 to 24 118, 7 wide.
+draw a line called leg-r, from 35 78 to 46 118, 7 wide.
+enamel the head and the body and the arm-l and the arm-r and the leg-l and the leg-r in #E4F222.
+stand the y-cb1 on the pitch at 21% from the left, 80.3% from the top.
+clone the y-cb1 as y-cb2, at 50% from the left, 83.7% from the top.
+clone the y-cb1 as y-cb3, at 79% from the left, 80.3% from the top.
+clone the y-cb1 as y-dm1, at 35.7% from the left, 68% from the top.
+clone the y-cb1 as y-dm2, at 64.3% from the left, 68% from the top.
+clone the y-cb1 as y-am, at 50% from the left, 58.5% from the top.
+clone the y-cb1 as y-w1, at 12.6% from the left, 47.6% from the top.
+clone the y-cb1 as y-st1, at 38.9% from the left, 44.2% from the top.
+clone the y-cb1 as y-st2, at 61.1% from the left, 44.2% from the top.
+clone the y-cb1 as y-w2, at 87.4% from the left, 47.6% from the top.
+clone the y-cb1 as w-1, at 50% from the left, 28.6% from the top, head #ffffff, body #ffffff, arm-l #ffffff, arm-r #ffffff, leg-l #ffffff, leg-r #ffffff.
+clone the w-1 as w-2, at 26.3% from the left, 35.4% from the top.
+clone the w-1 as w-3, at 73.5% from the left, 35.4% from the top.
+clone the w-1 as w-4, at 13.7% from the left, 43.5% from the top.
+clone the w-1 as w-5, at 86.1% from the left, 43.5% from the top.
+clone the w-1 as w-6, at 50% from the left, 40.8% from the top.
+clone the w-1 as w-gk, at 50% from the left, 4.1% from the top.
+
+-- rings lying on the pitch under the three centre-backs
+make a sticker called ring1 from ink, 150 by 150, at 540 900.
+draw a circle called hoop, 58 big, at 75 75, hollow 5.
+enamel the hoop in #E4F222.
+lie the ring1 on the pitch at the y-cb1.
+clone the ring1 as ring2, at the y-cb2.
+clone the ring1 as ring3, at the y-cb3.
+bring in the ring1 at 1 s, popping.
+bring in the ring2 at 1.15 s, popping.
+bring in the ring3 at 1.3 s, popping.
+
+-- the 10 runs into the gap; the camera follows a little
+move the y-am to 50% from the left, 43.5% from the top, at 3 s, over 1.6 s.
+swing the y-am-leg-l 26 degrees around 35 78, every 0.45 s, at 3 s, for 1.6 s.
+swing the y-am-leg-r 26 degrees around 35 78, every 0.45 s, half a beat behind, at 3 s, for 1.6 s.
+swing the y-am-arm-l 22 degrees around 35 44, every 0.45 s, half a beat behind, at 3 s, for 1.6 s.
+swing the y-am-arm-r 22 degrees around 35 44, every 0.45 s, at 3 s, for 1.6 s.
+turn the y-dm1-arm-r -120 degrees around 35 44, at 4.8 s, over 0.3 s.
+tip the pitch back 40 degrees, at 5.5 s, over 1.5 s.

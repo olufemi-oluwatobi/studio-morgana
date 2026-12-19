@@ -30,8 +30,8 @@ export function split(src) {
     if (ends) {
       if (buf.trim()) stmts.push({ text: buf.trim(), line: sLine, col: sCol });
       buf = ''; started = false;
-    } else if (!q && c === ':' && (next === undefined || /\s/.test(next)) && /\bas\s*$/i.test(buf)) {
-      // "define $x as:" opens a recipe block that runs to "end."
+    } else if (!q && c === ':' && (next === undefined || /\s/.test(next)) && (/\bas\s*$/i.test(buf) || /^\s*(at|together)\b/i.test(buf))) {
+      // "define $x as:" opens a recipe block that runs to "end."; so does a moment, "At 9 s, over 1 s:"
       stmts.push({ text: buf.trim() + ':', line: sLine, col: sCol, opens: true });
       buf = ''; started = false;
     } else buf += c;

@@ -15,7 +15,7 @@ Everything the platform can make, every property each part has, what the rendere
 
 | Status | Meaning | Properties |
 | --- | --- | --- |
-| yes | rendered, and the plain-English words reach it | 235 |
+| yes | rendered, and the plain-English words reach it | 247 |
 | older words | rendered, but only verbs the plain-English layer replaces reach it (create, draw, set, glide, bring in, …) | 20 |
 | partly | some values reachable, some not | 16 |
 | **no word** | rendered, but nothing in the language reaches it | 4 |
@@ -314,6 +314,12 @@ The craft operations (emboss, engrave, deboss, etch, plate, foil, inlay, spray, 
 | `card` | document |  | A placed card brings its whole document with it. | place a card called ticket from @ticket.gt | yes |
 | `file` | file key |  | The placed card's source file. |  | compiler |
 | `line` | number |  | The source line. |  | compiler |
+| `tilt` | degrees | `0` | Tipped back in perspective, its top going away (things standing on it stay upright). | tip the pitch back 55 degrees | yes |
+| `on` | element |  | Stands (or lies) on another element, at a point of it: its "at" and moves are in that element's pixels, and it gets smaller further back. | stand the man1 on the pitch at 300 420 | yes |
+| `lying` | yes/no | `false` | Lies flat on what it is on, tipped with it, its centre on the point. | lie the ring1 on the pitch at 300 420 | yes |
+| `spin` | degrees | `0` | Swivelled round in its own plane, under its tip: a tipped pitch seen from another side. | swivel the pitch 30 degrees | yes |
+| `pinned` | yes/no | `false` | Stays put on the screen when the camera moves or zooms. | pin the score to the screen | yes |
+| `fixed` | yes/no | `false` | Stands as an upright plane along what it is on, turning with it (a goal frame), instead of always facing us. | stand the goal-top on the pitch at 476 6, fixed | yes |
 
 ### Time: objects
 
@@ -324,6 +330,10 @@ The craft operations (emboss, engrave, deboss, etch, plate, foil, inlay, spray, 
 | `moves[].to` | [x, y] px |  | Travels to a place. | Move the ball to 880 300 over 1.4 s · When …, move … | yes |
 | `moves[].scale` | number |  | Grows or shrinks to a scale. | Change the ball to 130% size for 0.3 s, then back | yes |
 | `moves[].turn` | degrees |  | Turns to an angle. | Change the tag to turned 20 over 1 s | yes |
+| `moves[].tilt` | degrees |  | Tips back to an angle over time. | tip the pitch back 35 degrees, at 4 s, over 1 s | yes |
+| `moves[].spin` | degrees |  | Swivels to an angle over time (the camera going round). | swivel the pitch 180 degrees, at 21 s, over 5 s | yes |
+| `moves[].arc` | px |  | Thrown: rises this high at the middle of the move and comes down again. | move the ball to 300 400, at 2 s, over 0.8 s, arcing 140 | yes |
+| `moves[].toEl` | element |  | Moves to wherever another element is when the move ends (a pass to a player). | move the ball to the y-rb, at 9.5 s, over 1 s, arcing 160 | yes |
 | `moves[].ease` | linear \| ease-in \| ease-out \| overshoot \| bounce \| elastic \| any of Motion Canvas's 31 easings \| spring-… | `ease in and out` | How the move speeds up and slows down; springs take the time they need (docs/motion.md). | …, sharply · gently · springy · wobbly · eased out expo | yes |
 | `moves[].by` | [dx, dy] px |  | Travels a distance from wherever it is when the move starts (moves inside rules). | when …, move it 200 px right | yes |
 | `moves[].t0 / dur` | seconds |  | When it starts, how long it takes. | …, at 0.5 s, over 1.4 s · When the ball arrives, … | yes |
@@ -345,10 +355,12 @@ The craft operations (emboss, engrave, deboss, etch, plate, foil, inlay, spray, 
 | Property | Type | Default | What it does | How to say it | Status |
 | --- | --- | --- | --- | --- | --- |
 | `reveals.<thing>` | { t0, dur, from } |  | A thing is drawn or written on over time, from a side or by fading. | reveal the price at 5 s, over 3 s, from the left | yes |
+| `parts.<thing>` | { moves[], loops[] } |  | A part of an element moving on its own: timed moves ({ t0, dur, by }) and turns ({ t0, dur, turn, around }), and swings ({ kind: swing, amp, period, phase, t0, dur, around, while }) round a point; "while" swings only while that element travels. | swing the leg-l 28 degrees around 60 110, every 0.5 s · turn the arm-r -110 degrees around 60 62, at 1 s, over 0.4 s | yes |
 | `animators.<text>[]` | { dir: in \| out \| loop, by: letter \| word \| line, order, t0, over, gap, unit, ease, props } |  | Text animated the way After Effects does: units take turns from a start state (in) or to an end state (out); props: x, y, scale, sx, sy, turn, skew, flip, swing, opacity, blur, track, color, scramble, flicker, cursor (docs/text.md). | Animate the title in letter by letter, rising, at 1 s · Light up the title word by word in #ffd23f · Make the title wiggle | yes |
 | `captions[]` | { text, t0, dur, marks } |  | Captions that appear word by word; marked words take a colour. | caption "TEXT" at 2 s, for 3 s, "word" in #e94f37 | yes |
 | `captionStyle` | { font, size, color, y, weight } | `Jost 60` | How captions look. | style the captions in Jost, size 62, #1d1b18, at 1560 | yes |
 | `camera[]` | { t0, dur, to, zoom } |  | The camera moves and zooms. | glide the camera to 700 600, zoom 1.2, at 9 s, over 0.5 s | older words |
+| `follow[]` | { el, t0, t1, zoom } |  | The camera keeps an element in the middle, smoothed, easing in and out. | follow the ball with the camera, zoom 1.5, from 2 s, until 30 s | yes |
 
 ### Sound
 
@@ -972,6 +984,13 @@ Every first word a sentence can start with.
 | `animate` | Animates words the way After Effects does: each letter, word or line is a unit, and the units take turns. "in" (the default) starts them as described and brings them to rest; "out" takes them away. Presets: rising, dropping, falling, sliding, popping, zooming, focusing, spinning, flipping, swinging, gathering, stretching, skidding, scrambled, flickering, typed, fading. Or say it: "from 80 lower, invisible, turned 12, blurred 6, 30 apart, 50% size, slanted 20, flipped, in #ff0". Order: backwards, from the middle, from the edges, in random order. Timing: at, over, "each 0.05 s after the last", "each over 0.4 s", and an easing ("springy", "eased out back"). |
 | `light up`, `colour in`, `color in` | Each letter or word takes a colour in turn and keeps it, like karaoke: "light up the title word by word in #ffd23f at 2 s, over 3 s." |
 | `pick out` | Makes some of a text's letters a layer of their own, to colour or finish apart: "pick out "FREE" from the title as free." Every time the words appear is picked. They still move with the title. |
+| `tip` | Tips an element back, in perspective, so its top goes away from you: "tip the pitch back 55 degrees". With a time it tips over time: "tip the pitch back 30 degrees, at 2 s, over 1 s". Things standing on it stay upright. |
+| `swivel` | Turns an element round in its own plane, under its tip, so a tipped pitch is seen from another side: "swivel the pitch 90 degrees", or over time "swivel the pitch 30 degrees, at 10 s, over 4 s". Things standing on it go round with it and stay upright. |
+| `follow` | The camera keeps an element in the middle of the picture, smoothly: "follow the ball with the camera, zoom 1.5, from 2 s, until 30 s". It eases in and out of the follow. |
+| `at`, `together` | A moment where several things happen at once: "At 9.5 s, over 1 s:" then the sentences, then "end." Each starts then and takes that long unless it says its own time. |
+| `pin` | Pins an element to the screen, so the camera moving or zooming leaves it where it is: "pin the score to the screen". |
+| `stand`, `lie`, `lay-flat` | Stands an element on another, at a point of it ("lie" lays it flat on it instead, tipped with it, its centre on the point): "stand the man1 on the pitch at 300 420". Its feet (bottom middle) are on the point; it stays upright and gets smaller further back when the other is tipped. Moving it ("move the man1 to 500 300 over 1 s") moves it across the other. |
+| `swing`, `rock`, `wag` | A part swings back and forth round a point, again and again: "swing the leg-l 28 degrees around its top, every 0.6 s". "half a beat behind" (or "offset 0.3 s") puts it out of step with another; "at 1 s, for 2 s" says when; "while the man1 moves" swings only while that element travels (legs that run when it runs). |
 
 ## Engines
 
